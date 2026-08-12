@@ -27,6 +27,7 @@ export const homeImg = {
   realestate: gen("/images/generated/serve-realestate-4k.webp"),
   printing: gen("/images/generated/serve-printing-4k.webp"),
   trades: gen("/images/generated/serve-trades-4k.webp"),
+  ai: gen("/images/generated/home-ai-4k.webp"),
 } as const;
 
 export type HomeImage = (typeof homeImg)[keyof typeof homeImg];

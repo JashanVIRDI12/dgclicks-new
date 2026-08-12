@@ -15,11 +15,11 @@ export type Service = {
   outcome: string;
   headline: string;
   copy: string;
-  proof: string;
+  
   deliverables: string[];
   image: HomeImage;
   alt: string;
-  visual: "seo" | "web" | "ads" | "smm" | "graphic";
+  visual: "seo" | "web" | "ads" | "smm" | "graphic" | "ai";
 };
 
 export const services: Service[] = [
@@ -28,12 +28,12 @@ export const services: Service[] = [
     title: "SEO",
     outcome: "Get found first.",
     headline: "Search that keeps paying rent.",
-    copy: "Page-one visibility for the searches your buyers actually make — rankings that keep compounding while your ads take the week off.",
-    proof: "63 page-one keywords — freight search outcome",
+    copy: "Our team builds search visibility where your customers are already looking. We combine research, technical optimization, content, and authority-building to turn organic search into a long-term growth channel.",
+    
     deliverables: [
-      "Keyword & intent map for your actual buyers",
-      "Technical fixes shipped, not just listed",
-      "Content engine with monthly ranking targets",
+      "Keyword & search intent strategy",
+      "Technical and on-page optimization",
+      "Content & authority building",
     ],
     image: homeImg.seo,
     alt: "Analytics dashboard glowing on a laptop screen",
@@ -41,67 +41,84 @@ export const services: Service[] = [
   },
   {
     id: "web",
-    title: "Website Design & Development",
-    outcome: "A shorter route to enquiry.",
+    title: "Website Development",
+    outcome: "BUILD YOUR DIGITAL FOUNDATION",
     headline: "Build the site around the next useful action.",
-    copy: "We design and build fast, conversion-first websites that explain the offer clearly, remove friction, and make it easy for the right visitor to enquire.",
-    proof: "0.8s median load — Digi Clicks build standard",
+    copy: "Turn your website into a digital asset built for credibility, performance, and conversion. We combine thoughtful design, intuitive user journeys, and reliable development to create experiences that work for your business.",
+    
     deliverables: [
-      "Page structure built around buyer questions",
-      "Responsive development and launch support",
-      "Analytics wired before launch day",
+      "Custom UI/UX designed around your brand",
+      "Responsive, fast & SEO-ready development",
+      " Conversion-focused journeys built to generate action",
     ],
     image: homeImg.web,
     alt: "Code editor open on a laptop in a studio",
     visual: "web",
   },
-  {
-    id: "ads",
-    title: "Paid Ads",
-    outcome: "Put spend behind proven demand.",
-    headline: "Cut the spend that only looks busy.",
-    copy: "We plan, launch, and tune Google and Meta campaigns around qualified leads, then rebalance spend every week using the numbers that matter.",
-    proof: "−41% cost per lead, Harrier Transport",
-    deliverables: [
-      "Account teardown and wasted-spend report",
-      "Landing pages that match the ad promise",
-      "Weekly bid and budget decisions documented",
-    ],
-    image: homeImg.ads,
-    alt: "Ads manager dashboard showing cost per lead trending down",
-    visual: "ads",
-  },
+  
   {
     id: "social-media-management",
     title: "Social Media Management",
-    outcome: "Turn attention into buyer signals.",
+    outcome: "STAY RELEVANT",
     headline: "Give useful content a commercial job.",
-    copy: "We plan, create, publish, and review social content that earns attention from the right audience and gives interested buyers a clear next step.",
-    proof: "Measured against enquiries, not applause",
+    copy: "Build a social presence people recognize, trust, and want to engage with. We bring strategy, content, creative execution, and community management together to keep your brand consistently relevant.",
+    
     deliverables: [
-      "Channel plan tied to customer questions",
-      "Creative production and publishing cadence",
-      "Monthly engagement and enquiry review",
+      "Platform-specific content & campaign strategy",
+      "Creative production, publishing & community management",
+      "Performance insights that sharpen what comes next",
     ],
     image: homeImg.social,
     alt: "A designer laying out campaign content on a desk",
     visual: "smm",
   },
   {
+    id: "ads",
+    title: "Performance Marketing",
+    outcome: "TURN ATTENTION INTO ACTION",
+    headline: "Cut the spend that only looks busy.",
+    copy: "Put your marketing budget where it can create measurable impact. We build targeted, data-led campaigns designed to reach high-intent audiences and turn clicks into meaningful business opportunities.",
+    
+    deliverables: [
+      "Google & Meta campaigns built around clear objectives",
+      "Audience targeting, retargeting & conversion tracking",
+      "Continuous testing and optimization for better returns",
+    ],
+    image: homeImg.ads,
+    alt: "Ads manager dashboard showing cost per lead trending down",
+    visual: "ads",
+  },
+  {
     id: "graphic-design",
     title: "Creative Design Solutions",
-    outcome: "Build recognition at every handoff.",
+    outcome: " MAKE YOUR BRAND IMPOSSIBLE TO IGNORE.",
     headline: "Make the business easier to recognize.",
-    copy: "We create brand systems and campaign graphics that make every ad, post, proposal, and page look like it came from the same confident business.",
-    proof: "One visual system across every channel",
+    copy: "Strong design does more than look good. We create visual communication that makes your brand recognizable, keeps every touchpoint consistent, and helps your message land with greater impact.",
+    
     deliverables: [
-      "Identity and visual-system foundations",
-      "Campaign and social creative production",
-      "Practical templates your team can keep using",
+      "Marketing collateral & campaign creatives",
+      "Social, digital & print-ready design assets",
+      "Consistent visual systems across every touchpoint",
     ],
     image: homeImg.design,
     alt: "Website designs displayed across desktop, tablet, and mobile screens",
     visual: "graphic",
+  },
+  {
+    id: "AI-solutions",
+    title: "AI-Powered Solutions",
+    outcome: " WORK SMARTER WITH AI.",
+    headline: "Harness the power of artificial intelligence.",
+    copy: "Bring AI into the parts of your business where it can make a practical difference. We build intelligent workflows and solutions around your data, processes, and business needs to reduce repetitive work and improve efficiency.",
+    
+    deliverables: [
+      "AI assistants trained around your business knowledge",
+      "Custom workflows for repetitive tasks and processes",
+      "AI integrations built around real business use cases",
+    ],
+    image: homeImg.ai,
+    alt: "AI-powered analytics dashboard",
+    visual: "ai",
   },
 ];
 

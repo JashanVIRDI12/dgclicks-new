@@ -81,25 +81,24 @@ export default function HomeHero() {
               ref={headlineRef}
               className="font-display text-[clamp(2.35rem,4.6vw,3.9rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[#0B1830]"
             >
-              Building digital experiences that move businesses forward.
+             We Build Digital Experiences Driving Businesses Forward
             </h1>
             <p data-hero-fade className="mt-4 max-w-md text-base text-[#51617A]">
-              Design, strategy, and growth — website development, branding,
-              social media, performance marketing, creative design, and
-              AI-powered solutions, under one experienced team.
+              DGClicks brings strategy, design, marketing, and technology together to help businesses build stronger brands, better digital experiences, and more effective growth systems. From websites and branding to social media, performance marketing, creative design, and AI-powered solutions, we deliver everything.
+
             </p>
             <div data-hero-fade className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/contact"
                 className="btn-primary pointer-events-auto"
               >
-                Book a discovery call
+                Book a call
               </Link>
               <Link
                 href="/#showcase"
                 className="pointer-events-auto inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-[rgba(15,27,45,0.18)] bg-white/50 px-6 py-3 text-sm font-medium text-[#0F1B2D] backdrop-blur-sm transition-all duration-glass hover:bg-white"
               >
-                See the work
+                Explore our work
               </Link>
             </div>
           </div>

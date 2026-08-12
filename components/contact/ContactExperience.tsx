@@ -111,11 +111,10 @@ export default function ContactExperience() {
             ref={headlineRef}
             className="mt-7 max-w-[14ch] font-display text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[1.05] tracking-[-0.045em]"
           >
-            Ready to build something bigger?
+            Have something in mind? Let’s talk.
           </h1>
           <p data-c-fade className="mt-6 max-w-md text-lg leading-snug text-white/60">
-            Every successful business begins with a strong foundation. Tell us about
-            your business and goals — we&apos;ll reply within one business day.
+            Bring us the challenge, opportunity, or idea. We’ll ask the right questions, explore what makes sense, and help turn the conversation into a clear next step. 
           </p>
         </div>
       </div>

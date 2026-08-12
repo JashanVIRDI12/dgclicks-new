@@ -31,7 +31,7 @@ const panels = [
     image: img.officeTeam,
     alt: "Team gathered around laptops in the Bolton studio",
     roles: "Strategy · client calls · growth reviews",
-    note: "Every plan is argued out loud in this room before it becomes a ticket.",
+    note: "This is where ideas get challenged, priorities get aligned, and projects take shape before they move into execution. ",
   },
   {
     key: "bench",
@@ -40,7 +40,7 @@ const panels = [
     image: img.officeRemote,
     alt: "Remote teammate reviewing a build over a laptop",
     roles: "Design · build · tracking · creative",
-    note: "Specialists working from different locations keep shipping after the studio lights go off.",
+    note: "Our distributed specialists collaborate across locations, bringing the right expertise to each project while staying connected to one shared workflow. ",
   },
 ];
 
@@ -58,12 +58,10 @@ export default function About() {
     <section id="about" className="relative py-24 sm:py-32">
       <div className="wrap mx-auto max-w-2xl text-center">
         <h2 className="font-display text-display-lg font-bold text-ink">
-          One studio. One accountable queue.
+         Based in Canada. Built to work anywhere.
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-slate">
-          DG Clicks runs from Bolton, Ontario, with a remote bench working
-          from different locations — strategy in the room, execution around
-          the clock.
+          DGClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
         </p>
       </div>
 

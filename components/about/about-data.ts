@@ -38,12 +38,12 @@ export { bigNumbers as LEDGER };
 /* — Origin story (light) — */
 export const ORIGIN = {
   eyebrow: "Who we are",
-  heading: "Every business deserves a digital presence built for its ambition.",
+  heading: "We ask before we answer",
   paragraphs: [
-    "At Digi Clicks, we believe every business deserves a digital presence that reflects the quality of its work, the strength of its vision, and the ambition behind its growth.",
-    "We partner with organizations to create digital experiences through strategic thinking, thoughtful design, and innovative solutions — from websites and branding to content and digital engagement, every project approached with a commitment to excellence and long-term value.",
+    "DGClicks was built around a simple idea: good digital work starts with asking better questions. Before recommending a direction, we want to understand how the business works, what customers expect, and where the real opportunity lies.",
+    "That mindset shapes the way we work. We stay curious, challenge easy assumptions, and bring different perspectives to the table. It allows us to create work that feels considered rather than formulaic, and relevant to the business rather than simply following what everyone else is doing.",
   ],
-  quote: "We help businesses establish credibility, strengthen their presence, and create lasting connections.",
+  quote: "We don’t want to be the team that simply takes the brief. We want to understand what should be done, and why.",
   image: IMG.aboutWorkshop,
   alt: "Roadmap and funnel sketches on the studio wall",
 };
@@ -67,7 +67,7 @@ export const STUDIO_PANELS: StudioPanel[] = [
     image: IMG.aboutTeam,
     alt: "Team gathered around laptops in the Caledon studio",
     roles: "Strategy · client calls · growth reviews",
-    note: "Every plan is argued out loud in this room before it becomes a ticket.",
+    note: "This is where ideas get challenged, priorities get aligned, and projects take shape before they move into execution. ",
   },
   {
     key: "bench",
@@ -76,7 +76,7 @@ export const STUDIO_PANELS: StudioPanel[] = [
     image: IMG.aboutRemote,
     alt: "Remote teammate reviewing a build over a laptop",
     roles: "Design · build · tracking · creative",
-    note: "Specialists working from different locations keep shipping after the studio lights go off.",
+    note: "Our distributed specialists collaborate across locations, bringing the right expertise to each project while staying connected to one shared workflow. ",
   },
 ];
 

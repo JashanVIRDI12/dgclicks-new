@@ -265,15 +265,17 @@ export default function FeatureShowcase() {
               id="showcase-heading"
               className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink"
             >
-              Same business. New pipeline. 17× the enquiries.
+              Different challenges.
+Different solutions.
+Results built around each business.
+
             </h2>
           </div>
           <p
             data-proof-heading
             className="max-w-sm text-sm leading-relaxed text-slate md:pb-1"
           >
-            Watch twelve months of one client&apos;s pipeline — before and
-            after search and enquiry worked as a single measurable system.
+            See how we combine strategy, creative, technology, and marketing to solve real business challenges and create measurable progress for our clients.
           </p>
         </div>
 

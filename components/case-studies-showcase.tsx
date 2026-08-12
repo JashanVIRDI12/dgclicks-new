@@ -273,15 +273,14 @@ export default function CaseStudiesShowcase() {
               id="cs-heading"
               className="mt-4 max-w-2xl font-display text-[clamp(2.4rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink"
             >
-              Work that answers to revenue.
+              Work built around real business goals.
             </h2>
           </div>
           <p
             data-cs-heading
             className="max-w-xs text-sm leading-relaxed text-slate md:pb-1 md:text-right"
           >
-            Three transportation brands, three distinct growth systems — one
-            accountable measurement loop underneath them all.
+            Different businesses need different solutions. Explore how we combine strategy, creative, technology, and marketing to turn specific objectives into measurable progress.
           </p>
         </div>
 

@@ -38,7 +38,7 @@ export default function PartnerLogos() {
               id="partners-heading"
               className="max-w-xl font-display text-headline-sm"
             >
-              Freight, hospitality, and local service brands.
+              Helping Businesses Build, Grow and Stand Out 
             </h2>
           </div>
           <p

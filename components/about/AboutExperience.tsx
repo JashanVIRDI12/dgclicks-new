@@ -90,20 +90,18 @@ function Hero() {
             ref={headlineRef}
             className="max-w-xl font-display text-[clamp(2.4rem,5.6vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink"
           >
-            A small studio, run like an accountable machine.
+            We build digital with business in mind
           </h1>
           <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-slate sm:text-lg">
-            Digi Clicks turns attention into booked work — website development,
-            branding, social media, performance marketing, and creative design,
-            run as one connected system.
+            DGClicks brings strategy, design, technology, and marketing together to help businesses build stronger digital foundations and create meaningful growth. We work as an extension of your team, bringing the right expertise to every stage of the journey. 
           </p>
 
           <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-4">
             <Link href="/contact" className="btn-primary">
-              Book a discovery call
+              Book a call
             </Link>
             <Link href="/services" className="btn-secondary">
-              See what we build
+              Explore our work
             </Link>
           </div>
 
@@ -200,12 +198,10 @@ function StudioBench() {
       <div className="wrap mb-14 max-w-2xl text-center mx-auto">
         <p className="eyebrow text-cobalt">[ Where the work happens ]</p>
         <h2 className="mt-4 font-display text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-          One studio. One accountable queue.
+          Based in Canada. Built to work anywhere.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate">
-          Digi Clicks runs from Caledon, Ontario, with a remote bench working
-          from different locations — strategy in the room, execution around
-          the clock.
+          DGClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
         </p>
       </div>
 
@@ -278,8 +274,7 @@ function Process() {
             How we turn ideas into results.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate">
-            Our process is built to create clarity, accountability, and
-            measurable progress at every stage.
+            Every project follows a clear path, but never a rigid formula. We align on the objective, study the opportunity, build the right plan, and keep learning once the work is in motion. 
           </p>
         </div>
 
@@ -378,9 +373,7 @@ function IndustriesWeServe() {
             Every industry is different.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate">
-            Whether you&apos;re a startup or an established business, we build
-            digital solutions tailored to your industry&apos;s unique
-            challenges — around your audience, competition, and objectives.
+            Understanding the market is part of the job. We look at how customers search, compare, decide, and engage so our work reflects how business actually happens in your industry. 
           </p>
         </div>
 
@@ -414,12 +407,11 @@ function Proof() {
           <div>
             <p className="eyebrow text-cobalt">[ Proof — real work, real people ]</p>
             <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-              Not a stock photo in sight.
+              This is what building looks like
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-slate">
-            The bench, the whiteboard, the builds, and the client dashboards that
-            actually moved — shot in the room where the work happens.
+            The conversations, rough ideas, working sessions, iterations, and details behind what eventually goes live. A closer look at DGClicks while the work is still being made.
           </p>
         </div>
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Digi Clicks — About Us",
     description:
-      "More than a service provider — a growth partner. Meet the team, the process, and what sets us apart.",
+      "We don’t just deliver services. We connect the dots.",
     type: "website",
     locale: "en_CA",
   },

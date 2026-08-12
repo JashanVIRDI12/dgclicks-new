@@ -433,12 +433,11 @@ export default function ServicesInMotion() {
             [ Services in motion ]
           </p>
           <h2 className="mt-5 font-display text-[clamp(2.6rem,5.6vw,5.5rem)] font-medium leading-[0.97] tracking-[-0.045em] text-ink">
-            Five levers. One measured system.
+            Six Levers.
+One Connected Growth System.
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-slate sm:text-base">
-            Every capability exists to strengthen a specific part of your
-            business&apos;s digital ecosystem — measured with clear,
-            plain-English reporting.
+            Strategy, creativity, technology, and performance work better together. Our six core services strengthen every stage of your digital presence, from getting discovered to turning attention into business growth.
           </p>
           {horizontal && (
             <p
@@ -537,17 +536,7 @@ export default function ServicesInMotion() {
                     ))}
                   </ul>
 
-                  <p
-                    data-siv-reveal
-                    className="mt-6 inline-flex items-center gap-2 rounded-pill border border-ink/10 bg-white/70 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/70 backdrop-blur-sm"
-                  >
-                    <span
-                      aria-hidden
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ background: accent }}
-                    />
-                    {service.proof}
-                  </p>
+                 
                 </div>
 
                 {/* Floating imagery */}
@@ -593,10 +582,11 @@ export default function ServicesInMotion() {
           }`}
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-cobalt">
-            One loop
+             AUTOMATION / INTELLIGENCE / EFFICIENCY
           </p>
           <p className="mt-4 max-w-xs font-display text-2xl font-medium leading-snug tracking-tight text-ink sm:text-3xl">
-            Each lever is stronger when the same team pulls all five.
+            Six capabilities. One team. <br/>
+One direction: growth.
           </p>
           <Link
             href="/services"

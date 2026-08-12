@@ -49,7 +49,7 @@ export default function FinalCta() {
           id="final-cta-heading"
           className="font-display text-headline-sm"
         >
-          Ready to build something bigger?
+          Have something in mind? Let’s talk.
         </h2>
         <p data-final className="mx-auto mt-5 max-w-xl text-body text-slate">
           Every successful business begins with a strong foundation. Let&apos;s

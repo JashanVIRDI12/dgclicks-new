@@ -92,9 +92,7 @@ export default function HowWeScale() {
           data-scale-intro
           className="mt-6 max-w-md text-sm leading-relaxed text-slate sm:text-base"
         >
-          Every project begins by understanding your brand, audience, and
-          growth objectives — then we combine creativity, technology, and
-          market insight to create meaningful business impact.
+          We start by understanding your business, audience, market, and ambitions. Then we bring strategy, creativity, technology, and performance together to build solutions that make sense for where your business is going.
         </p>
       </div>
 
@@ -106,10 +104,11 @@ export default function HowWeScale() {
         <div className="flex flex-col gap-8 border-t border-ink/10 pt-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-md">
             <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-cobalt">
-              [ Understand · strategize · create · grow ]
+              [ LET’S BUILD WHAT’S NEXT]
             </p>
             <p className="mt-3 font-display text-xl font-semibold tracking-tight text-ink md:text-2xl">
-              Successful digital experiences aren&apos;t built by chance.
+             Have a goal in mind? <br/>
+             Let’s figure out the smartest way to get there.
             </p>
           </div>
           <nav
@@ -120,13 +119,13 @@ export default function HowWeScale() {
               href="/contact"
               className="inline-flex items-center gap-2 rounded-pill bg-ink px-6 py-3 text-sm font-medium text-white transition-colors duration-glass hover:bg-cobalt"
             >
-              Book a discovery call <span aria-hidden>→</span>
+              Book a call <span aria-hidden>→</span>
             </Link>
             <Link
               href="/services"
               className="inline-flex items-center gap-2 rounded-pill border border-ink/15 px-6 py-3 text-sm font-medium text-ink transition-colors duration-glass hover:border-cobalt/50 hover:text-cobalt"
             >
-              Explore services
+              Explore our services
             </Link>
           </nav>
         </div>

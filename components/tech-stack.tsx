@@ -314,16 +314,16 @@ export default function TechStack() {
               id="ts-heading"
               className="mt-4 max-w-xl font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.045em] !text-white"
             >
-              The constellation we operate.
+              The right tools for the right job.
             </h2>
           </div>
           <p
             data-ts-head
             className="max-w-xs text-sm leading-relaxed text-white/55 md:pb-1 md:text-right"
           >
-            {interactive
-              ? "Push them around — every platform snaps back to its place in the system."
-              : "Every platform has one job in the measurement loop."}
+            We work across proven platforms, frameworks, and technologies,
+            choosing the stack that best fits your business, your goals, and
+            what we’re building.
           </p>
         </div>
 

@@ -25,7 +25,7 @@ const FEATURES: ParallaxFeature[] = [
     label: "Strategic thinking",
     title: "Objectives first.",
     description:
-      "Every project begins with business objectives, not assumptions — a clear strategy behind every creative and technical decision.",
+      "Every project starts with understanding what your business needs to achieve. That objective guides the strategy, creative, technology, and decisions that follow.",
     icon: LuTarget,
     tint: "#6FB8F2",
     imageSrc: homeImg.team.src,
@@ -35,9 +35,9 @@ const FEATURES: ParallaxFeature[] = [
   {
     id: "creative",
     label: "Creative excellence",
-    title: "Design that elevates.",
+    title: "Design that makes an impact",
     description:
-      "Modern design solutions built to elevate perception and engagement — because great design should contribute to growth, not just aesthetics.",
+      "We create thoughtful, modern visuals that strengthen how your brand is perceived and make every customer touchpoint more engaging, consistent, and memorable.",
     icon: LuSparkles,
     tint: "#6FB8F2",
     imageSrc: homeImg.design.src,
@@ -47,9 +47,9 @@ const FEATURES: ParallaxFeature[] = [
   {
     id: "transparent",
     label: "Transparent communication",
-    title: "No black box.",
+    title: "Clarity at every step ",
     description:
-      "Clear timelines, clear expectations, and complete visibility — from project milestones to reporting, at every stage.",
+      "You always know what we are working on, why we are doing it, and what comes next. Clear timelines, open communication, and straightforward reporting keep you informed at every stage. ",
     icon: LuEye,
     tint: "#6FB8F2",
     imageSrc: homeImg.seo.src,
@@ -59,9 +59,9 @@ const FEATURES: ParallaxFeature[] = [
   {
     id: "results",
     label: "Results-focused execution",
-    title: "Guided by outcomes.",
+    title: "Measure. Learn. Improve.",
     description:
-      "Creative decisions guided by measurable outcomes — every campaign is monitored, analyzed, and optimized to improve visibility and conversions.",
+      "We track what happens after the work goes live. Performance insights help us understand what’s working, identify what can improve, and make smarter decisions as we move forward.",
     icon: LuTrendingUp,
     tint: "#6FB8F2",
     imageSrc: homeImg.ads.src,
@@ -71,9 +71,9 @@ const FEATURES: ParallaxFeature[] = [
   {
     id: "scalable",
     label: "Scalable solutions",
-    title: "Built to grow.",
+    title: "Grow without starting over.",
     description:
-      "Solutions built to support growth today and expansion tomorrow — never one-size-fits-all templates.",
+      "Your digital foundation should evolve with your business. We create flexible solutions that can expand, adapt, and support new opportunities as they emerge.",
     icon: LuRocket,
     tint: "#6FB8F2",
     imageSrc: homeImg.web.src,
@@ -83,9 +83,9 @@ const FEATURES: ParallaxFeature[] = [
   {
     id: "partners",
     label: "Long-term partnerships",
-    title: "Partners, not vendors.",
+    title: "We stay invested.",
     description:
-      "Focused on helping businesses evolve and succeed over time — a growth partner, not a one-off service provider.",
+      "We take the time to understand your business beyond the immediate project, building relationships that allow the strategy, work, and results to get stronger over time. ",
     icon: LuHandshake,
     tint: "#6FB8F2",
     imageSrc: homeImg.social.src,
@@ -129,7 +129,9 @@ export default function WhyBrands() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
           className="mt-6 max-w-4xl font-display text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.95] tracking-[-0.05em] !text-white"
         >
-          More than a service provider. A growth partner.
+          We don’t just deliver services.
+We connect the dots.
+
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -138,8 +140,7 @@ export default function WhyBrands() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           className="mt-7 max-w-md text-sm leading-relaxed text-white/55 sm:text-base"
         >
-          Businesses choose Digi Clicks because they need more than design.
-          They need strategic execution.
+          We take the time to understand where your business is, where you want it to go, and what digital capabilities can actually help you get there.
         </motion.p>
         <motion.p
           initial={{ opacity: 0 }}
@@ -171,8 +172,7 @@ export default function WhyBrands() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1] tracking-[-0.04em] !text-white"
         >
-          We believe great digital experiences are created when strategy,
-          creativity, and execution work together.
+          The right digital partner will make your next move clearer
         </motion.h3>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -185,7 +185,7 @@ export default function WhyBrands() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-pill bg-white px-7 py-3.5 text-sm font-medium text-ink transition-colors duration-glass hover:bg-sky"
           >
-            Book a discovery call <span aria-hidden>→</span>
+            Book a call <span aria-hidden>→</span>
           </Link>
           <Link
             href="/services"

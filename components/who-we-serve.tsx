@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import WaterRipple from "@/components/ui/water-ripple";
 import {
@@ -37,8 +37,8 @@ const SCENES: Scene[] = [
     index: "01",
     industry: "Truck logistics",
     word: "FREIGHT",
-    headline: "Loads booked before wheels roll.",
-    copy: "Lane-level campaigns that reach shippers, not job boards.",
+    headline: "Keep your trucks moving. <br />Keep your pipeline moving too.",
+    copy: "Build a stronger presence with shippers, manufacturers, distributors, and businesses actively looking for reliable transportation partners.",
     img: "/images/generated/serve-freight-4k.webp",
     alt: "Semi-truck hauling a white trailer along a mountain highway at dusk",
     stat: { value: 5.2, decimals: 1, suffix: "×", label: "shipper quote requests" },
@@ -52,8 +52,8 @@ const SCENES: Scene[] = [
     index: "02",
     industry: "Furniture & décor",
     word: "CRAFT",
-    headline: "The room sells the sofa.",
-    copy: "Room-scene creative that ends in a measured quote and a delivery date.",
+    headline: "Turn inspiration into enquiries.",
+    copy: "We help furniture and décor brands showcase their products beautifully, reach the right buyers, and create a smoother path from discovery to purchase.",
     img: "/images/generated/serve-furniture-4k.webp",
     alt: "Emerald green velvet sofa in an elegant furniture showroom with oak flooring",
     stat: { value: 3.1, decimals: 1, suffix: "×", label: "showroom visits & deliveries" },
@@ -69,8 +69,8 @@ const SCENES: Scene[] = [
     index: "03",
     industry: "Dining & cafés",
     word: "DINING",
-    headline: "From craving to booked table.",
-    copy: "Local search that ends at your host stand, not a listicle.",
+    headline: "From first craving to first booking.",
+    copy: "We help restaurants and cafés get discovered, look irresistible online, and turn local attention into reservations, visits, and repeat customers.",
     img: "/images/generated/serve-restaurant-4k.webp",
     alt: "Moody interior of an upscale restaurant with dark banquettes and warm brass light",
     stat: { value: 4.8, decimals: 1, suffix: "×", label: "reservations from search" },
@@ -84,8 +84,8 @@ const SCENES: Scene[] = [
     index: "04",
     industry: "Real estate",
     word: "ESTATE",
-    headline: "Listings that book showings.",
-    copy: "Every scroll should end in a walkthrough request.",
+    headline: "Turn property views into real conversations.",
+    copy: "We help real estate professionals showcase properties, build local visibility, and connect with buyers and sellers who are ready to make their next move.",
     img: "/images/generated/serve-realestate-4k.webp",
     alt: "Architectural photograph of a modern timber house glowing at dusk",
     stat: { value: 3, suffix: "×", label: "qualified viewings per listing" },
@@ -100,8 +100,8 @@ const SCENES: Scene[] = [
     index: "05",
     industry: "Printing & signage",
     word: "PRINT",
-    headline: "Quotes straight off the press.",
-    copy: "B2B search that lands on an instant-quote form, not a phone tree.",
+    headline: "Get seen online. Get chosen offline.",
+    copy: "From local search and service pages to campaign creative and lead generation, we help print and signage businesses attract customers who are ready to buy.",
     img: "/images/generated/serve-printing-4k.webp",
     alt: "Large-format press printing vibrant colour brochures stacked in a print shop",
     stat: { value: 5, suffix: "×", label: "quote submissions per month" },
@@ -115,8 +115,8 @@ const SCENES: Scene[] = [
     index: "06",
     industry: "Home services & trades",
     word: "TRADES",
-    headline: "Booked solid, every season.",
-    copy: "Spring roofs, summer decks, winter furnaces — demand captured early.",
+    headline: "Stay booked. Season after season.",
+    copy: "We help contractors and home service businesses capture local demand, generate qualified enquiries, and build a steady pipeline throughout the year.",
     img: "/images/generated/serve-trades-4k.webp",
     alt: "Construction crew in orange vests framing a roof at golden hour",
     stat: { value: 2.7, decimals: 1, suffix: "×", label: "booked estimates per season" },
@@ -143,6 +143,17 @@ const ROSTER: Array<{ name: string; note: string; featured?: boolean }> = [
 
 function formatStat(stat: Scene["stat"]) {
   return stat.value.toFixed(stat.decimals ?? 0);
+}
+
+// Headlines carry an inline <br /> where the copy should turn; as a plain
+// string React would print the tag, so turn the marker into a real break.
+function renderHeadline(headline: string) {
+  return headline.split(/<br\s*\/?>/i).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {part.trim()}
+    </Fragment>
+  ));
 }
 
 export default function WhoWeServe() {
@@ -548,13 +559,14 @@ export default function WhoWeServe() {
           </p>
           <h2
             data-serve-intro-heading
-            className="mt-6 font-display text-[clamp(2.8rem,6.2vw,6.5rem)] font-medium leading-[1.05] tracking-[-0.045em] !text-white"
+            className="mt-6 font-display text-[clamp(2rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-0.045em] !text-white"
           >
-            From loading docks to dinner tables.
+            We don’t specialize in industries.
+We specialize in understanding them.
+
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
-            Built for the businesses that keep Canada moving — freight, food,
-            homes, and the trades. Walk through the rooms we work in.
+            Every engagement starts with learning how your market works, what your customers care about, and where the opportunity lies.
           </p>
           {horizontal && (
             <p
@@ -682,7 +694,7 @@ export default function WhoWeServe() {
                 data-serve-headline
                 className="mt-3 font-display text-[1.6rem] font-medium leading-[1.05] tracking-[-0.02em] !text-white sm:text-3xl"
               >
-                {scene.headline}
+                {renderHeadline(scene.headline)}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/65">
                 {scene.copy}
