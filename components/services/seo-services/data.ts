@@ -279,12 +279,12 @@ export const PROCESS: ProcessStep[] = [
 /* Mid-page CTA */
 export const MID_CTA = {
   title: "Your customers are searching. Make sure they find you.",
-  copy: "Let DGClicks build a search strategy that improves visibility, attracts qualified traffic, and creates sustainable opportunities for your business.",
+  copy: "Let DigiClicks build a search strategy that improves visibility, attracts qualified traffic, and creates sustainable opportunities for your business.",
   primary: { label: "Get a free SEO audit", href: "/contact" },
   secondary: { label: "Speak with an SEO specialist", href: "/contact" },
 } as const;
 
-/* §7 — Why choose DGClicks */
+/* §7 — Why choose DigiClicks */
 export type Reason = { title: string; copy: string };
 
 export const WHY_US: Reason[] = [

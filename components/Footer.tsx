@@ -90,8 +90,8 @@ export default function Footer() {
                 <span className="font-semibold text-white">Remote bench</span> · different locations — build, tracking &amp; automation
               </p>
               <p>
-                <a href="mailto:hello@dgclicks.ca" className="link-draw font-semibold text-white">
-                  hello@dgclicks.ca
+                <a href="mailto:hello@digiclicks.ca" className="link-draw font-semibold text-white">
+                  hello@digiclicks.ca
                 </a>
               </p>
             </div>

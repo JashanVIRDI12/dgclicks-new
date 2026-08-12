@@ -4,9 +4,9 @@ import WebDevExperience from "@/components/services/website-development/WebDevEx
 import { FAQS } from "@/components/services/website-development/data";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development Company in Canada | DGClicks",
+  title: "Website Design & Development Company in Canada | DigiClicks",
   description:
-    "DGClicks is a trusted Website Design Company and Website Design and Development Company in Canada, creating modern, responsive websites tailored to your business goals.",
+    "DigiClicks is a trusted Website Design Company and Website Design and Development Company in Canada, creating modern, responsive websites tailored to your business goals.",
   keywords: [
     "website design company",
     "website design and development company",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/services/website-development" },
   openGraph: {
-    title: "Website Design & Development Company in Canada | DGClicks",
+    title: "Website Design & Development Company in Canada | DigiClicks",
     description:
       "Custom website design and development that combines exceptional design, seamless functionality, and measurable business results.",
     url: "/services/website-development",
@@ -56,7 +56,7 @@ const serviceSchema = {
   areaServed: { "@type": "Country", name: "Canada" },
   provider: {
     "@type": "ProfessionalService",
-    name: "DGClicks",
+    name: "DigiClicks",
     telephone: "+1-647-549-7017",
     email: "info@digiclicks.ca",
     address: {

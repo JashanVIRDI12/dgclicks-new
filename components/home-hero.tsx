@@ -60,7 +60,7 @@ export default function HomeHero() {
   return (
     <section id="hero" ref={ref} aria-label="Hero" className="relative">
       <RobotHero
-        backgroundText="DGCLICKS"
+        backgroundText="DIGICLICKS"
         navItemsLeft={[
           { label: "Work", href: "/#showcase" },
           { label: "Services", href: "/services" },
@@ -84,7 +84,7 @@ export default function HomeHero() {
              We Build Digital Experiences Driving Businesses Forward
             </h1>
             <p data-hero-fade className="mt-4 max-w-md text-base text-[#51617A]">
-              DGClicks brings strategy, design, marketing, and technology together to help businesses build stronger brands, better digital experiences, and more effective growth systems. From websites and branding to social media, performance marketing, creative design, and AI-powered solutions, we deliver everything.
+              DigiClicks brings strategy, design, marketing, and technology together to help businesses build stronger brands, better digital experiences, and more effective growth systems. From websites and branding to social media, performance marketing, creative design, and AI-powered solutions, we deliver everything.
 
             </p>
             <div data-hero-fade className="mt-7 flex flex-wrap gap-3">

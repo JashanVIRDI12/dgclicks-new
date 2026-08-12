@@ -57,14 +57,14 @@ export function MidCta() {
   );
 }
 
-/* ═══════════════════ §7 Why choose DGClicks ═══════════════════ */
+/* ═══════════════════ §7 Why choose DigiClicks ═══════════════════ */
 export function WhyUs() {
   return (
-    <RevealSection className="py-24 md:py-32" ariaLabel="Why choose DGClicks">
+    <RevealSection className="py-24 md:py-32" ariaLabel="Why choose DigiClicks">
       <div className="wrap">
         <SectionHead
           num="05"
-          label="Why Choose DGClicks?"
+          label="Why Choose DigiClicks?"
           title="SEO built around your market, goals and customers"
           copy="As an experienced <strong>SEO Agency</strong>, we avoid generic packages and focus on strategies shaped by your business model, competitive landscape, audience, and growth priorities."
         />

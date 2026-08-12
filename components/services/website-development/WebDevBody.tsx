@@ -374,7 +374,7 @@ export function Process() {
   );
 }
 
-/* ═══════════════════ §7 Why choose DGClicks ═══════════════════ */
+/* ═══════════════════ §7 Why choose DigiClicks ═══════════════════ */
 export function WhyUs() {
   const [open, setOpen] = useState(0);
 
@@ -384,7 +384,7 @@ export function WhyUs() {
         <SectionHead
           num="05"
           label="The difference"
-          title="Why choose DGClicks"
+          title="Why choose DigiClicks"
           copy="As a strategic website design and development company, we combine research, design, technology, and practical business thinking to create websites that support real growth."
         />
 

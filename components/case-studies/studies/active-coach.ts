@@ -11,7 +11,7 @@ export const activeCoach: CaseStudy = {
   client: "Active Coach",
   title: "Building a connected digital growth engine for Active Coach",
   overview: [
-    "Active Coach collaborated with DGClicks to enhance their digital presence. The goal was to build a connected brand ecosystem that could present the company professionally, support customer decisions, strengthen search visibility, and generate qualified enquiries.",
+    "Active Coach collaborated with DigiClicks to enhance their digital presence. The goal was to build a connected brand ecosystem that could present the company professionally, support customer decisions, strengthen search visibility, and generate qualified enquiries.",
     "Our engagement combined website design and development, a premium booklet, social media management, search engine optimization, paid advertising, and lead generation. Every touchpoint was designed to communicate the same promise: comfortable, dependable, professionally managed group transportation.",
   ],
   meta: [
@@ -128,7 +128,7 @@ export const activeCoach: CaseStudy = {
 
   solution: {
     overview: [
-      "DGClicks developed a full-service digital and brand solution centred around visibility, credibility, and conversion.",
+      "DigiClicks developed a full-service digital and brand solution centred around visibility, credibility, and conversion.",
       "We created a modern website as the primary customer destination, then connected it with SEO, paid campaigns, social media communication, and a professionally designed company booklet.",
       "The result was a unified system. Search and advertising introduced the brand, the website explained the service and captured interest, social media maintained familiarity, and the booklet strengthened direct sales conversations.",
     ],
@@ -306,7 +306,7 @@ export const activeCoach: CaseStudy = {
     performance: [
       "The strongest outcome is alignment.",
       "Active Coach's website, search presence, advertising, social media, and sales material now work together with a shared message and consistent visual standard.",
-      "Rather than treating design, content, SEO, advertising, and social media as isolated services, DGClicks built them as one growth system. This gives Active Coach a stronger platform for ongoing visibility, customer acquisition, and market expansion.",
+      "Rather than treating design, content, SEO, advertising, and social media as isolated services, DigiClicks built them as one growth system. This gives Active Coach a stronger platform for ongoing visibility, customer acquisition, and market expansion.",
     ],
   },
 
@@ -404,13 +404,13 @@ export const activeCoach: CaseStudy = {
     title: "One growth system, not six separate services",
     copy: [
       "Active Coach's website, search presence, advertising, social media, and sales material now work together with a shared message and consistent visual standard.",
-      "Rather than treating design, content, SEO, advertising, and social media as isolated services, DGClicks built them as one growth system — a stronger platform for ongoing visibility, customer acquisition, and market expansion.",
+      "Rather than treating design, content, SEO, advertising, and social media as isolated services, DigiClicks built them as one growth system — a stronger platform for ongoing visibility, customer acquisition, and market expansion.",
     ],
   },
 
   seo: {
-    title: "Active Coach Case Study — Website, SEO, Ads & Lead Gen | DGClicks",
+    title: "Active Coach Case Study — Website, SEO, Ads & Lead Gen | DigiClicks",
     description:
-      "How DGClicks built a connected digital growth engine for Active Coach: an 82% lift in organic traffic, 386+ qualified leads from Google Ads, and a 28% lower cost per qualified lead.",
+      "How DigiClicks built a connected digital growth engine for Active Coach: an 82% lift in organic traffic, 386+ qualified leads from Google Ads, and a 28% lower cost per qualified lead.",
   },
 };

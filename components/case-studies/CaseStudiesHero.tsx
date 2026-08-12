@@ -97,7 +97,7 @@ export default function CaseStudiesHero() {
           opportunity. Our case studies take you behind the finished work to
           show how we understood the problem, shaped the right approach, and
           brought together the capabilities needed to move it forward. Explore
-          the thinking, execution, and outcomes behind selected DGClicks
+          the thinking, execution, and outcomes behind selected DigiClicks
           projects.
         </p>
 

@@ -53,10 +53,10 @@ export default function CaseStudyPage({ params }: Params) {
     about: study.client,
     articleSection: "Case study",
     image: study.image,
-    author: { "@type": "Organization", name: "DGClicks" },
+    author: { "@type": "Organization", name: "DigiClicks" },
     publisher: {
       "@type": "ProfessionalService",
-      name: "DGClicks",
+      name: "DigiClicks",
       telephone: "+1-647-549-7017",
       email: "info@digiclicks.ca",
       address: {

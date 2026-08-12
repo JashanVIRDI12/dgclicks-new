@@ -35,7 +35,7 @@ export type ChallengePair = {
   title: string;
   /** What the business faced. */
   challenge: string;
-  /** What DGClicks did about it. */
+  /** What DigiClicks did about it. */
   solution: string;
 };
 
@@ -195,7 +195,7 @@ export type CaseStudy = {
 
   /**
    * The client's own service portfolio, lifted from the enumeration the
-   * brief already makes in §2 — what *they* sell, not what DGClicks
+   * brief already makes in §2 — what *they* sell, not what DigiClicks
    * delivered (that is `tags`). Drives the reel on the client plate.
    */
   clientServices?: readonly string[];
@@ -221,7 +221,7 @@ export type CaseStudy = {
   challenges: {
     /** Optional framing paragraphs above the table. */
     lead?: readonly string[];
-    /** Column headings — some briefs use "Business Priority / DGClicks Response". */
+    /** Column headings — some briefs use "Business Priority / DigiClicks Response". */
     challengeLabel?: string;
     solutionLabel?: string;
     /** Empty when the brief framed the section as priorities rather than pairs. */

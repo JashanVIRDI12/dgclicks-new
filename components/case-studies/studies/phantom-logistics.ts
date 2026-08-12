@@ -2,7 +2,7 @@ import type { CaseStudy } from "../types";
 
 /* ————————————————————————————————————————————————————————————————
    PHANTOM LOGISTICS — website and corporate booklet.
-   The brief frames §3 as "Business Priority / DGClicks Response",
+   The brief frames §3 as "Business Priority / DigiClicks Response",
    so the column labels are overridden rather than reworded.
    ———————————————————————————————————————————————————————————————— */
 
@@ -12,7 +12,7 @@ export const phantomLogistics: CaseStudy = {
   title: "Driving Phantom Logistics towards a stronger digital presence",
   overview: [
     "Phantom Logistics delivers transportation services across a wide range of freight requirements, from everyday commercial shipments to time-sensitive and specialized loads. The company needed a digital identity capable of presenting this versatility through a clear, professional, and customer-focused experience.",
-    "DGClicks designed and developed a modern website supported by a professionally structured corporate booklet. Together, these assets give Phantom Logistics a consistent platform for communicating its services, operational strengths and customer commitment.",
+    "DigiClicks designed and developed a modern website supported by a professionally structured corporate booklet. Together, these assets give Phantom Logistics a consistent platform for communicating its services, operational strengths and customer commitment.",
     "The final experience brings the company's capabilities into focus while helping shippers, business partners and prospective drivers connect with the right information and take the next step confidently.",
   ],
   meta: [
@@ -69,7 +69,7 @@ export const phantomLogistics: CaseStudy = {
   },
 
   /* Same facing-ledger treatment as Harrier. The brief's own column
-     labels are kept — the pairs read as Business priority / DGClicks
+     labels are kept — the pairs read as Business priority / DigiClicks
      response either way, only the layout differs. */
   challengeSolutionLayout: "merged",
 
@@ -79,12 +79,12 @@ export const phantomLogistics: CaseStudy = {
 
   challenges: {
     challengeLabel: "Business priority",
-    solutionLabel: "DGClicks response",
+    solutionLabel: "DigiClicks response",
     /* The merged layout drops `solution.overview`, so the statement that
        used to open §4 leads the ledger instead and no brief copy is
        lost. The overview stays on the study for the split layout. */
     lead: [
-      "DGClicks developed a customer-oriented digital system that brings clarity to a highly versatile transportation business.",
+      "DigiClicks developed a customer-oriented digital system that brings clarity to a highly versatile transportation business.",
     ],
     pairs: [
       {
@@ -134,7 +134,7 @@ export const phantomLogistics: CaseStudy = {
 
   solution: {
     overview: [
-      "DGClicks developed a customer-oriented digital system that brings clarity to a highly versatile transportation business.",
+      "DigiClicks developed a customer-oriented digital system that brings clarity to a highly versatile transportation business.",
       "The website was shaped around three essential customer questions: what transportation services are available, which solution fits the shipment, and how the customer connects with the right team. This framework informed the website hierarchy, page structure, navigation, and call-to-action strategy.",
       "The corporate booklet followed the same communication logic, transforming the wider service offering into a concise sales narrative that the Phantom Logistics team can use across direct business interactions.",
     ],
@@ -357,14 +357,14 @@ export const phantomLogistics: CaseStudy = {
     title: "A brand experience built around accessibility",
     copy: [
       "The Phantom Logistics project focused on making a versatile transportation business easier to understand, explore, and engage with.",
-      "Through intelligent service organization, responsive design and purposeful content, DGClicks created a website that connects customers with relevant information at every stage of their decision journey.","The corporate booklet carries the same clarity into direct business conversations, giving Phantom Logistics a consistent and professional identity across digital and presentation environments.",
+      "Through intelligent service organization, responsive design and purposeful content, DigiClicks created a website that connects customers with relevant information at every stage of their decision journey.","The corporate booklet carries the same clarity into direct business conversations, giving Phantom Logistics a consistent and professional identity across digital and presentation environments.",
       "The completed platform reflects a company equipped to handle diverse transportation requirements while remaining accessible, responsive, and ready to move business forward.",
     ],
   },
 
   seo: {
-    title: "Phantom Logistics Case Study — Trucking Website & Booklet | DGClicks",
+    title: "Phantom Logistics Case Study — Trucking Website & Booklet | DigiClicks",
     description:
-      "How DGClicks organized a broad trucking and freight portfolio into a clear, quote-focused website and a corporate booklet for Phantom Logistics Inc.",
+      "How DigiClicks organized a broad trucking and freight portfolio into a clear, quote-focused website and a corporate booklet for Phantom Logistics Inc.",
   },
 };

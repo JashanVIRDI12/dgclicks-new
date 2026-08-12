@@ -102,8 +102,8 @@ export default function Contact() {
             <ul className="mt-10 space-y-5">
               <li>
                 <p className={fieldLabel}>Email</p>
-                <a href="mailto:hello@dgclicks.ca" className="link-draw font-display text-xl font-semibold text-ink">
-                  hello@dgclicks.ca
+                <a href="mailto:hello@digiclicks.ca" className="link-draw font-display text-xl font-semibold text-ink">
+                  hello@digiclicks.ca
                 </a>
               </li>
               <li>

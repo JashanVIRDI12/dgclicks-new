@@ -4,9 +4,9 @@ import SeoExperience from "@/components/services/seo-services/SeoExperience";
 import { FAQS } from "@/components/services/seo-services/data";
 
 export const metadata: Metadata = {
-  title: "Professional SEO Services in Canada | DGClicks",
+  title: "Professional SEO Services in Canada | DigiClicks",
   description:
-    "Looking for reliable <strong>SEO Services</strong> in Canada? DGClicks helps businesses increase organic traffic, improve Google rankings, and generate qualified leads through data-driven SEO strategies.",
+    "Looking for reliable <strong>SEO Services</strong> in Canada? DigiClicks helps businesses increase organic traffic, improve Google rankings, and generate qualified leads through data-driven SEO strategies.",
   keywords: [
     "seo services",
     "seo agency",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/services/seo-services" },
   openGraph: {
-    title: "Professional SEO Services in Canada | DGClicks",
+    title: "Professional SEO Services in Canada | DigiClicks",
     description:
       "SEO services that improve search visibility, attract qualified traffic, and generate sustainable growth through strategic optimization and data-driven execution.",
     url: "/services/seo-services",
@@ -53,7 +53,7 @@ const serviceSchema = {
   areaServed: { "@type": "Country", name: "Canada" },
   provider: {
     "@type": "ProfessionalService",
-    name: "DGClicks",
+    name: "DigiClicks",
     telephone: "+1-647-549-7017",
     email: "info@digiclicks.ca",
     address: {

@@ -4,7 +4,7 @@ import CaseStudiesExperience from "@/components/case-studies/CaseStudiesExperien
 import { CASE_STUDIES } from "@/components/case-studies/studies";
 
 export const metadata: Metadata = {
-  title: "Case Studies | DGClicks",
+  title: "Case Studies | DigiClicks",
   description:
     "Website design, SEO, paid advertising, social media and brand production work for Canadian transportation, freight and logistics businesses — documented end to end.",
   keywords: [
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/case-studies" },
   openGraph: {
-    title: "Case Studies | DGClicks",
+    title: "Case Studies | DigiClicks",
     description:
-      "See what happens when strategy gets put to work — the thinking, execution, and outcomes behind selected DGClicks projects.",
+      "See what happens when strategy gets put to work — the thinking, execution, and outcomes behind selected DigiClicks projects.",
     url: "/case-studies",
     type: "website",
     locale: "en_CA",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const listSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "DGClicks case studies",
+  name: "DigiClicks case studies",
   itemListElement: CASE_STUDIES.map((s, i) => ({
     "@type": "ListItem",
     position: i + 1,

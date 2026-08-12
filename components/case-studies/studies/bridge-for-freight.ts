@@ -2,7 +2,7 @@ import type { CaseStudy } from "../types";
 
 /* ————————————————————————————————————————————————————————————————
    BRIDGE FOR FREIGHT — enterprise logistics website and booklet.
-   §3 uses the brief's "Business Priority / DGClicks Solution" labels.
+   §3 uses the brief's "Business Priority / DigiClicks Solution" labels.
    ———————————————————————————————————————————————————————————————— */
 
 export const bridgeForFreight: CaseStudy = {
@@ -11,7 +11,7 @@ export const bridgeForFreight: CaseStudy = {
   title: "Creating a smarter digital framework for modern freight",
   overview: [
     "Bridge for Freight operates across an interconnected logistics ecosystem where every shipment involves planning, coordination, visibility, and precise execution.",
-    "DGClicks was engaged to translate that operational depth into a refined digital presence that enterprise customers could understand and trust. We designed and developed a contemporary website supported by a professionally designed corporate booklet, creating two connected tools for digital discovery and direct business communication.",
+    "DigiClicks was engaged to translate that operational depth into a refined digital presence that enterprise customers could understand and trust. We designed and developed a contemporary website supported by a professionally designed corporate booklet, creating two connected tools for digital discovery and direct business communication.",
     "The completed brand experience positions Bridge for Freight as a capable logistics partner while giving prospective clients a clear view of its services, processes, technology and sector expertise.",
   ],
   meta: [
@@ -67,7 +67,7 @@ export const bridgeForFreight: CaseStudy = {
   },
 
   /* Same facing-ledger treatment as Active Coach. The brief's own column
-     labels are kept — the pairs read as Business priority / DGClicks
+     labels are kept — the pairs read as Business priority / DigiClicks
      solution either way, only the layout differs. */
   challengeSolutionLayout: "merged",
 
@@ -77,12 +77,12 @@ export const bridgeForFreight: CaseStudy = {
 
   challenges: {
     challengeLabel: "Business priority",
-    solutionLabel: "DGClicks solution",
+    solutionLabel: "DigiClicks solution",
     /* The merged layout drops `solution.overview`, so the statement that
        used to open §4 leads the ledger instead and no brief copy is
        lost. The overview stays on the study for the split layout. */
     lead: [
-      "DGClicks created a connected communication system built around three principles: clarity, credibility and progression.",
+      "DigiClicks created a connected communication system built around three principles: clarity, credibility and progression.",
     ],
     pairs: [
       {
@@ -132,7 +132,7 @@ export const bridgeForFreight: CaseStudy = {
 
   solution: {
     overview: [
-      "DGClicks created a connected communication system built around three principles: clarity, credibility and progression.",
+      "DigiClicks created a connected communication system built around three principles: clarity, credibility and progression.",
       "Clarity helped prospective customers understand the service portfolio. Credibility came from detailed capability presentation, process transparency and a confident visual identity. Progression guided visitors from initial discovery towards service exploration and enquiry.",
       "The website and booklet were developed as two expressions of the same brand. The website provides depth and interaction, while the booklet delivers a focused narrative suited to direct conversations.",
     ],
@@ -369,14 +369,14 @@ export const bridgeForFreight: CaseStudy = {
     title: "A digital platform that reflects operational intelligence",
     copy: [
       "The Bridge for Freight project centred on turning a broad logistics offering into a clear and connected business story.",
-      "Through strategic content architecture, intelligent design and consistent presentation, DGClicks created a website that allows enterprise customers to understand the company's capabilities with greater ease. The corporate booklet carries the same story into meetings and direct business conversations.",
+      "Through strategic content architecture, intelligent design and consistent presentation, DigiClicks created a website that allows enterprise customers to understand the company's capabilities with greater ease. The corporate booklet carries the same story into meetings and direct business conversations.",
       "The final result is a cohesive brand platform that presents Bridge for Freight as organized, informed, and equipped to coordinate modern supply chains at scale.",
     ],
   },
 
   seo: {
-    title: "Bridge for Freight Case Study — Enterprise Logistics Website | DGClicks",
+    title: "Bridge for Freight Case Study — Enterprise Logistics Website | DigiClicks",
     description:
-      "How DGClicks turned a broad enterprise logistics offering — road, air, sea, warehousing, distribution and last-mile — into one connected website and corporate booklet.",
+      "How DigiClicks turned a broad enterprise logistics offering — road, air, sea, warehousing, distribution and last-mile — into one connected website and corporate booklet.",
   },
 };

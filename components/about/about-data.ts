@@ -40,7 +40,7 @@ export const ORIGIN = {
   eyebrow: "Who we are",
   heading: "We ask before we answer",
   paragraphs: [
-    "DGClicks was built around a simple idea: good digital work starts with asking better questions. Before recommending a direction, we want to understand how the business works, what customers expect, and where the real opportunity lies.",
+    "DigiClicks was built around a simple idea: good digital work starts with asking better questions. Before recommending a direction, we want to understand how the business works, what customers expect, and where the real opportunity lies.",
     "That mindset shapes the way we work. We stay curious, challenge easy assumptions, and bring different perspectives to the table. It allows us to create work that feels considered rather than formulaic, and relevant to the business rather than simply following what everyone else is doing.",
   ],
   quote: "We don’t want to be the team that simply takes the brief. We want to understand what should be done, and why.",

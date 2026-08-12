@@ -1,7 +1,7 @@
 import type { CaseStudy } from "../types";
 
 /* ————————————————————————————————————————————————————————————————
-   DEE GEE GRAPHICS — the parent company behind DGClicks.
+   DEE GEE GRAPHICS — the parent company behind DigiClicks.
    Not a client engagement: this study documents the combined print +
    digital ecosystem, so §3 carries the brief's "Business Advantage /
    Value Delivered" framing and §5 carries the working method.
@@ -12,7 +12,7 @@ export const deeGeeGraphics: CaseStudy = {
   client: "Dee Gee Graphics",
   title: "From printing to digital solutions, we provide it all",
   overview: [
-    "Dee Gee Graphics is the parent company behind DGClicks, bringing physical branding, commercial printing, and digital marketing under one connected business ecosystem.",
+    "Dee Gee Graphics is the parent company behind DigiClicks, bringing physical branding, commercial printing, and digital marketing under one connected business ecosystem.",
     "Based in Caledon, Ontario, the company serves businesses across Canada and the United States with solutions designed to improve visibility, strengthen recognition and create consistent customer experiences.",
   ],
   meta: [
@@ -59,11 +59,11 @@ export const deeGeeGraphics: CaseStudy = {
     ],
     businessOverview: [
       "Design, production and installation are coordinated through one team, allowing creative concepts to move efficiently from planning to final execution.",
-      "Years of working directly with business owners also gave the company a deeper understanding of what brands need beyond physical production. DGClicks was established to extend that expertise into websites, search, social media, paid campaigns and digital growth.",
+      "Years of working directly with business owners also gave the company a deeper understanding of what brands need beyond physical production. DigiClicks was established to extend that expertise into websites, search, social media, paid campaigns and digital growth.",
     ],
     projectSummary: [
       "Dee Gee Graphics manages the physical expression of a brand. Its work appears across commercial vehicles, storefronts, workplaces, events, uniforms, packaging and printed marketing materials.",
-      "DGClicks manages the digital presence and growth of a brand, through website design and development, search engine optimization, social media management, paid advertising, content development, lead generation and digital strategy.",
+      "DigiClicks manages the digital presence and growth of a brand, through website design and development, search engine optimization, social media management, paid advertising, content development, lead generation and digital strategy.",
       "The two units allow businesses to access specialized creative, production and marketing capabilities through one wider relationship. This makes it possible to carry a single identity across a website, vehicle fleet, storefront, company booklet, apparel and digital campaign without losing consistency between formats.",
     ],
   },
@@ -122,9 +122,9 @@ export const deeGeeGraphics: CaseStudy = {
 
   solution: {
     overview: [
-      "Dee Gee Graphics and DGClicks operate as two specialized business units inside one company.",
+      "Dee Gee Graphics and DigiClicks operate as two specialized business units inside one company.",
       "Dee Gee Graphics covers vehicle wraps, fleet graphics, storefront signage, channel letters, window and floor graphics, wall murals, wide-format displays, stationery, custom garments, decals and labels — with installation support and shipping across Canada and the United States.",
-      "Through DGClicks, the same businesses can access website design and development, search engine optimization, social media management, paid media campaigns, content strategy, lead generation, landing page development, performance reporting, marketing automation, AI enablement and ongoing digital support.",
+      "Through DigiClicks, the same businesses can access website design and development, search engine optimization, social media management, paid media campaigns, content strategy, lead generation, landing page development, performance reporting, marketing automation, AI enablement and ongoing digital support.",
     ],
     approach: {
       copy: [
@@ -307,15 +307,15 @@ export const deeGeeGraphics: CaseStudy = {
   closing: {
     title: "One business ecosystem for modern brand building",
     copy: [
-      "Dee Gee Graphics and DGClicks give businesses access to physical branding, print production and digital growth through one connected company.",
+      "Dee Gee Graphics and DigiClicks give businesses access to physical branding, print production and digital growth through one connected company.",
       "The structure combines hands-on production capability with website development and marketing expertise, allowing brands to maintain a consistent presence across every major customer touchpoint.",
       "Backed by 100+ customers and 999+ delivered projects, the ecosystem is built to support businesses looking for practical execution, creative consistency and room to grow.",
     ],
   },
 
   seo: {
-    title: "Dee Gee Graphics — Print, Signage & Digital Ecosystem | DGClicks",
+    title: "Dee Gee Graphics — Print, Signage & Digital Ecosystem | DigiClicks",
     description:
-      "Dee Gee Graphics is the parent company behind DGClicks — vehicle wraps, signage and commercial print alongside websites, SEO and paid growth. 100+ customers, 999+ projects delivered.",
+      "Dee Gee Graphics is the parent company behind DigiClicks — vehicle wraps, signage and commercial print alongside websites, SEO and paid growth. 100+ customers, 999+ projects delivered.",
   },
 };

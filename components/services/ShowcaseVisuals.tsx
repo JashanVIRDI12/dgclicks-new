@@ -19,7 +19,7 @@ export function BrowserViz({ accent }: VizProps) {
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="ml-3 flex-1 truncate rounded-md bg-white/[0.05] px-3 py-1.5 font-mono text-[10px] tracking-wide text-white/40">
-          dgclicks.com/growth
+          digiclicks.com/growth
         </span>
         <span className="h-2 w-2 rounded-full" style={{ background: accent }} />
       </div>

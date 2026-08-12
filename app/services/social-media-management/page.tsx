@@ -4,9 +4,9 @@ import SmmExperience from "@/components/services/social-media-management/SmmExpe
 import { FAQS } from "@/components/services/social-media-management/data";
 
 export const metadata: Metadata = {
-  title: "Social Media Marketing Services in Canada | DGClicks",
+  title: "Social Media Marketing Services in Canada | DigiClicks",
   description:
-    "DGClicks provides strategic Social Media Marketing services in Canada, helping businesses build awareness, engage audiences, generate leads, and grow across leading platforms.",
+    "DigiClicks provides strategic Social Media Marketing services in Canada, helping businesses build awareness, engage audiences, generate leads, and grow across leading platforms.",
   keywords: [
     "social media marketing",
     "social media management",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/services/social-media-management" },
   openGraph: {
-    title: "Social Media Marketing Services in Canada | DGClicks",
+    title: "Social Media Marketing Services in Canada | DigiClicks",
     description:
       "Strategy, content, publishing, community engagement, and paid social — managed as one system and reported on every month.",
     url: "/services/social-media-management",
@@ -56,7 +56,7 @@ const serviceSchema = {
   areaServed: { "@type": "Country", name: "Canada" },
   provider: {
     "@type": "ProfessionalService",
-    name: "DGClicks",
+    name: "DigiClicks",
     telephone: "+1-647-549-7017",
     email: "info@digiclicks.ca",
     address: {

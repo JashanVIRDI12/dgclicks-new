@@ -172,17 +172,17 @@ export function Tools() {
   );
 }
 
-/* ═══════════════════ §10 Why choose DGClicks ═══════════════════ */
+/* ═══════════════════ §10 Why choose DigiClicks ═══════════════════ */
 export function WhyUs() {
   return (
     <RevealSection
       className="border-t border-white/[0.08] bg-white/[0.015] py-24 md:py-32"
-      ariaLabel="Why choose DGClicks"
+      ariaLabel="Why choose DigiClicks"
     >
       <div className="wrap">
         <SectionHead
           num="08"
-          label="Why Choose DGClicks?"
+          label="Why Choose DigiClicks?"
           title="Strategy, creativity and consistent execution under one roof"
           copy="As a results-focused Social Media Marketing Agency, we go beyond posting content. We build organized systems that help businesses communicate professionally, connect with customers, and make better marketing decisions."
         />

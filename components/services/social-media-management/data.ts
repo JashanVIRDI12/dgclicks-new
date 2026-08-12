@@ -24,7 +24,7 @@ export const LIME = "#CEDB58";
 export const HERO = {
   eyebrow: "Social media management",
   headline: "Social media management & marketing services in Canada",
-  sub: "Turning social media into a powerful business growth channel. As a results-focused <strong>Social Media Marketing Agency</strong>, DGClicks helps Canadian businesses create engaging content, reach the right audience, and turn online engagement into measurable opportunities.",
+  sub: "Turning social media into a powerful business growth channel. As a results-focused <strong>Social Media Marketing Agency</strong>, DigiClicks helps Canadian businesses create engaging content, reach the right audience, and turn online engagement into measurable opportunities.",
   primary: { label: "Get a free consultation", href: "/contact" },
   secondary: { label: "Book a call", href: "/contact" },
 } as const;
@@ -74,7 +74,7 @@ export const HERO_CALENDAR: { month: string; posts: CalendarPost[] } = {
 export const TRUSTED = {
   label: "Trusted by businesses across Canada",
   title: "Trusted by businesses across Canada",
-  copy: "Growing local companies and established brands trust DGClicks to build consistent, engaging, and professionally managed social media presences using the right <strong>Social Media Strategy</strong>.",
+  copy: "Growing local companies and established brands trust DigiClicks to build consistent, engaging, and professionally managed social media presences using the right <strong>Social Media Strategy</strong>.",
   sectors: [
     "Healthcare",
     "Real Estate",
@@ -93,7 +93,7 @@ export type Quote = { quote: string; role: string; company: string };
 export const QUOTES: Quote[] = [
   {
     quote:
-      "DGClicks completely transformed our social media presence. We started seeing consistent engagement and real customer inquiries within the first month.",
+      "DigiClicks completely transformed our social media presence. We started seeing consistent engagement and real customer inquiries within the first month.",
     role: "Account Manager",
     company: "Active Coach",
   },
@@ -257,7 +257,7 @@ export const PLATFORMS: Platform[] = [
 /* Mid-page CTA */
 export const MID_CTA = {
   title: "Ready to build a stronger social media presence?",
-  copy: "Let DGClicks create a consistent content and engagement system that helps your business stay visible, credible, and connected with the right audience.",
+  copy: "Let DigiClicks create a consistent content and engagement system that helps your business stay visible, credible, and connected with the right audience.",
   primary: { label: "Get a free quote", href: "/contact" },
   secondary: { label: "Book a call", href: "/contact" },
 } as const;
@@ -400,7 +400,7 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-/* §10 — Why choose DGClicks */
+/* §10 — Why choose DigiClicks */
 export type Reason = { title: string; copy: string };
 
 export const WHY_US: Reason[] = [
@@ -496,8 +496,8 @@ export const FAQS: Faq[] = [
     a: "The cost of <strong>Social Media Management Services</strong> depends on the number of platforms, posting frequency, creative requirements, video production, engagement scope, and paid advertising needs.",
   },
   {
-    q: "Why should I choose DGClicks?",
-    a: "DGClicks combines planning, creative production, account management, analytics, and continuous improvement within one organized service.",
+    q: "Why should I choose DigiClicks?",
+    a: "DigiClicks combines planning, creative production, account management, analytics, and continuous improvement within one organized service.",
   },
 ];
 

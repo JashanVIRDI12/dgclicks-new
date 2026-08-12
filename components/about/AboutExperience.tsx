@@ -93,7 +93,7 @@ function Hero() {
             We build digital with business in mind
           </h1>
           <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-slate sm:text-lg">
-            DGClicks brings strategy, design, technology, and marketing together to help businesses build stronger digital foundations and create meaningful growth. We work as an extension of your team, bringing the right expertise to every stage of the journey. 
+            DigiClicks brings strategy, design, technology, and marketing together to help businesses build stronger digital foundations and create meaningful growth. We work as an extension of your team, bringing the right expertise to every stage of the journey. 
           </p>
 
           <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-4">
@@ -201,7 +201,7 @@ function StudioBench() {
           Based in Canada. Built to work anywhere.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate">
-          DGClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
+          DigiClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
         </p>
       </div>
 
@@ -411,7 +411,7 @@ function Proof() {
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-slate">
-            The conversations, rough ideas, working sessions, iterations, and details behind what eventually goes live. A closer look at DGClicks while the work is still being made.
+            The conversations, rough ideas, working sessions, iterations, and details behind what eventually goes live. A closer look at DigiClicks while the work is still being made.
           </p>
         </div>
 

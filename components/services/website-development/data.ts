@@ -214,7 +214,7 @@ export const PROCESS: ProcessStep[] = [
   },
 ];
 
-/* §7 — Why choose DGClicks */
+/* §7 — Why choose DigiClicks */
 export type Reason = { title: string; copy: string };
 
 export const WHY_US: Reason[] = [
@@ -344,7 +344,7 @@ export type Quote = {
 export const QUOTES: Quote[] = [
   {
     quote:
-      "DGClicks completely transformed our online presence. Their team understood our business, delivered a modern website that reflected our brand, and made the entire process smooth from start to finish. We've received great feedback from both existing and potential clients.",
+      "DigiClicks completely transformed our online presence. Their team understood our business, delivered a modern website that reflected our brand, and made the entire process smooth from start to finish. We've received great feedback from both existing and potential clients.",
     name: "Operations Lead",
     role: "Operations Lead",
     company: "Active Coach",
@@ -353,7 +353,7 @@ export const QUOTES: Quote[] = [
   },
   {
     quote:
-      "Working with DGClicks was a fantastic experience. Their attention to detail, responsive communication, and ability to turn our ideas into a professional website exceeded our expectations. The final result has helped us present our business with greater confidence.",
+      "Working with DigiClicks was a fantastic experience. Their attention to detail, responsive communication, and ability to turn our ideas into a professional website exceeded our expectations. The final result has helped us present our business with greater confidence.",
     name: "Director",
     role: "Director",
     company: "Via Bus",
@@ -361,7 +361,7 @@ export const QUOTES: Quote[] = [
   },
   {
     quote:
-      "From planning and design to launch and support, the DGClicks team delivered exactly what they promised. The website is fast, user-friendly, and easy for our team to manage. We appreciated their professionalism and transparent approach throughout the project.",
+      "From planning and design to launch and support, the DigiClicks team delivered exactly what they promised. The website is fast, user-friendly, and easy for our team to manage. We appreciated their professionalism and transparent approach throughout the project.",
     name: "Owner",
     role: "Owner",
     company: "Harrier Transport",

@@ -11,7 +11,7 @@ export const harrierTransport: CaseStudy = {
   client: "Harrier Transport",
   title: "Driving a stronger digital presence for Harrier Transport",
   overview: [
-    "Harrier Transport approached DGClicks with a clear ambition: to create a modern and cohesive brand presence that reflected the professionalism, reach and operational capabilities of its transportation business.",
+    "Harrier Transport approached DigiClicks with a clear ambition: to create a modern and cohesive brand presence that reflected the professionalism, reach and operational capabilities of its transportation business.",
     "Our role extended across three core areas. We designed and developed a contemporary website, created a polished corporate booklet and established a consistent social media presence across Facebook, LinkedIn and Instagram.",
     "The result is a connected brand ecosystem that helps Harrier Transport present its services clearly, communicate with confidence and create a stronger first impression across every customer touchpoint.",
   ],
@@ -60,7 +60,7 @@ export const harrierTransport: CaseStudy = {
     ],
     projectSummary: [
       "Harrier Transport already possessed the operational experience and service capabilities required to support a wide range of transportation needs. The next step was to translate that strength into a digital and visual identity that felt equally established.",
-      "DGClicks developed a unified communication system across the website, corporate booklet and social media channels. Each platform was given a distinct purpose while remaining aligned with the same brand positioning, design language and professional tone.",
+      "DigiClicks developed a unified communication system across the website, corporate booklet and social media channels. Each platform was given a distinct purpose while remaining aligned with the same brand positioning, design language and professional tone.",
     ],
   },
 
@@ -117,7 +117,7 @@ export const harrierTransport: CaseStudy = {
 
   solution: {
     overview: [
-      "DGClicks approached the project as a complete brand communication assignment rather than three separate deliverables.",
+      "DigiClicks approached the project as a complete brand communication assignment rather than three separate deliverables.",
       "The website became the central digital platform. The booklet supported direct business development, while social media created regular opportunities for visibility and engagement.",
       "Together, these elements gave Harrier Transport a cohesive presence that reflects the scale, coordination, and reliability of its transportation services.",
     ],
@@ -385,14 +385,14 @@ export const harrierTransport: CaseStudy = {
     title: "A connected brand built for the road ahead",
     copy: [
       "Harrier Transport required more than a visually appealing website. The company needed a digital presence that could organize its capabilities, strengthen customer confidence and support conversations across multiple platforms.",
-      "By connecting website development, booklet design and social media management under one strategic direction, DGClicks created a brand experience that feels consistent, professional and prepared for continued growth.",
+      "By connecting website development, booklet design and social media management under one strategic direction, DigiClicks created a brand experience that feels consistent, professional and prepared for continued growth.",
       "The final outcome gives Harrier Transport a clearer way to communicate what it does, who it serves and why businesses can confidently begin their next transportation conversation.",
     ],
   },
 
   seo: {
-    title: "Harrier Transport Case Study — Website, Booklet & Social | DGClicks",
+    title: "Harrier Transport Case Study — Website, Booklet & Social | DigiClicks",
     description:
-      "How DGClicks built a connected brand ecosystem for Harrier Transport: a modern transportation website, a corporate booklet, and a consistent presence across Facebook, LinkedIn and Instagram.",
+      "How DigiClicks built a connected brand ecosystem for Harrier Transport: a modern transportation website, a corporate booklet, and a consistent presence across Facebook, LinkedIn and Instagram.",
   },
 };

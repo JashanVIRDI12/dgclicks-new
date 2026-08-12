@@ -61,7 +61,7 @@ export default function About() {
          Based in Canada. Built to work anywhere.
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-slate">
-          DGClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
+          DigiClicks is based in Caledon, Ontario, with a collaborative team bringing together talent across different locations. Our setup gives us the best of both worlds: local understanding with the flexibility to bring the right people into every project.
         </p>
       </div>
 
