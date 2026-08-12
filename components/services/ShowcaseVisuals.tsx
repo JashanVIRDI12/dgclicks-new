@@ -1,7 +1,7 @@
 "use client";
 
 /* ————————————————————————————————————————————————————————————————
-   SHOWCASE VISUALS — code-drawn instrument panels for the five
+   SHOWCASE VISUALS — code-drawn instrument panels for the six
    featured spreads. Everything is SVG/CSS so it themes to the brand,
    stays crisp at any size, and animates on scroll. No stock chrome.
    Each accepts an `accent` and animates when `data-viz-in` fires
@@ -111,6 +111,68 @@ export function AnalyticsViz({ accent }: VizProps) {
       <div className="mt-3 flex justify-between font-mono text-[9px] uppercase tracking-widest text-white/35">
         <span>63 page-one terms</span>
         <span style={{ color: accent }}>▲ climbing</span>
+      </div>
+    </div>
+  );
+}
+
+/* — Engagement panel (Social Media Management) —
+   A scheduled post beside the week it produced. The figures name the
+   metrics the work is judged on; the bars are a shape, not a claim. */
+export function SocialViz({ accent }: VizProps) {
+  const week = [34, 48, 41, 62, 55, 78, 92];
+  return (
+    <div className="viz-panel relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#0c0e14] p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/40">
+          Content calendar
+        </p>
+        <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-white/50">
+          Scheduled
+        </span>
+      </div>
+
+      {/* the queued post */}
+      <div className="mt-4 flex gap-3 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3">
+        <span
+          className="viz-mark grid h-9 w-9 shrink-0 place-items-center rounded-full text-[10px] font-bold text-[#070707]"
+          style={{ background: accent }}
+        >
+          DG
+        </span>
+        <div className="min-w-0 flex-1 space-y-2 pt-1">
+          <span className="block h-1.5 w-full rounded-full bg-white/[0.14]" />
+          <span className="block h-1.5 w-[72%] rounded-full bg-white/[0.09]" />
+        </div>
+      </div>
+
+      {/* the week it produced */}
+      <div className="mt-4 flex items-end gap-1.5" style={{ height: 40 }}>
+        {week.map((h, i) => (
+          <span
+            key={i}
+            className="viz-bar flex-1 rounded-sm"
+            style={{
+              height: `${h}%`,
+              background: i === week.length - 1 ? accent : "rgba(255,255,255,0.12)",
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/8 pt-4">
+        {[
+          { k: "Reach", v: "impressions" },
+          { k: "Engaged", v: "interactions" },
+          { k: "Enquiries", v: "messages" },
+        ].map((s) => (
+          <div key={s.v}>
+            <p className="font-display text-sm font-semibold text-white">{s.k}</p>
+            <p className="font-mono text-[8.5px] uppercase tracking-widest text-white/40">
+              {s.v}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -274,6 +336,8 @@ export function FeaturedViz({ kind, accent }: { kind: string; accent: string }) 
       return <BrowserViz accent={accent} />;
     case "analytics":
       return <AnalyticsViz accent={accent} />;
+    case "social":
+      return <SocialViz accent={accent} />;
     case "ads":
       return <AdsViz accent={accent} />;
     case "brand":

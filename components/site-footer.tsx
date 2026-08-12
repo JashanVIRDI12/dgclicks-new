@@ -3,6 +3,7 @@ import BrandLogo from "@/components/brand-logo";
 
 const nav = [
   { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "AI Solutions", href: "/ai" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

@@ -1,0 +1,297 @@
+/* ————————————————————————————————————————————————————————————————
+   CASE STUDIES — the shared content contract.
+
+   Every case study is one `CaseStudy` object rendered by one renderer
+   (`CaseStudyExperience`), so the client-approved format holds across
+   every project without the markup being re-implemented per page:
+
+     1  Hero              — title, overview, industry, duration, live link
+     2  About the client  — introduction, business overview, project summary
+     3  Business challenges — challenge ↔ solution, two columns
+     4  Our solution      — overview, development approach, implementation
+     5  Key features      — core features & functional highlights
+     6  Technology stack
+     7  Business results  — KPIs, business impact, performance improvements
+     8  Project gallery   — screenshots, booklet, mobile/web UI
+     9  Closing statement
+
+   Optional fields exist so a study can omit what the brief did not
+   supply (KPIs, team size, a booklet) rather than inventing it.
+   ———————————————————————————————————————————————————————————————— */
+
+export const ACCENT = "#4D9FFF";
+export const LIME = "#CEDB58";
+
+/** §1 — one fact on the hero spec rail. `href` turns it into a link. */
+export type MetaField = {
+  label: string;
+  value: string;
+  href?: string;
+};
+
+/** §3 — one row of the challenge ↔ solution table. */
+export type ChallengePair = {
+  /** Short name for the tension, used as the row heading. */
+  title: string;
+  /** What the business faced. */
+  challenge: string;
+  /** What DGClicks did about it. */
+  solution: string;
+};
+
+/** §5 — one key feature or functional highlight. */
+export type Feature = {
+  title: string;
+  copy: string;
+};
+
+/** §8 — one real capture. `width`/`height` are the file's true pixel
+    dimensions, so the frame can be drawn at the capture's own aspect
+    ratio and never crop it. */
+export type Capture = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+/** A capture shown on its own, with its own caption. */
+export type GalleryShot = Capture & { caption: string };
+
+/** One page of the site shown on both devices at once. */
+export type DeviceCombo = {
+  caption: string;
+  desktop: Capture;
+  phone: Capture;
+};
+
+/**
+ * §8 — one gallery group. A group shows real captures (`shots` or
+ * `combos`) or indexes surfaces we have no capture of (`items`);
+ * `frame` picks the chrome drawn around them.
+ *  - "carousel" — laptop with its phone attached, one page at a time
+ *  - "phone" — device frame, for mobile-only captures
+ *  - "plate" — a plain bordered plate at the file's own aspect ratio,
+ *    for creative laid out at a fixed size (banners, social posts)
+ */
+export type Group = {
+  group: string;
+  items?: readonly string[];
+  shots?: readonly GalleryShot[];
+  combos?: readonly DeviceCombo[];
+  frame?: "carousel" | "phone" | "plate";
+};
+
+/**
+ * Brand marks available to the stack section. Each key maps to one
+ * monochrome icon component in `tech-icons.tsx`. A technology only earns
+ * a key when the client brief actually names the product — generic
+ * capabilities ("keyword tracking") stay as text so no page ever shows a
+ * logo for a tool the client never said they used.
+ */
+export type BrandIcon =
+  | "html5"
+  | "css"
+  | "javascript"
+  | "search-console"
+  | "google-ads"
+  | "meta"
+  | "facebook"
+  | "instagram"
+  | "linkedin"
+  | "adobe";
+
+/**
+ * Concept icons drawn in `capability-icons.tsx`. These stand for
+ * capabilities and outcomes, not products — a capability has no brand,
+ * so it never gets a logo.
+ */
+export type CapabilityIcon =
+  | "responsive"
+  | "cms"
+  | "mobile"
+  | "layout"
+  | "form"
+  | "search"
+  | "share"
+  | "analytics"
+  | "gauge"
+  | "route"
+  | "identity"
+  | "booklet"
+  | "template"
+  | "calendar"
+  | "layers"
+  | "handshake"
+  | "megaphone";
+
+/** §6 — a named product, shown as a logo tile. */
+export type StackTool = {
+  name: string;
+  icon: BrandIcon;
+};
+
+/** §6 — a capability with a concept icon, shown as a tile. */
+export type StackCapability = {
+  name: string;
+  icon: CapabilityIcon;
+};
+
+/**
+ * §6 — one stack category. `tools` are named products with a logo;
+ * `items` are the capabilities that have no product behind them. A group
+ * may carry either or both.
+ */
+export type StackGroup = {
+  group: string;
+  tools?: readonly StackTool[];
+  /** Capability names with no icon, shown as plain pills. */
+  items?: readonly string[];
+  /** Capabilities with a concept icon, shown as a tile grid. */
+  capabilities?: readonly StackCapability[];
+};
+
+/** §7 — a measured outcome. Only ever populated from client-supplied numbers. */
+export type Kpi = {
+  value: string;
+  label: string;
+  /** Optional channel heading; figures are bucketed by it, in order. */
+  group?: string;
+};
+
+/** §7 — a qualitative outcome. */
+export type Impact = {
+  title: string;
+  copy: string;
+  /** Optional concept icon; the card falls back to its index numeral. */
+  icon?: CapabilityIcon;
+};
+
+export type CaseStudy = {
+  /** URL segment under /case-studies. */
+  slug: string;
+  /** Client / project name. */
+  client: string;
+  /** §1 — the editorial headline for the project. */
+  title: string;
+  /** §1 — one or two paragraphs of project overview. */
+  overview: readonly string[];
+  /** §1 — industry, duration, services delivered, live link. */
+  meta: readonly MetaField[];
+
+  /** Lead photograph used on the hero and the index card. */
+  image: string;
+  imageAlt: string;
+  /** Client wordmark; `logoDark` flags light artwork that needs a dark tile. */
+  logo?: string;
+  logoDark?: boolean;
+
+  /** Index-card copy — the one-line pitch shown on /case-studies. */
+  excerpt: string;
+  /** Index-card tags: the services delivered, kept short. */
+  tags: readonly string[];
+  /** Index-card sector label. */
+  sector: string;
+
+  /**
+   * The client's own service portfolio, lifted from the enumeration the
+   * brief already makes in §2 — what *they* sell, not what DGClicks
+   * delivered (that is `tags`). Drives the reel on the client plate.
+   */
+  clientServices?: readonly string[];
+
+  /** §2 — about the client and product overview, merged per the format. */
+  about: {
+    intro: readonly string[];
+    businessOverview: readonly string[];
+    /** Omit where the brief covers the same ground in §3 or §4. */
+    projectSummary?: readonly string[];
+  };
+
+  /**
+   * How §3 and §4 are laid out.
+   * - "split" (default) — two sections: Business challenges, then Our solution.
+   * - "merged" — one section carrying a facing Challenges | Solutions ledger,
+   *   with the solution overview, approach and implementation beneath it.
+   *   Requires `challenges.pairs`.
+   */
+  challengeSolutionLayout?: "split" | "merged";
+
+  /** §3 — business challenges, paired with their solutions. */
+  challenges: {
+    /** Optional framing paragraphs above the table. */
+    lead?: readonly string[];
+    /** Column headings — some briefs use "Business Priority / DGClicks Response". */
+    challengeLabel?: string;
+    solutionLabel?: string;
+    /** Empty when the brief framed the section as priorities rather than pairs. */
+    pairs?: readonly ChallengePair[];
+    /** Optional priority checklist, used where the brief supplied one. */
+    priorities?: {
+      title: string;
+      items: readonly string[];
+    };
+  };
+
+  /** §4 — our solution: overview, approach, implementation. */
+  solution: {
+    overview: readonly string[];
+    approach: {
+      copy: readonly string[];
+      /** Optional checklist rendered beneath the approach copy. */
+      points?: readonly string[];
+    };
+    implementation: readonly string[];
+  };
+
+  /** §5 — key features / functional highlights. */
+  features: readonly Feature[];
+
+  /**
+   * How §6 is laid out.
+   * - "cards" (default) — a compact card per category.
+   * - "bands" — a full-width band per category, capabilities left and
+   *   logo tiles right. Implied by any group carrying `tools`, since a
+   *   card is too tight to hold logos.
+   */
+  stackLayout?: "cards" | "bands";
+
+  /** §6 — technology stack, grouped. */
+  stack: readonly StackGroup[];
+
+  /** §7 — business results. */
+  results: {
+    /** Client-supplied numbers only. Omitted when the brief had none. */
+    kpis?: readonly Kpi[];
+    /** Optional paragraph introducing the KPI ledger. */
+    kpiNote?: string;
+    /** Optional: a study with a strong figure ledger may carry no cards. */
+    impact?: readonly Impact[];
+    /**
+     * How the outcomes are laid out.
+     * - "cards" (default) — a grid of numbered cards.
+     * - "timeline" — the drawn spine used by the services process
+     *   section, with a node per outcome.
+     */
+    impactLayout?: "cards" | "timeline";
+    /** Decorative photograph behind the timeline. Held very faint. */
+    impactBackdrop?: string;
+    /** Optional "performance improvements" narrative. */
+    performance?: readonly string[];
+  };
+
+  /** §8 — project gallery, grouped by surface. */
+  gallery: readonly Group[];
+
+  /** §9 — the closing statement. */
+  closing: {
+    title: string;
+    copy: readonly string[];
+  };
+
+  /** Metadata for the route. */
+  seo: {
+    title: string;
+    description: string;
+  };
+};

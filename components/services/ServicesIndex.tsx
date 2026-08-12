@@ -159,7 +159,7 @@ export default function ServicesIndex() {
                 onMouseEnter={() => !hidden && setActive(s.id)}
               >
                 <Link
-                  href="/contact"
+                  href={s.href ?? "/contact"}
                   className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 py-5 sm:gap-8 sm:py-6"
                 >
                   <span className="font-mono text-[11px] tabular-nums tracking-widest text-white/35">

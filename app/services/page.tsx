@@ -5,7 +5,7 @@ import ServicesShowcase from "@/components/services/ServicesShowcase";
 export const metadata: Metadata = {
   title: "Services | Digi Clicks",
   description:
-    "Website design & development, brand strategy & identity, social media management, performance marketing, and creative design solutions — one experienced team, twenty connected disciplines.",
+    "Website design & development, SEO, social media management, performance marketing, creative design, and AI-powered solutions — one experienced team, twenty connected disciplines.",
   openGraph: {
     title: "Digi Clicks services — everything a brand needs to grow",
     description:

@@ -1,6 +1,6 @@
 /* ————————————————————————————————————————————————————————————————
    SERVICES SHOWCASE — the full Digi Clicks growth ecosystem.
-   Twenty disciplines, five of them promoted to full editorial spreads.
+   Twenty disciplines, six of them promoted to full editorial spreads.
    Copy is written to sound confident and specific, never generic SaaS.
    ———————————————————————————————————————————————————————————————— */
 
@@ -12,7 +12,13 @@ export type ServiceCategory =
   | "Optimize"
   | "Systems";
 
-export type FeaturedVisual = "browser" | "analytics" | "ads" | "brand" | "flow";
+export type FeaturedVisual =
+  | "browser"
+  | "analytics"
+  | "social"
+  | "ads"
+  | "brand"
+  | "flow";
 
 export type ShowcaseService = {
   id: string;
@@ -26,8 +32,10 @@ export type ShowcaseService = {
   copy?: string;
   cta: string;
   image: string;
-  /** Present only for the five promoted spreads. */
+  /** Present only for the six promoted spreads. */
   featured?: FeaturedVisual;
+  /** Dedicated service route, where one exists. Falls back to /contact. */
+  href?: string;
 };
 
 const IMG = {
@@ -74,6 +82,7 @@ export const SHOWCASE: ShowcaseService[] = [
     cta: "Explore service",
     image: IMG.webdev,
     featured: "browser",
+    href: "/services/website-development",
   },
   {
     id: "seo",
@@ -86,11 +95,25 @@ export const SHOWCASE: ShowcaseService[] = [
     cta: "See the method",
     image: IMG.seo,
     featured: "analytics",
+    href: "/services/seo-services",
   },
   {
-    id: "paid-ads",
+    id: "social-media-management",
     num: "03",
-    name: "Paid Advertising",
+    name: "Social Media Management",
+    category: "Growth",
+    accent: A.violet,
+    blurb: "A presence that shows up, sounds like you, and gets answered.",
+    copy: "Strategy, creative, publishing, and community engagement run as one system — so every platform stays consistent and every month ends with a report you can act on.",
+    cta: "Explore service",
+    image: IMG.social,
+    featured: "social",
+    href: "/services/social-media-management",
+  },
+  {
+    id: "performance-marketing",
+    num: "04",
+    name: "Performance Marketing",
     category: "Growth",
     accent: A.lime,
     blurb: "Budget behind demand you can actually prove.",
@@ -100,20 +123,20 @@ export const SHOWCASE: ShowcaseService[] = [
     featured: "ads",
   },
   {
-    id: "branding",
-    num: "04",
-    name: "Brand Identity",
-    category: "Brand",
+    id: "creative-design",
+    num: "05",
+    name: "Creative Design Solutions",
+    category: "Design",
     accent: A.amber,
-    blurb: "A system people recognise before the logo lands.",
-    copy: "Logotype, palette, type, and motion built as one disciplined kit — so every ad, deck, and page looks like it came from the same confident business.",
+    blurb: "One design system carrying every campaign you run.",
+    copy: "Identity, layout, type, and motion built as one disciplined kit — so every ad, deck, post, and page looks like it came from the same confident business.",
     cta: "See the system",
     image: IMG.branding,
     featured: "brand",
   },
   {
     id: "ai-automation",
-    num: "05",
+    num: "06",
     name: "AI-Powered Solutions",
     category: "Systems",
     accent: A.violet,
@@ -124,16 +147,16 @@ export const SHOWCASE: ShowcaseService[] = [
     featured: "flow",
   },
 
-  // — The wider index —
-  { id: "website-design", num: "06", name: "Website Design", category: "Design", accent: A.blue, blurb: "Interfaces designed around one useful action.", cta: "Learn more", image: IMG.landing },
-  { id: "ui-ux", num: "07", name: "UI / UX Design", category: "Design", accent: A.sky, blurb: "Flows tested against real behaviour, not opinion.", cta: "Learn more", image: IMG.uiUx },
-  { id: "graphic-design", num: "08", name: "Graphic Design", category: "Brand", accent: A.amber, blurb: "Campaign creative that holds its shape everywhere.", cta: "Learn more", image: IMG.branding },
-  { id: "copywriting", num: "09", name: "Copywriting", category: "Brand", accent: A.chrome, blurb: "Words that carry the offer, not the ego.", cta: "Learn more", image: IMG.copywriting },
-  { id: "local-seo", num: "10", name: "Local SEO", category: "Growth", accent: A.sky, blurb: "Own the map pack in the towns that matter.", cta: "Learn more", image: IMG.localSeo },
-  { id: "meta-ads", num: "11", name: "Meta Ads", category: "Growth", accent: A.lime, blurb: "Feed-native creative that earns the thumb-stop.", cta: "Learn more", image: IMG.metaAds },
-  { id: "google-ads", num: "12", name: "Google Ads", category: "Growth", accent: A.cobalt, blurb: "Intent captured the moment it's expressed.", cta: "Learn more", image: IMG.googleAds },
-  { id: "content-strategy", num: "13", name: "Content Strategy", category: "Growth", accent: A.chrome, blurb: "A publishing rhythm tied to buyer questions.", cta: "Learn more", image: IMG.content },
-  { id: "social-media", num: "14", name: "Social Media", category: "Growth", accent: A.violet, blurb: "Attention converted into buyer signals.", cta: "Learn more", image: IMG.social },
+  // — The wider index. Social Media sits in the featured six, so it is not
+  //   repeated here; the index stays at fourteen and the page at twenty. —
+  { id: "website-design", num: "07", name: "Website Design", category: "Design", accent: A.blue, blurb: "Interfaces designed around one useful action.", cta: "Learn more", image: IMG.landing, href: "/services/website-development" },
+  { id: "ui-ux", num: "08", name: "UI / UX Design", category: "Design", accent: A.sky, blurb: "Flows tested against real behaviour, not opinion.", cta: "Learn more", image: IMG.uiUx },
+  { id: "graphic-design", num: "09", name: "Graphic Design", category: "Brand", accent: A.amber, blurb: "Campaign creative that holds its shape everywhere.", cta: "Learn more", image: IMG.branding },
+  { id: "copywriting", num: "10", name: "Copywriting", category: "Brand", accent: A.chrome, blurb: "Words that carry the offer, not the ego.", cta: "Learn more", image: IMG.copywriting },
+  { id: "local-seo", num: "11", name: "Local SEO", category: "Growth", accent: A.sky, blurb: "Own the map pack in the towns that matter.", cta: "Learn more", image: IMG.localSeo },
+  { id: "meta-ads", num: "12", name: "Meta Ads", category: "Growth", accent: A.lime, blurb: "Feed-native creative that earns the thumb-stop.", cta: "Learn more", image: IMG.metaAds },
+  { id: "google-ads", num: "13", name: "Google Ads", category: "Growth", accent: A.cobalt, blurb: "Intent captured the moment it's expressed.", cta: "Learn more", image: IMG.googleAds },
+  { id: "content-strategy", num: "14", name: "Content Strategy", category: "Growth", accent: A.chrome, blurb: "A publishing rhythm tied to buyer questions.", cta: "Learn more", image: IMG.content },
   { id: "email-marketing", num: "15", name: "Email Marketing", category: "Growth", accent: A.sky, blurb: "Automations that follow up so you don't have to.", cta: "Learn more", image: IMG.email },
   { id: "landing-pages", num: "16", name: "Landing Pages", category: "Build", accent: A.blue, blurb: "Single-minded pages that match the ad promise.", cta: "Learn more", image: IMG.landing },
   { id: "cro", num: "17", name: "Conversion Optimization", category: "Optimize", accent: A.lime, blurb: "Tested changes, measured against the baseline.", cta: "Learn more", image: IMG.cro },

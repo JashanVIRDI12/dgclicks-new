@@ -178,6 +178,52 @@ p {
   }
 }
 
+/* ── Case study device carousel: dwell readout ────────────────
+   The active dot fills across the slide's four seconds. Paused via
+   animation-play-state from the component, so hovering freezes the
+   bar where it stands instead of resetting it. */
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carousel-progress {
+  transform-origin: left center;
+  animation: carousel-progress 4s linear forwards;
+}
+
+/* ── Vertical service reel (case study client plate) ──────────
+   The track holds the list twice, so translating up by half its
+   height lands exactly on the seam. Items carry a bottom margin
+   rather than the track carrying `gap`: N items produce N uniform
+   blocks either way, but `gap` yields 2N-1 gaps across a doubled
+   track and the halves stop matching. */
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.marquee-col {
+  animation: marquee-y var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-col-reverse {
+  animation-direction: reverse;
+}
+
+.marquee-reel:hover .marquee-col {
+  animation-play-state: paused;
+}
+
 /* ── Infinite photo marquee (contact) ─────────────────────── */
 @keyframes marquee-x {
   from {
@@ -203,6 +249,15 @@ p {
   }
 
   .marquee-track {
+    animation: none;
+  }
+
+  .carousel-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .marquee-col {
     animation: none;
   }
 }

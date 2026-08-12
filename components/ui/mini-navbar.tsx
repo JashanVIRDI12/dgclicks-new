@@ -9,6 +9,7 @@ import BrandLogo from "@/components/brand-logo";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "AI Solutions", href: "/ai" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -53,7 +54,7 @@ export function Navbar() {
        tricks that can be overridden and push the bar off screen. */
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-5">
       <div
-        className={`pointer-events-auto w-full max-w-3xl overflow-hidden border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ${
+        className={`pointer-events-auto w-full max-w-5xl overflow-hidden border backdrop-blur-xl md:w-auto backdrop-saturate-150 transition-all duration-300 ${
           isOpen ? "rounded-[28px]" : "rounded-full"
         } ${
           scrolled || isOpen
@@ -67,7 +68,10 @@ export function Navbar() {
           className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
         />
 
-        <div className="relative flex h-14 items-center justify-between pl-4 pr-2 sm:pl-5 sm:pr-2.5">
+        {/* On desktop the bar hugs its contents: one row, one rhythm — the
+            18px gap plus each link's own 14px padding lands every item on the
+            same 32px optical spacing. */}
+        <div className="relative flex h-14 items-center justify-between pl-4 pr-2 sm:pl-5 sm:pr-2.5 md:justify-start md:gap-[18px]">
           {/* Brand */}
           <Link href="/" aria-label="Digi Clicks — home" onClick={closeMenu} className="shrink-0">
             <BrandLogo priority className="h-9 sm:h-11 brightness-0 invert" />
@@ -80,7 +84,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 ${
+                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 ${
                   isActive(link.href)
                     ? "bg-white/10 text-white"
                     : "text-white/60 hover:text-white"
@@ -92,10 +96,10 @@ export function Navbar() {
           </nav>
 
           {/* CTA + burger */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/contact"
-              className="hidden items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0e14] transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
+              className="hidden shrink-0 items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0e14] transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
             >
               Get in touch
             </Link>

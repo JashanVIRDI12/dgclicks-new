@@ -1,22 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Azeret_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/ui/mini-navbar";
 import SmoothWrapper from "@/components/smooth-wrapper";
 
-// Inter — the neutral, high-legibility sans used across modern tech
-// products (Apple/SF-adjacent). One family carries display + body; the
-// mono stays for instrument labels.
-const inter = Inter({
-  subsets: ["latin"],
+/* Both faces are self-hosted from app/fonts rather than pulled through
+   `next/font/google`.
+
+   next/font/google downloads the files from fonts.gstatic.com at build
+   time — and again on the first dev compile after the .next/.next-dev
+   cache is cleared. When that request fails or is throttled, Next logs
+   the failure, silently substitutes a system fallback, and carries on:
+   the terminal fills with font errors and the site renders in the wrong
+   typeface until a later build happens to fetch cleanly. Committing the
+   woff2 files removes the network from the build path entirely, so the
+   type is deterministic on every machine, in CI, and offline.
+
+   These are the latin-subset variable files, one per family, covering
+   the full 100–900 weight range in ~48KB and ~26KB. */
+const inter = localFont({
+  src: "./fonts/inter-variable.woff2",
   variable: "--font-inter",
   display: "swap",
+  weight: "100 900",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
-const azeretMono = Azeret_Mono({
-  subsets: ["latin"],
+const azeretMono = localFont({
+  src: "./fonts/azeret-mono-variable.woff2",
   variable: "--font-azeret",
   display: "swap",
+  weight: "100 900",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
 export const metadata: Metadata = {

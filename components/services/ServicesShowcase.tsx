@@ -161,7 +161,7 @@ function FeaturedSpread({ service, order }: { service: ShowcaseService; order: n
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const flip = order % 2 === 1;
-  const wide = order === 2; // Paid Ads gets the wide banner treatment
+  const wide = order === 2; // the third spread gets the wide banner treatment
 
   // tilt
   const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
@@ -316,7 +316,9 @@ function FeaturedSpread({ service, order }: { service: ShowcaseService; order: n
           )}
           <div data-spread-fade className="mt-8">
             <MagneticCta
-              href={service.id === "ai-automation" ? "/ai" : "/contact"}
+              href={
+                service.href ?? (service.id === "ai-automation" ? "/ai" : "/contact")
+              }
               accent={service.accent}
             >
               {service.cta}
