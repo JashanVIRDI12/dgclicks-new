@@ -117,7 +117,7 @@ const STUDIES: Study[] = [
       { value: "1", label: "connected booking path" },
     ],
     stack: ["Web strategy", "Local SEO", "Lead generation", "Analytics"],
-    image: "/activecoach.png",
+    image: "/activecoach.webp",
     alt: "Active Coach motor coach photographed in Bolton, Ontario",
   },
   {
@@ -135,7 +135,7 @@ const STUDIES: Study[] = [
       { value: "Quote", label: "primary action" },
     ],
     stack: ["SEO", "Web development", "Content strategy", "Lead capture"],
-    image: "/phantom.png",
+    image: "/phantom.webp",
     alt: "Phantom Logistics tractor trailer at an Ontario freight terminal",
   },
   {
@@ -153,7 +153,7 @@ const STUDIES: Study[] = [
       { value: "Lead", label: "focused enquiry path" },
     ],
     stack: ["Brand strategy", "Web design", "SEO", "Lead generation"],
-    image: "/smartx.png",
+    image: "/smartx.webp",
     alt: "SmartX Logistics truck crossing a modern city bridge at sunset",
   },
 ];

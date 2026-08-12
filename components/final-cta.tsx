@@ -34,7 +34,7 @@ export default function FinalCta() {
       <div className="absolute inset-0 z-0" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/generated/home-team-4k.png"
+          src="/images/generated/home-team-4k.webp"
           alt=""
           className="h-full w-full object-cover opacity-25"
           loading="lazy"

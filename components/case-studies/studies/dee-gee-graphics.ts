@@ -28,9 +28,9 @@ export const deeGeeGraphics: CaseStudy = {
     },
   ],
 
-  image: "/images/studio-digi-clicks-brand.jpg",
+  image: "/images/studio-digi-clicks-brand.webp",
   imageAlt: "Dee Gee Graphics production and branding work in the Caledon studio",
-  logo: "/logos/dee-gee-graphics.png",
+  logo: "/logos/dee-gee-graphics.webp",
   logoDark: true,
 
   excerpt:

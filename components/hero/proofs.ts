@@ -33,8 +33,8 @@ export const HERO_PROOFS: ProofPlane[] = [
   },
   {
     id: "active-coachlines",
-    src: "/activecoach.png",
-    mobileSrc: "/activecoach.png",
+    src: "/activecoach.webp",
+    mobileSrc: "/activecoach.webp",
     alt: "Active Coach motor coach in Bolton, Ontario",
     client: "Active Coachlines",
     result: "8 → 140+ enquiries/mo",
@@ -48,8 +48,8 @@ export const HERO_PROOFS: ProofPlane[] = [
   },
   {
     id: "phantom-logistics",
-    src: "/phantom.png",
-    mobileSrc: "/phantom.png",
+    src: "/phantom.webp",
+    mobileSrc: "/phantom.webp",
     alt: "Phantom Logistics tractor trailer at an Ontario freight terminal",
     client: "Phantom Logistics",
     result: "Freight search system",
@@ -63,8 +63,8 @@ export const HERO_PROOFS: ProofPlane[] = [
   },
   {
     id: "smartx-logistics",
-    src: "/smartx.png",
-    mobileSrc: "/smartx.png",
+    src: "/smartx.webp",
+    mobileSrc: "/smartx.webp",
     alt: "SmartX Logistics truck crossing a modern city bridge",
     client: "SmartX Logistics",
     result: "Brand-led enquiry system",

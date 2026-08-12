@@ -31,14 +31,14 @@ const SERVICES = [
 const BUDGETS = ["< $2k / mo", "$2–5k / mo", "$5–10k / mo", "$10k+ / mo"] as const;
 
 const PHOTOS = [
-  { src: "/images/studio-digi-clicks-brand.jpg", caption: "Digi Clicks studio" },
-  { src: "/images/office-team.jpg", caption: "The bench" },
-  { src: "/images/work-design.jpg", caption: "Design reviews" },
-  { src: "/images/office-collab.jpg", caption: "Working sessions" },
-  { src: "/images/work-code.jpg", caption: "Builds shipping" },
-  { src: "/images/office-workshop.jpg", caption: "Strategy walls" },
-  { src: "/images/dashboard.jpg", caption: "Live numbers" },
-  { src: "/images/office-remote.jpg", caption: "Remote bench" },
+  { src: "/images/studio-digi-clicks-brand.webp", caption: "Digi Clicks studio" },
+  { src: "/images/office-team.webp", caption: "The bench" },
+  { src: "/images/work-design.webp", caption: "Design reviews" },
+  { src: "/images/office-collab.webp", caption: "Working sessions" },
+  { src: "/images/work-code.webp", caption: "Builds shipping" },
+  { src: "/images/office-workshop.webp", caption: "Strategy walls" },
+  { src: "/images/dashboard.webp", caption: "Live numbers" },
+  { src: "/images/office-remote.webp", caption: "Remote bench" },
 ] as const;
 
 export default function ContactExperience() {

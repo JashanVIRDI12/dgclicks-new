@@ -1,0 +1,4 @@
+# Ensure this media folder is publicly readable on cPanel/Apache.
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>

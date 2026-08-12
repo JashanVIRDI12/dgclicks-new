@@ -28,9 +28,9 @@ export const bridgeForFreight: CaseStudy = {
     },
   ],
 
-  image: "/images/case-chw.jpg",
+  image: "/images/case-chw.webp",
   imageAlt: "Freight containers and distribution operations at a logistics hub",
-  logo: "/logos/bridge-for-freight.png",
+  logo: "/logos/bridge-for-freight.webp",
   logoDark: true,
 
   excerpt:
@@ -221,7 +221,7 @@ export const bridgeForFreight: CaseStudy = {
     /* The drawn timeline, over a faint freight photograph. This brief
        supplied no figures, so the outcomes carry the section alone. */
     impactLayout: "timeline",
-    impactBackdrop: "/images/case-chw.jpg",
+    impactBackdrop: "/images/case-chw.webp",
     impact: [
       {
         title: "Elevated enterprise positioning",
@@ -273,13 +273,13 @@ export const bridgeForFreight: CaseStudy = {
         {
           caption: "Home — freight coordinated, delivered with precision",
           desktop: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-home-desktop.png",
+            src: "/gallery/bridge-for-freight/mockup-home-desktop.webp",
             alt: "Bridge for Freight homepage on desktop, headlined Freight Coordinated. Delivered with Precision. over a branded tractor trailer crossing a bridge, above a strip reading 18,400+ annual shipments, US and Canada, 99.2% on-time delivery and 8+ years operating",
             width: 2890,
             height: 1598,
           },
           phone: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-home.png",
+            src: "/gallery/bridge-for-freight/mockup-home.webp",
             alt: "The same Bridge for Freight homepage on mobile, the headline stacked above a full-width Request a Quote button",
             width: 580,
             height: 1070,
@@ -288,13 +288,13 @@ export const bridgeForFreight: CaseStudy = {
         {
           caption: "Services — warehousing on desktop, distribution on mobile",
           desktop: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-warehousing-desktop.png",
+            src: "/gallery/bridge-for-freight/mockup-warehousing-desktop.webp",
             alt: "Bridge for Freight warehousing and storage page on desktop, the service copy set against a tractor unit photograph, with 4.2M sq ft under management, 18 strategic locations and 99.7% inventory accuracy",
             width: 2872,
             height: 1670,
           },
           phone: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-distribution.png",
+            src: "/gallery/bridge-for-freight/mockup-distribution.webp",
             alt: "The Bridge for Freight distribution page on mobile, headlined Distribution Built to Scale, with 34 hub facilities, 280+ delivery routes, 99.2% on-time outbound and 48hr max network transit",
             width: 580,
             height: 1050,
@@ -303,13 +303,13 @@ export const bridgeForFreight: CaseStudy = {
         {
           caption: "Industries — manufacturing logistics",
           desktop: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-manufacturing-desktop.png",
+            src: "/gallery/bridge-for-freight/mockup-manufacturing-desktop.webp",
             alt: "Bridge for Freight manufacturing logistics page on desktop, a Design Your JIT Program call to action beside a panel headed The Cost of Getting It Wrong, over a stat strip reading 98.7% on-time inbound rate, under 1hr supply event response, 340+ manufacturing clients and 24/7 operations desk coverage",
             width: 2862,
             height: 1670,
           },
           phone: {
-            src: "/gallery-case-study/bridge-for-freight/mockup-manufacturing.png",
+            src: "/gallery/bridge-for-freight/mockup-manufacturing.webp",
             alt: "The same manufacturing logistics page on mobile, the stat strip reflowed into a two-column grid",
             width: 572,
             height: 1054,
@@ -322,28 +322,28 @@ export const bridgeForFreight: CaseStudy = {
       frame: "plate",
       shots: [
         {
-          src: "/gallery-case-study/bridge-for-freight/booklet-cover.png",
+          src: "/gallery/bridge-for-freight/booklet-cover.webp",
           alt: "Bridge for Freight corporate booklet cover reading Where freight finds its way, connecting shippers and carriers through smarter freight coordination, over an aerial photograph of tractor trailers at a loading dock",
           caption: "Cover — where freight finds its way",
           width: 1114,
           height: 1472,
         },
         {
-          src: "/gallery-case-study/bridge-for-freight/booklet-01-who-we-are.png",
+          src: "/gallery/bridge-for-freight/booklet-01-who-we-are.webp",
           alt: "Booklet page one, Who we are: Bridge for Freight described as a freight brokerage and logistics coordination partner, closing on four tiles reading 2,000+ annual shipments, serving North America, 97% on-time delivery and 9+ years operating",
           caption: "01 — Who we are",
           width: 1116,
           height: 1484,
         },
         {
-          src: "/gallery-case-study/bridge-for-freight/booklet-03-what-makes-us-different.png",
+          src: "/gallery/bridge-for-freight/booklet-03-what-makes-us-different.webp",
           alt: "Booklet page three, What makes us different: right carrier fit, clear coordination, better shipment visibility and hands-on issue support, under a photograph of a racked warehouse",
           caption: "03 — What makes us different",
           width: 1104,
           height: 1478,
         },
         {
-          src: "/gallery-case-study/bridge-for-freight/booklet-04-core-services.png",
+          src: "/gallery/bridge-for-freight/booklet-04-core-services.webp",
           alt: "Booklet page four, Our core services: freight management, warehousing and storage, distribution solutions, supply-chain optimization, last-mile delivery and cross-border logistics, each with a custom line icon",
           caption: "04 — Our core services",
           width: 1120,

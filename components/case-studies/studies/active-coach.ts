@@ -29,9 +29,9 @@ export const activeCoach: CaseStudy = {
     },
   ],
 
-  image: "/activecoach.png",
+  image: "/activecoach.webp",
   imageAlt: "Active Coach motor coach photographed on an Ontario road",
-  logo: "/logos/active-coach.png",
+  logo: "/logos/active-coach.webp",
 
   excerpt:
     "Website, SEO, paid media, social and lead generation built as one growth system — 386+ qualified leads and 82% more organic traffic.",
@@ -322,13 +322,13 @@ export const activeCoach: CaseStudy = {
         {
           caption: "Homepage — Elevate Your Journey, and the quote call to action",
           desktop: {
-            src: "/gallery-case-study/active-coach/mockup-service-desktop.png",
+            src: "/gallery/active-coach/mockup-service-desktop.webp",
             alt: "Active Coach desktop homepage with the Elevate Your Journey hero and a Get a Free Quote call to action",
             width: 2438,
             height: 1200,
           },
           phone: {
-            src: "/gallery-case-study/active-coach/mockup-service.png",
+            src: "/gallery/active-coach/mockup-service.webp",
             alt: "The same Active Coach homepage on mobile",
             width: 436,
             height: 764,
@@ -337,13 +337,13 @@ export const activeCoach: CaseStudy = {
         {
           caption: "Shuttle service — Toronto and the GTA",
           desktop: {
-            src: "/gallery-case-study/active-coach/mockup-shuttle-desktop.png",
+            src: "/gallery/active-coach/mockup-shuttle-desktop.webp",
             alt: "Active Coach desktop shuttle service page for Toronto and the GTA",
             width: 2444,
             height: 1194,
           },
           phone: {
-            src: "/gallery-case-study/active-coach/mockup-shuttle.png",
+            src: "/gallery/active-coach/mockup-shuttle.webp",
             alt: "The same shuttle service page on mobile, listing fleet capacity, recurring schedules, GPS tracking and licensing",
             width: 432,
             height: 854,
@@ -352,13 +352,13 @@ export const activeCoach: CaseStudy = {
         {
           caption: "Fleet — 56-passenger luxury Prevost coaches",
           desktop: {
-            src: "/gallery-case-study/active-coach/mockup-fleet-desktop.png",
+            src: "/gallery/active-coach/mockup-fleet-desktop.webp",
             alt: "Active Coach desktop fleet page presenting the 56-passenger luxury Prevost coach",
             width: 2448,
             height: 1188,
           },
           phone: {
-            src: "/gallery-case-study/active-coach/mockup-fleet.png",
+            src: "/gallery/active-coach/mockup-fleet.webp",
             alt: "The same fleet page on mobile",
             width: 436,
             height: 860,
@@ -371,14 +371,14 @@ export const activeCoach: CaseStudy = {
       frame: "plate",
       shots: [
         {
-          src: "/gallery-case-study/active-coach/linkedin-article-banner.jpg",
+          src: "/gallery/active-coach/linkedin-article-banner.webp",
           alt: "LinkedIn article banner reading The Ultimate Guide to Sports Team Bus Rentals, over an Active Coach team coach outside an arena",
           caption: "LinkedIn article banner — sports team bus rentals",
           width: 1567,
           height: 882,
         },
         {
-          src: "/gallery-case-study/active-coach/social-post-single-coach.jpg",
+          src: "/gallery/active-coach/social-post-single-coach.webp",
           alt: "Social post reading Here's why you need to choose a single coach, with fewer vehicles, easier coordination and better group experience over an Active Coach vehicle in downtown Toronto",
           caption: "Social post — why choose a single coach",
           width: 1080,

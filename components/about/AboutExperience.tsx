@@ -116,7 +116,7 @@ function Hero() {
         <div data-hero-fade className="relative">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-glass shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
-              src="/images/generated/about-studio-team.png"
+              src="/images/generated/about-studio-team.webp"
               alt="The Digi Clicks team working in the Caledon studio"
               fill
               sizes="(min-width:1024px) 42vw, 90vw"

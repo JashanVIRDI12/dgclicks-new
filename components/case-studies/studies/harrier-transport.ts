@@ -29,9 +29,9 @@ export const harrierTransport: CaseStudy = {
     },
   ],
 
-  image: "/images/case-harrier.jpg",
+  image: "/images/case-harrier.webp",
   imageAlt: "Harrier Transport tractor trailer on an open highway at dusk",
-  logo: "/logos/harrier-transport.png",
+  logo: "/logos/harrier-transport.webp",
 
   excerpt:
     "A website, corporate booklet and three social channels built as one connected brand ecosystem for a Canadian freight operator.",
@@ -228,7 +228,7 @@ export const harrierTransport: CaseStudy = {
     /* Laid out as the drawn timeline the services process section uses,
        over a faint freight photograph. */
     impactLayout: "timeline",
-    impactBackdrop: "/images/case-harrier.jpg",
+    impactBackdrop: "/images/case-harrier.webp",
     impact: [
       {
         title: "Stronger brand positioning",
@@ -277,13 +277,13 @@ export const harrierTransport: CaseStudy = {
         {
           caption: "About — the carrier Canada counts on",
           desktop: {
-            src: "/gallery-case-study/harrier/mockup-about-desktop.png",
+            src: "/gallery/harrier/mockup-about-desktop.webp",
             alt: "Harrier Transport About page on desktop, headlined The carrier Canada counts on over a mountain highway, with est. 2009, coast to coast, 100+ power units and 13 provinces and territories",
             width: 2838,
             height: 1474,
           },
           phone: {
-            src: "/gallery-case-study/harrier/mockup-about.png",
+            src: "/gallery/harrier/mockup-about.webp",
             alt: "The same Harrier Transport About page on mobile",
             width: 588,
             height: 1082,
@@ -292,13 +292,13 @@ export const harrierTransport: CaseStudy = {
         {
           caption: "Safety — safe roads start with the right people",
           desktop: {
-            src: "/gallery-case-study/harrier/mockup-safety-desktop.png",
+            src: "/gallery/harrier/mockup-safety-desktop.webp",
             alt: "Harrier Transport driver safety page on desktop, listing rigorous hiring screen, structured onboarding, in-cab coaching and scorecards and rewards",
             width: 2820,
             height: 1580,
           },
           phone: {
-            src: "/gallery-case-study/harrier/mockup-safety.png",
+            src: "/gallery/harrier/mockup-safety.webp",
             alt: "The same Harrier Transport driver safety page on mobile",
             width: 586,
             height: 1188,
@@ -307,13 +307,13 @@ export const harrierTransport: CaseStudy = {
         {
           caption: "By the numbers — proof, not promises",
           desktop: {
-            src: "/gallery-case-study/harrier/mockup-numbers-desktop.png",
+            src: "/gallery/harrier/mockup-numbers-desktop.webp",
             alt: "Harrier Transport results page on desktop, headlined Proof, not promises, showing on-time delivery rate, kilometres driven yearly, power units in service and provinces and territories",
             width: 2850,
             height: 1592,
           },
           phone: {
-            src: "/gallery-case-study/harrier/mockup-numbers.png",
+            src: "/gallery/harrier/mockup-numbers.webp",
             alt: "The same Harrier Transport results page on mobile",
             width: 596,
             height: 1146,
@@ -326,28 +326,28 @@ export const harrierTransport: CaseStudy = {
       frame: "plate",
       shots: [
         {
-          src: "/gallery-case-study/harrier/booklet-cover.png",
+          src: "/gallery/harrier/booklet-cover.webp",
           alt: "Harrier Transport corporate booklet cover reading Dependable freight solutions across every mile, with a branded tractor trailer",
           caption: "Cover — dependable freight solutions across every mile",
           width: 1068,
           height: 1462,
         },
         {
-          src: "/gallery-case-study/harrier/booklet-01-who-we-are.png",
+          src: "/gallery/harrier/booklet-01-who-we-are.webp",
           alt: "Booklet page one, Who we are: Harrier Transport's story from one tractor in 2017 to seven regional hubs, closing on a founder's quote",
           caption: "01 — Who we are",
           width: 1102,
           height: 1470,
         },
         {
-          src: "/gallery-case-study/harrier/booklet-02-what-drives-us.png",
+          src: "/gallery/harrier/booklet-02-what-drives-us.webp",
           alt: "Booklet page two, What drives us forward: mission, vision and the pillars of integrity, precision, agility and partnership, over a photograph of the team",
           caption: "02 — What drives us forward",
           width: 1100,
           height: 1470,
         },
         {
-          src: "/gallery-case-study/harrier/booklet-03-why-choose-us.png",
+          src: "/gallery/harrier/booklet-03-why-choose-us.webp",
           alt: "Booklet page three, Here is why you should choose us: reliable scheduling, responsive dispatch, modern equipment, flexible capacity, real-time communication and safety-focused operations",
           caption: "03 — Why choose us",
           width: 1104,
@@ -360,7 +360,7 @@ export const harrierTransport: CaseStudy = {
       frame: "plate",
       shots: [
         {
-          src: "/gallery-case-study/harrier/linkedin-banner.jpg",
+          src: "/gallery/harrier/linkedin-banner.webp",
           alt: "Harrier Transport LinkedIn banner reading Every load, handled like its our own, with a branded tractor trailer and phone number",
           caption: "LinkedIn banner — every load, handled like it's our own",
           width: 4246,

@@ -18,7 +18,7 @@ export default function BrandLogo({
 }: BrandLogoProps) {
   const img = (
     <Image
-      src="/logos/digi-clicks-transparent.png"
+      src="/logos/digi-clicks-transparent.webp"
       alt="Digi Clicks"
       width={141}
       height={54}

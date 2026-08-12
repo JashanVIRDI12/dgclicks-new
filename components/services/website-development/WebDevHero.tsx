@@ -157,7 +157,7 @@ export default function WebDevHero() {
                 </div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
                   <Image
-                    src="/images/generated/home-web-4k.png"
+                    src="/images/generated/home-web-4k.webp"
                     alt="Desktop preview of a custom business website built by Digi Clicks"
                     fill
                     priority
@@ -176,7 +176,7 @@ export default function WebDevHero() {
                 <div className="relative rounded-[1.4rem] border border-white/18 bg-[#0d1117] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)]">
                   <div className="relative aspect-[9/19] w-full overflow-hidden rounded-[1.05rem]">
                     <Image
-                      src="/images/generated/home-design-4k.png"
+                      src="/images/generated/home-design-4k.webp"
                       alt="Mobile responsive preview of the same website"
                       fill
                       sizes="160px"

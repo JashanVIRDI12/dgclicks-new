@@ -22,9 +22,9 @@ export const HERO = {
 
 /* Recent-build thumbnails that sit under the laptop in the hero stack. */
 export const HERO_SHOTS = [
-  { src: "/images/generated/serve-realestate-4k.png", label: "Real estate", alt: "Real estate website build" },
-  { src: "/images/generated/serve-trades-4k.png", label: "Trades", alt: "Trades company website build" },
-  { src: "/images/generated/serve-restaurant-4k.png", label: "Hospitality", alt: "Restaurant website build" },
+  { src: "/images/generated/serve-realestate-4k.webp", label: "Real estate", alt: "Real estate website build" },
+  { src: "/images/generated/serve-trades-4k.webp", label: "Trades", alt: "Trades company website build" },
+  { src: "/images/generated/serve-restaurant-4k.webp", label: "Hospitality", alt: "Restaurant website build" },
 ] as const;
 
 export const TRUST_BADGES = [
@@ -304,28 +304,28 @@ export const PORTFOLIO = [
     client: "Harrier Transport",
     sector: "Freight & logistics",
     note: "Rebuilt landing pages behind a paid-search demand system.",
-    image: "/images/case-harrier.jpg",
+    image: "/images/case-harrier.webp",
     slug: "harrier-transport",
   },
   {
     client: "Active Coachlines",
     sector: "Charter bus company",
     note: "One clear charter-booking path: fleet, trip details, quote.",
-    image: "/activecoach.png",
+    image: "/activecoach.webp",
     slug: "active-coach",
   },
   {
     client: "Phantom Logistics",
     sector: "Freight & logistics",
     note: "Freight services organized around real shipper intent.",
-    image: "/phantom.png",
+    image: "/phantom.webp",
     slug: "phantom-logistics",
   },
   {
     client: "Bridge for Freight",
     sector: "Freight & brand system",
     note: "Services, routes, and enquiries in one consistent system.",
-    image: "/images/generated/serve-freight-4k.png",
+    image: "/images/generated/serve-freight-4k.webp",
     slug: "bridge-for-freight",
   },
 ] as const;
@@ -348,8 +348,8 @@ export const QUOTES: Quote[] = [
     name: "Operations Lead",
     role: "Operations Lead",
     company: "Active Coach",
-    logo: "/logos/active-coach.png",
-    photo: "/images/generated/serve-printing-4k.png",
+    logo: "/logos/active-coach.webp",
+    photo: "/images/generated/serve-printing-4k.webp",
   },
   {
     quote:
@@ -357,7 +357,7 @@ export const QUOTES: Quote[] = [
     name: "Director",
     role: "Director",
     company: "Via Bus",
-    photo: "/images/generated/serve-furniture-4k.png",
+    photo: "/images/generated/serve-furniture-4k.webp",
   },
   {
     quote:
@@ -365,8 +365,8 @@ export const QUOTES: Quote[] = [
     name: "Owner",
     role: "Owner",
     company: "Harrier Transport",
-    logo: "/logos/harrier-transport.png",
-    photo: "/images/generated/serve-trades-4k.png",
+    logo: "/logos/harrier-transport.webp",
+    photo: "/images/generated/serve-trades-4k.webp",
   },
 ];
 

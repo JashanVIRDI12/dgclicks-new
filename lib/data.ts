@@ -381,12 +381,12 @@ export const clientLogos: Array<{
   /** Logos with white/light artwork need a dark tile to stay legible. */
   dark?: boolean;
 }> = [
-  { name: "Harrier Transport", src: "/logos/harrier-transport.png" },
-  { name: "Bridge for Freight", src: "/logos/bridge-for-freight.png", dark: true },
-  { name: "Phantom Logistics", src: "/logos/phantom-logistics.png" },
-  { name: "Active Coach", src: "/logos/active-coach.png" },
-  { name: "Next Level Transport", src: "/logos/next-level-transport.png" },
-  { name: "Dee Gee Graphics", src: "/logos/dee-gee-graphics.png", dark: true },
+  { name: "Harrier Transport", src: "/logos/harrier-transport.webp" },
+  { name: "Bridge for Freight", src: "/logos/bridge-for-freight.webp", dark: true },
+  { name: "Phantom Logistics", src: "/logos/phantom-logistics.webp" },
+  { name: "Active Coach", src: "/logos/active-coach.webp" },
+  { name: "Next Level Transport", src: "/logos/next-level-transport.webp" },
+  { name: "Dee Gee Graphics", src: "/logos/dee-gee-graphics.webp", dark: true },
 ];
 
 export const aboutShots = [
@@ -418,21 +418,21 @@ export const aboutShots = [
 
 /** Work grid for the HeroParallax hero — 3 rows of 5. */
 export const portfolioItems = [
-  { title: "Harrier Transport · Paid Ads", link: "#results", thumbnail: "/images/case-harrier.jpg" },
-  { title: "Growth Dashboard · Reporting", link: "#results", thumbnail: "/images/dashboard.jpg" },
-  { title: "Active Coachlines · Charter Leads", link: "#results", thumbnail: "/images/workspace.jpg" },
-  { title: "Build Pipeline · Web Dev", link: "#services", thumbnail: "/images/webdev.jpg" },
-  { title: "Phantom Logistics · SEO", link: "#results", thumbnail: "/images/case-smartx.jpg" },
-  { title: "Indian Bistro Barrie · Local", link: "#results", thumbnail: "/images/work-design.jpg" },
-  { title: "Conversion Lab · Experiments", link: "#services", thumbnail: "/images/work-code.jpg" },
-  { title: "Campaign Studio · Ad Creative", link: "#services", thumbnail: "/images/work-design.jpg" },
-  { title: "Brand Sprint · Identity", link: "#services", thumbnail: "/images/work-sketch.jpg" },
-  { title: "Bridge for Freight · Web", link: "#results", thumbnail: "/images/workspace.jpg" },
-  { title: "Bolton Studio", link: "/about", thumbnail: "/images/office-team.jpg" },
-  { title: "Roadmap Sessions · Strategy", link: "#process", thumbnail: "/images/office-workshop.jpg" },
-  { title: "Liquid Light · Design System", link: "#services", thumbnail: "/images/hero-texture.jpg" },
-  { title: "Remote Bench", link: "/about", thumbnail: "/images/office-remote.jpg" },
-  { title: "Sunrise Blinds · Local SEO", link: "#results", thumbnail: "/images/office-collab.jpg" },
+  { title: "Harrier Transport · Paid Ads", link: "#results", thumbnail: "/images/case-harrier.webp" },
+  { title: "Growth Dashboard · Reporting", link: "#results", thumbnail: "/images/dashboard.webp" },
+  { title: "Active Coachlines · Charter Leads", link: "#results", thumbnail: "/images/workspace.webp" },
+  { title: "Build Pipeline · Web Dev", link: "#services", thumbnail: "/images/webdev.webp" },
+  { title: "Phantom Logistics · SEO", link: "#results", thumbnail: "/images/case-smartx.webp" },
+  { title: "Indian Bistro Barrie · Local", link: "#results", thumbnail: "/images/work-design.webp" },
+  { title: "Conversion Lab · Experiments", link: "#services", thumbnail: "/images/work-code.webp" },
+  { title: "Campaign Studio · Ad Creative", link: "#services", thumbnail: "/images/work-design.webp" },
+  { title: "Brand Sprint · Identity", link: "#services", thumbnail: "/images/work-sketch.webp" },
+  { title: "Bridge for Freight · Web", link: "#results", thumbnail: "/images/workspace.webp" },
+  { title: "Bolton Studio", link: "/about", thumbnail: "/images/office-team.webp" },
+  { title: "Roadmap Sessions · Strategy", link: "#process", thumbnail: "/images/office-workshop.webp" },
+  { title: "Liquid Light · Design System", link: "#services", thumbnail: "/images/hero-texture.webp" },
+  { title: "Remote Bench", link: "/about", thumbnail: "/images/office-remote.webp" },
+  { title: "Sunrise Blinds · Local SEO", link: "#results", thumbnail: "/images/office-collab.webp" },
 ];
 
 export const navLinks = [

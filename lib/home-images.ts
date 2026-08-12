@@ -15,18 +15,18 @@ function gen(src: string, alt?: string) {
 
 /** Fresh AI-generated homepage photography — Digi Clicks studio shots may include our logo. */
 export const homeImg = {
-  seo: gen("/images/generated/home-seo-4k.png"),
-  web: gen("/images/generated/home-web-4k.png"),
-  ads: gen("/images/generated/home-ads-4k.png"),
-  social: gen("/images/generated/home-social-4k.png"),
-  design: gen("/images/generated/home-design-4k.png"),
-  team: gen("/images/generated/home-team-4k.png"),
-  freight: gen("/images/generated/serve-freight-4k.png"),
-  furniture: gen("/images/generated/serve-furniture-4k.png"),
-  restaurant: gen("/images/generated/serve-restaurant-4k.png"),
-  realestate: gen("/images/generated/serve-realestate-4k.png"),
-  printing: gen("/images/generated/serve-printing-4k.png"),
-  trades: gen("/images/generated/serve-trades-4k.png"),
+  seo: gen("/images/generated/home-seo-4k.webp"),
+  web: gen("/images/generated/home-web-4k.webp"),
+  ads: gen("/images/generated/home-ads-4k.webp"),
+  social: gen("/images/generated/home-social-4k.webp"),
+  design: gen("/images/generated/home-design-4k.webp"),
+  team: gen("/images/generated/home-team-4k.webp"),
+  freight: gen("/images/generated/serve-freight-4k.webp"),
+  furniture: gen("/images/generated/serve-furniture-4k.webp"),
+  restaurant: gen("/images/generated/serve-restaurant-4k.webp"),
+  realestate: gen("/images/generated/serve-realestate-4k.webp"),
+  printing: gen("/images/generated/serve-printing-4k.webp"),
+  trades: gen("/images/generated/serve-trades-4k.webp"),
 } as const;
 
 export type HomeImage = (typeof homeImg)[keyof typeof homeImg];

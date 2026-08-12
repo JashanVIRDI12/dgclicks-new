@@ -53,6 +53,7 @@ export function RevealSection({
           duration: 0.9,
           stagger: 0.09,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
       });
@@ -65,6 +66,7 @@ export function RevealSection({
           duration: 0.7,
           stagger: 0.07,
           ease: "power3.out",
+          immediateRender: false,
           clearProps: "opacity,visibility,transform",
           scrollTrigger: { trigger: ref.current, start: "top 78%", once: true },
         });
@@ -78,6 +80,7 @@ export function RevealSection({
           duration: 0.7,
           stagger: 0.05,
           ease: "power3.out",
+          immediateRender: false,
           clearProps: "opacity,visibility,transform",
           scrollTrigger: { trigger: ref.current, start: "top 76%", once: true },
         });

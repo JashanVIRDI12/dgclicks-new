@@ -29,9 +29,9 @@ export const phantomLogistics: CaseStudy = {
     },
   ],
 
-  image: "/phantom.png",
+  image: "/phantom.webp",
   imageAlt: "Phantom Logistics tractor trailer at an Ontario freight terminal",
-  logo: "/logos/phantom-logistics.png",
+  logo: "/logos/phantom-logistics.webp",
 
   excerpt:
     "A versatile trucking portfolio — dry van to hotshot to refrigerated — organized into a website shippers can actually navigate.",
@@ -212,7 +212,7 @@ export const phantomLogistics: CaseStudy = {
   results: {
     /* Same drawn timeline as Harrier, over a faint freight photograph. */
     impactLayout: "timeline",
-    impactBackdrop: "/phantom.png",
+    impactBackdrop: "/phantom.webp",
     impact: [
       {
         title: "Clearer service discovery",
@@ -260,13 +260,13 @@ export const phantomLogistics: CaseStudy = {
         {
           caption: "Trucking services — the portfolio landing",
           desktop: {
-            src: "/gallery-case-study/phantom/mockup-services-desktop.png",
+            src: "/gallery/phantom/mockup-services-desktop.webp",
             alt: "Phantom Logistics trucking services page on desktop, headlined Trucking Services over two Freightliner tractors, with the founded 2017 wordmark and a Located in Truro marker",
             width: 2910,
             height: 1248,
           },
           phone: {
-            src: "/gallery-case-study/phantom/mockup-services.png",
+            src: "/gallery/phantom/mockup-services.webp",
             alt: "The same Phantom Logistics trucking services page on mobile, with Call Us Now and Send Us A Message fixed to the foot of the screen",
             width: 592,
             height: 1030,
@@ -275,13 +275,13 @@ export const phantomLogistics: CaseStudy = {
         {
           caption: "Service cards — expedited beside dry van",
           desktop: {
-            src: "/gallery-case-study/phantom/mockup-service-cards-desktop.png",
+            src: "/gallery/phantom/mockup-service-cards-desktop.webp",
             alt: "Phantom Logistics services section on desktop, expedited trucking and dry van trucking presented as facing black and white panels, each closing on a Learn More button",
             width: 2896,
             height: 1574,
           },
           phone: {
-            src: "/gallery-case-study/phantom/mockup-service-cards.png",
+            src: "/gallery/phantom/mockup-service-cards.webp",
             alt: "The same services section on mobile, the expedited trucking panel stacked under the section title",
             width: 586,
             height: 1154,
@@ -290,13 +290,13 @@ export const phantomLogistics: CaseStudy = {
         {
           caption: "Long-haul trucking — through to Get a quote",
           desktop: {
-            src: "/gallery-case-study/phantom/mockup-long-haul-desktop.png",
+            src: "/gallery/phantom/mockup-long-haul-desktop.webp",
             alt: "Phantom Logistics long-haul trucking page on desktop, a tractor trailer at sunrise beside the service copy and a Get A Quote button",
             width: 2904,
             height: 1632,
           },
           phone: {
-            src: "/gallery-case-study/phantom/mockup-long-haul.png",
+            src: "/gallery/phantom/mockup-long-haul.webp",
             alt: "The same long-haul trucking page on mobile",
             width: 592,
             height: 1162,
@@ -309,28 +309,28 @@ export const phantomLogistics: CaseStudy = {
       frame: "plate",
       shots: [
         {
-          src: "/gallery-case-study/phantom/booklet-cover.png",
+          src: "/gallery/phantom/booklet-cover.webp",
           alt: "Phantom Logistics corporate booklet cover, the company name over a branded trailer photographed against mountains, marked Founded 2017",
           caption: "Cover — Phantom Logistics, founded 2017",
           width: 1110,
           height: 1464,
         },
         {
-          src: "/gallery-case-study/phantom/booklet-01-about.png",
+          src: "/gallery/phantom/booklet-01-about.webp",
           alt: "Booklet page one, About our company: a brief story about the company, covering five years in the transportation industry and a commitment to on-time performance",
           caption: "01 — About our company",
           width: 1120,
           height: 1474,
         },
         {
-          src: "/gallery-case-study/phantom/booklet-02-vision-mission.png",
+          src: "/gallery/phantom/booklet-02-vision-mission.webp",
           alt: "Booklet page two, Vision and Mission: the vision statement above four numbered mission points covering safe delivery, cost-effective solutions, professionalism and technology",
           caption: "02 — Vision and mission",
           width: 1116,
           height: 1472,
         },
         {
-          src: "/gallery-case-study/phantom/booklet-03-why-choose-us.png",
+          src: "/gallery/phantom/booklet-03-why-choose-us.webp",
           alt: "Booklet page three, Why choose us: diverse fleet, fast delivery, nationwide coverage and secure handling shown as four labelled pills over a photograph of a Phantom Logistics tractor trailer",
           caption: "03 — Why choose us",
           width: 1116,

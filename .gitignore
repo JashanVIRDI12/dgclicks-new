@@ -17,9 +17,11 @@
 /.next-dev/
 /out/
 
-# production
+# production / cPanel export
 /build
 /dist
+/public_html/
+/public_html.zip
 
 # misc
 .DS_Store
@@ -60,8 +62,9 @@ next-env.d.ts
 
 # local tooling
 .tools/
-
-# large hero source (frames are kept; mobile mp4 is kept)
-public/hero-source.mp4
-.tools/
 .claude/settings.local.json
+
+# unused / heavy media (not shipped with the live site)
+public/frames/
+public/hero-source.mp4
+public/hero-mobile.mp4
