@@ -32,6 +32,7 @@ export const harrierTransport: CaseStudy = {
   image: "/images/case-harrier.webp",
   imageAlt: "Harrier Transport tractor trailer on an open highway at dusk",
   logo: "/logos/harrier-transport.webp",
+  logoDark: true,
 
   excerpt:
     "A website, corporate booklet and three social channels built as one connected brand ecosystem for a Canadian freight operator.",

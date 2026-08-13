@@ -28,10 +28,11 @@ export const bridgeForFreight: CaseStudy = {
     },
   ],
 
-  image: "/images/case-chw.webp",
+  image: "/images/case-bridge.webp",
   imageAlt: "Freight containers and distribution operations at a logistics hub",
+  /* No `logoDark`: the wordmark's "FOR FREIGHT" half is white, so it needs
+     the black plate — on a white one that half of the logo disappears. */
   logo: "/logos/bridge-for-freight.webp",
-  logoDark: true,
 
   excerpt:
     "Enterprise logistics — road, air, sea, warehousing and last-mile — presented as one end-to-end supply-chain story.",

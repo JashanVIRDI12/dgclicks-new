@@ -201,7 +201,7 @@ export default function CaseStudyHero({ study }: { study: CaseStudy }) {
                 {study.logo && (
                   <span
                     className={`grid h-9 shrink-0 place-items-center rounded-md px-3 ${
-                      study.logoDark ? "bg-white/90" : "bg-white/[0.06]"
+                      study.logoDark ? "bg-white/90" : "bg-black"
                     }`}
                   >
                     <Image

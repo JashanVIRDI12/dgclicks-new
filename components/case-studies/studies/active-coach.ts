@@ -32,6 +32,7 @@ export const activeCoach: CaseStudy = {
   image: "/activecoach.webp",
   imageAlt: "Active Coach motor coach photographed on an Ontario road",
   logo: "/logos/active-coach.webp",
+  logoDark: true,
 
   excerpt:
     "Website, SEO, paid media, social and lead generation built as one growth system — 386+ qualified leads and 82% more organic traffic.",

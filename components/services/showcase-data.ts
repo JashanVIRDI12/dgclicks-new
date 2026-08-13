@@ -68,6 +68,9 @@ const A = {
   violet: "#9B8CFF",
   amber: "#F2996F",
   chrome: "#D7DEE8",
+  /* AI's own colour — it used to share violet with Social Media, which
+     left two of the six featured spreads reading identically. */
+  teal: "#5AD8C9",
 } as const;
 
 export const SHOWCASE: ShowcaseService[] = [
@@ -121,6 +124,7 @@ export const SHOWCASE: ShowcaseService[] = [
     cta: "View performance",
     image: IMG.paidAds,
     featured: "ads",
+    href: "/services/performance-marketing",
   },
   {
     id: "creative-design",
@@ -133,18 +137,20 @@ export const SHOWCASE: ShowcaseService[] = [
     cta: "See the system",
     image: IMG.branding,
     featured: "brand",
+    href: "/services/creative-design-services",
   },
   {
     id: "ai-automation",
     num: "06",
     name: "AI-Powered Solutions",
     category: "Systems",
-    accent: A.violet,
+    accent: A.teal,
     blurb: "Helping your business work smarter with AI.",
     copy: "AI strategy, custom workflows, business knowledge assistants, and AI-accelerated content — practical automation that improves customer experience and decision-making.",
     cta: "Explore AI solutions",
     image: IMG.ai,
     featured: "flow",
+    href: "/services/ai-solutions",
   },
 
   // — The wider index. Social Media sits in the featured six, so it is not

@@ -1,0 +1,281 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { clientLogos } from "@/lib/data";
+import {
+  PROCESS,
+  SERVICE_CARDS,
+  TRUSTED,
+  WHY_DESIGN,
+  WHY_INTRO,
+} from "./data";
+import { MagneticCta, RevealSection, Rich, SectionHead, ValueIcon } from "./parts";
+
+/* ————————————————————————————————————————————————————————————————
+   §2 – §5 — trust, the case for design, the service set, and the
+   process. Section order is the SEO contract; do not reshuffle without
+   re-checking the heading plan.
+   ———————————————————————————————————————————————————————————————— */
+
+/* ═══════════════════════ §2 Trusted by businesses ═══════════════════════ */
+export function TrustedBy() {
+  const logos = [...clientLogos, ...clientLogos];
+
+  return (
+    <RevealSection
+      className="border-y border-white/[0.08] bg-white/[0.015] py-16 md:py-20"
+      ariaLabel={TRUSTED.label}
+    >
+      <div className="wrap text-center">
+        {/* no § number on this band, but it still reads as a section title —
+            so it holds the same type ramp as SectionHead */}
+        <h2
+          data-cd-title
+          className="mx-auto max-w-[20ch] font-display text-[clamp(1.9rem,4.2vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-white"
+        >
+          {TRUSTED.title}
+        </h2>
+        <p
+          data-cd-fade
+          className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/55"
+        >
+          <Rich text={TRUSTED.copy} />
+        </p>
+
+        {/* sector rail */}
+        <ul data-cd-fade className="mt-9 flex flex-wrap justify-center gap-2">
+          {TRUSTED.sectors.map((s) => (
+            <li
+              key={s}
+              className="rounded-full border border-white/12 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/50"
+            >
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* logo marquee */}
+      <div
+        className="marquee-group relative mt-12 overflow-hidden"
+        style={{ ["--marquee-duration" as string]: "42s" }}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#070707] to-transparent"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#070707] to-transparent"
+        />
+        <div className="marquee-track flex w-max items-center gap-4">
+          {logos.map((logo, i) => (
+            /* `dark` marks light artwork — it reads straight off the dark tile.
+               Everything else is dark artwork and needs a white plate to stay
+               legible on this background. */
+            <div
+              key={`${logo.name}-${i}`}
+              className={`relative grid h-20 w-44 shrink-0 place-items-center rounded-xl border border-white/[0.09] px-6 ${
+                logo.dark ? "bg-white/[0.03]" : "bg-white/[0.92]"
+              }`}
+            >
+              <Image
+                src={logo.src}
+                alt={i < clientLogos.length ? logo.name : ""}
+                aria-hidden={i >= clientLogos.length}
+                width={140}
+                height={48}
+                className={`h-auto max-h-10 w-auto object-contain ${
+                  logo.dark ? "opacity-80" : ""
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+/* ═══════════════════ §3 Why creative design matters ═══════════════════ */
+export function WhyDesign() {
+  return (
+    <RevealSection className="py-24 md:py-32" ariaLabel="Why creative design matters">
+      <div className="wrap">
+        <SectionHead
+          num="01"
+          label="The case for it"
+          title="People See the Brand Before They Know the Business"
+          copy={WHY_INTRO}
+        />
+
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+          {WHY_DESIGN.map((c) => (
+            <li
+              key={c.title}
+              data-cd-item
+              className="group relative bg-[#070707] p-7 transition-colors duration-500 hover:bg-[#140e0b] md:p-8"
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    "radial-gradient(70% 60% at 15% 0%, rgba(242,153,111,0.14), transparent 65%)",
+                }}
+              />
+              <span className="relative text-[#F2996F]">
+                <ValueIcon name={c.icon} />
+              </span>
+              <h3 className="relative mt-6 font-display text-lg font-semibold tracking-[-0.02em] text-white">
+                {c.title}
+              </h3>
+              <p className="relative mt-3 text-sm leading-relaxed text-white/50">
+                <Rich text={c.copy} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </RevealSection>
+  );
+}
+
+/* ═══════════════════ §4 Our creative design services ═══════════════════ */
+export function ServiceGrid() {
+  return (
+    <RevealSection
+      id="cd-services"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-white/[0.015] py-24 md:py-32"
+      ariaLabel="Our creative design services"
+    >
+      <div className="wrap">
+        <SectionHead
+          num="02"
+          label="What we make"
+          title="One Brand. Every Visual Touchpoint."
+          copy="Our <strong>Creative Design Solutions</strong> cover the assets businesses need to communicate consistently across digital, physical, and customer-facing environments."
+        />
+
+        <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_CARDS.map((s) => (
+            <li
+              key={s.num}
+              data-cd-item
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0806] p-7 transition-all duration-500 hover:border-[#F2996F]/40 hover:bg-[#140e0b]"
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#F2996F]/0 blur-3xl transition-colors duration-500 group-hover:bg-[#F2996F]/20"
+              />
+              <span className="relative font-mono text-[10px] tabular-nums tracking-[0.24em] text-white/30">
+                {s.num}
+              </span>
+              <h3 className="relative mt-4 font-display text-xl font-semibold leading-tight tracking-[-0.025em] text-white">
+                {s.title}
+              </h3>
+              <p className="relative mt-3.5 flex-1 text-sm leading-relaxed text-white/50">
+                <Rich text={s.copy} />
+              </p>
+              <span
+                aria-hidden
+                className="relative mt-6 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-[#F2996F] to-transparent transition-transform duration-500 group-hover:scale-x-100"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <div data-cd-fade className="mt-12">
+          <MagneticCta href="/contact">Discuss your project</MagneticCta>
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+/* ═══════════════════ §5 Our creative design process ═══════════════════ */
+export function Process() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion() || !ref.current) return;
+      // The spine draws downward as the timeline scrolls past.
+      gsap.fromTo(
+        "[data-process-spine]",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          transformOrigin: "top center",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 72%",
+            end: "bottom 80%",
+            scrub: 0.6,
+          },
+        },
+      );
+    },
+    { scope: ref },
+  );
+
+  return (
+    <RevealSection
+      className="py-24 md:py-32"
+      ariaLabel="Our creative design process"
+    >
+      <div className="wrap">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+          {/* the head stays alongside the timeline on desktop */}
+          <div className="lg:sticky lg:top-28">
+            <SectionHead
+              num="03"
+              label="How it runs"
+              title="From an Idea to a Visual System"
+              copy="Good creative rarely comes from jumping straight into design software. Our process gives the work enough structure to understand the problem, explore ideas, and refine the right direction."
+            />
+            <div data-cd-fade className="mt-9">
+              <MagneticCta href="#cd-quote" variant="ghost">
+                Start a project
+              </MagneticCta>
+            </div>
+          </div>
+
+          <div ref={ref} className="relative">
+            <span
+              data-process-spine
+              aria-hidden
+              className="absolute left-[0.72rem] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-[#F2996F] via-[#F2996F]/40 to-transparent"
+            />
+
+            <ol className="space-y-9">
+              {PROCESS.map((step) => (
+                <li key={step.num} data-cd-item className="relative pl-11">
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0.5 grid h-[1.45rem] w-[1.45rem] place-items-center rounded-full border border-[#F2996F]/50 bg-[#070707]"
+                  >
+                    <span className="h-[0.45rem] w-[0.45rem] rounded-full bg-[#F2996F]" />
+                  </span>
+                  <p className="font-mono text-[10px] tabular-nums tracking-[0.24em] text-white/35">
+                    {step.num}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.02em] text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-white/50">
+                    <Rich text={step.copy} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </RevealSection>
+  );
+}

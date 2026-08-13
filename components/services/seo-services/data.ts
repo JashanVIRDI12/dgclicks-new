@@ -477,7 +477,7 @@ export const RELATED = [
   {
     title: "Google Ads",
     copy: "Capture immediate search demand through targeted, measurable paid campaigns.",
-    href: "/services#service-performance-marketing",
+    href: "/services/performance-marketing",
   },
   {
     title: "Website Design and Development",

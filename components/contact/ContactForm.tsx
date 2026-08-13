@@ -27,6 +27,22 @@ export const GLASS =
 
 export type NextStep = { n: string; t: string; d: string };
 
+/**
+ * Optional per-page questions, rendered under the standard fields.
+ * Callers that pass none get exactly the form every page has always had —
+ * the AI Solutions page is currently the only one that asks for more.
+ */
+export type ExtraField = {
+  /** Stable key; also the label used in the email body and the preview. */
+  key: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+  autoComplete?: string;
+  /** Spans both columns — use for anything longer than a short answer. */
+  wide?: boolean;
+};
+
 const DEFAULT_STEPS: NextStep[] = [
   { n: "01", t: "Discovery call", d: "We learn about your business, goals, audience, and challenges." },
   { n: "02", t: "Strategy & proposal", d: "A customized roadmap aligned with your objectives." },
@@ -37,6 +53,9 @@ export default function ContactForm({
   services,
   budgets,
   budgetLegend = "Monthly budget",
+  companyLabel = "Company / website",
+  companyPlaceholder = "company.com",
+  extraFields = [],
   ctaLabel = "Send the work order",
   subjectPrefix = "New enquiry",
   steps = DEFAULT_STEPS,
@@ -44,6 +63,9 @@ export default function ContactForm({
   services: readonly string[];
   budgets: readonly string[];
   budgetLegend?: string;
+  companyLabel?: string;
+  companyPlaceholder?: string;
+  extraFields?: readonly ExtraField[];
   ctaLabel?: string;
   subjectPrefix?: string;
   steps?: NextStep[];
@@ -56,6 +78,12 @@ export default function ContactForm({
     budget: "",
     message: "",
   });
+
+  /* Extra answers live in their own record so the core form shape — and
+     every page that does not opt in — stays exactly as it was. */
+  const [extras, setExtras] = useState<Record<string, string>>({});
+  const setExtra = (k: string) => (v: string) =>
+    setExtras((e) => ({ ...e, [k]: v }));
 
   const set = (k: keyof typeof form) => (v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -78,7 +106,8 @@ export default function ContactForm({
       `Reference: ${orderId}`,
       `Name: ${form.name}`,
       `Email: ${form.email}`,
-      `Company / site: ${form.company || "—"}`,
+      `${companyLabel}: ${form.company || "—"}`,
+      ...extraFields.map((f) => `${f.label}: ${extras[f.key]?.trim() || "—"}`),
       `Service: ${form.service || "—"}`,
       `Budget: ${form.budget || "—"}`,
       "",
@@ -86,7 +115,7 @@ export default function ContactForm({
       form.message,
     ].join("\n");
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [form, orderId, subjectPrefix]);
+  }, [form, extras, extraFields, companyLabel, orderId, subjectPrefix]);
 
   return (
     <div data-c-grid className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
@@ -110,8 +139,26 @@ export default function ContactForm({
           <Field label="Email" required type="email" value={form.email} onChange={set("email")} placeholder="jane@company.com" autoComplete="email" />
         </div>
         <div className="relative mt-5">
-          <Field label="Company / website" value={form.company} onChange={set("company")} placeholder="company.com" autoComplete="organization" />
+          <Field label={companyLabel} value={form.company} onChange={set("company")} placeholder={companyPlaceholder} autoComplete="organization" />
         </div>
+
+        {/* per-page questions — nothing renders when a page passes none */}
+        {extraFields.length > 0 && (
+          <div className="relative mt-5 grid gap-5 sm:grid-cols-2">
+            {extraFields.map((f) => (
+              <div key={f.key} className={f.wide ? "sm:col-span-2" : undefined}>
+                <Field
+                  label={f.label}
+                  type={f.type}
+                  value={extras[f.key] ?? ""}
+                  onChange={setExtra(f.key)}
+                  placeholder={f.placeholder}
+                  autoComplete={f.autoComplete}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         <fieldset className="relative mt-7">
           <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
@@ -184,6 +231,9 @@ export default function ContactForm({
             <Row k="Name" v={form.name} />
             <Row k="Contact" v={form.email} />
             <Row k="Company" v={form.company} />
+            {extraFields.map((f) => (
+              <Row key={f.key} k={f.label} v={extras[f.key] ?? ""} />
+            ))}
             <Row k="Service" v={form.service} />
             <Row k="Budget" v={form.budget} />
             <div className="pt-1">

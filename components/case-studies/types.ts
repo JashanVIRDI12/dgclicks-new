@@ -182,7 +182,12 @@ export type CaseStudy = {
   /** Lead photograph used on the hero and the index card. */
   image: string;
   imageAlt: string;
-  /** Client wordmark; `logoDark` flags light artwork that needs a dark tile. */
+  /**
+   * Client wordmark. `logoDark` means the artwork itself is dark, so it needs
+   * a white plate to stay legible; leave it off for light artwork, which gets
+   * the black plate instead. (The comment here used to state the inverse — the
+   * rendering has always keyed off "dark artwork → white plate".)
+   */
   logo?: string;
   logoDark?: boolean;
 

@@ -15,7 +15,19 @@ export function generateStaticParams() {
   return CASE_STUDIES.map((s) => ({ slug: s.slug }));
 }
 
-export const dynamicParams = false;
+/* `export const dynamicParams = false` used to sit here. Do not put it
+   back: with `output: "export"` it makes `next dev` throw a 500 on every
+   study page — misleadingly reported as a missing generateStaticParams().
+   Next 14 derives the route's fallback mode from dynamicParams, and only
+   the value it computes for `true` satisfies the check the export path
+   asserts (see next/dist/build/utils.js buildAppStaticPaths, and the
+   `fallbackMode !== "static"` throw in base-server.js).
+
+   Nothing is lost by dropping it. A static export only writes HTML for
+   the params generateStaticParams returns, so a slug that is not in
+   CASE_STUDIES has no file on the host and 404s anyway — which is the
+   behaviour the registry comment in components/case-studies/studies
+   relies on. The notFound() guard below covers it in dev. */
 
 export function generateMetadata({ params }: Params): Metadata {
   const study = getCaseStudy(params.slug);

@@ -32,6 +32,7 @@ export const phantomLogistics: CaseStudy = {
   image: "/phantom.webp",
   imageAlt: "Phantom Logistics tractor trailer at an Ontario freight terminal",
   logo: "/logos/phantom-logistics.webp",
+  logoDark: true,
 
   excerpt:
     "A versatile trucking portfolio — dry van to hotshot to refrigerated — organized into a website shippers can actually navigate.",

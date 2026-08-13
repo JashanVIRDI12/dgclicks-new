@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   FAQS,
@@ -174,6 +175,8 @@ export function Tools() {
 
 /* ═══════════════════ §10 Why choose DigiClicks ═══════════════════ */
 export function WhyUs() {
+  const [openReason, setOpenReason] = useState(0);
+
   return (
     <RevealSection
       className="border-t border-white/[0.08] bg-white/[0.015] py-24 md:py-32"
@@ -187,27 +190,82 @@ export function WhyUs() {
           copy="As a results-focused Social Media Marketing Agency, we go beyond posting content. We build organized systems that help businesses communicate professionally, connect with customers, and make better marketing decisions."
         />
 
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_US.map((r) => (
-            <li
-              key={r.title}
-              data-smm-item
-              className="group relative bg-[#070707] p-7 transition-colors duration-500 hover:bg-[#0e0c1a]"
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[#9B8CFF] to-transparent transition-transform duration-500 group-hover:scale-x-100"
+        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          {/* image column */}
+          <div data-smm-fade className="relative">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/images/generated/home-social-4k.webp"
+                alt="A Digi Clicks strategist reviewing a client's social content grid"
+                fill
+                sizes="(max-width: 1023px) 92vw, 38vw"
+                className="object-cover object-[62%_center]"
               />
-              <Tick className="text-[#CEDB58]" />
-              <h3 className="mt-5 font-display text-base font-semibold leading-snug tracking-[-0.02em] text-white">
-                {r.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/50">
-                <Rich text={r.copy} />
-              </p>
-            </li>
-          ))}
-        </ul>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/25 to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 rounded-xl border border-white/15 bg-[#070707]/70 p-4 backdrop-blur-xl">
+                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45">
+                  One accountable team
+                </p>
+                <p className="mt-1.5 text-sm leading-snug text-white/75">
+                  Designers, writers, editors, and strategists working together —
+                  with one point of contact keeping it all aligned.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* accordion column */}
+          <ul className="divide-y divide-white/[0.09] border-y border-white/[0.09]">
+            {WHY_US.map((r, i) => {
+              const isOpen = openReason === i;
+              return (
+                <li key={r.title} data-smm-item>
+                  <h3>
+                    <button
+                      type="button"
+                      onClick={() => setOpenReason(isOpen ? -1 : i)}
+                      aria-expanded={isOpen}
+                      className="group flex w-full items-center gap-4 py-5 text-left"
+                    >
+                      <Tick
+                        className={`transition-colors duration-300 ${
+                          isOpen ? "text-[#CEDB58]" : "text-white/30"
+                        }`}
+                      />
+                      <span
+                        className={`flex-1 font-display text-base font-medium tracking-[-0.015em] transition-colors duration-300 md:text-lg ${
+                          isOpen ? "text-white" : "text-white/70 group-hover:text-white"
+                        }`}
+                      >
+                        {r.title}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border text-xs transition-all duration-300 ${
+                          isOpen
+                            ? "rotate-45 border-[#9B8CFF]/60 text-[#9B8CFF]"
+                            : "border-white/15 text-white/40"
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    className="grid transition-[grid-template-rows] duration-500 ease-out"
+                    style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-6 pl-8 pr-10 text-sm leading-relaxed text-white/50">
+                        <Rich text={r.copy} />
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </RevealSection>
   );

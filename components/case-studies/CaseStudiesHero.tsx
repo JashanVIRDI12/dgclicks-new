@@ -131,7 +131,7 @@ export default function CaseStudiesHero() {
                 key={s.slug}
                 data-idx-logo
                 className={`grid h-20 place-items-center rounded-xl border border-white/[0.09] px-6 ${
-                  s.logoDark ? "bg-white/[0.9]" : "bg-white/[0.03]"
+                  s.logoDark ? "bg-white/[0.9]" : "bg-black"
                 }`}
               >
                 <Image

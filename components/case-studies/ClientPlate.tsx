@@ -45,7 +45,7 @@ export default function ClientPlate({ study }: { study: CaseStudy }) {
           {study.logo && (
             <span
               className={`inline-grid h-14 place-items-center rounded-xl px-5 ${
-                study.logoDark ? "bg-white/90" : "bg-white/[0.06]"
+                study.logoDark ? "bg-white/90" : "bg-black"
               }`}
             >
               <Image
