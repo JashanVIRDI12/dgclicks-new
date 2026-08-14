@@ -31,6 +31,11 @@ export function StudyIndex() {
           {CASE_STUDIES.map((s, i) => {
             const headline = s.results.kpis?.slice(0, 3);
             const flip = i % 2 === 1;
+            /* Artwork is padded and shown whole; a photograph fills the
+               panel and takes the wash that lifts the sector chip off
+               it. A wordmark needs neither — there is nothing behind it
+               to darken. */
+            const contain = s.imageFit === "contain";
 
             return (
               <li key={s.slug} data-cs-item>
@@ -49,12 +54,18 @@ export function StudyIndex() {
                       alt={s.imageAlt}
                       fill
                       sizes="(max-width: 1023px) 92vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      className={`transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
+                        contain
+                          ? "object-contain p-10 sm:p-14 lg:p-16"
+                          : "object-cover"
+                      }`}
                     />
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-[linear-gradient(200deg,transparent_45%,rgba(7,7,7,0.7)_100%)]"
-                    />
+                    {!contain && (
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-[linear-gradient(200deg,transparent_45%,rgba(7,7,7,0.7)_100%)]"
+                      />
+                    )}
                     <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/35 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
                       {s.sector}
                     </span>

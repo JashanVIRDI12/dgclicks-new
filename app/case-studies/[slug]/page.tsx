@@ -34,6 +34,10 @@ export function generateMetadata({ params }: Params): Metadata {
   if (!study) return {};
 
   const url = `/case-studies/${study.slug}`;
+  /* A study whose lead image is artwork can nominate something with a
+     full bleed for link previews; everything else shares its lead
+     photograph. */
+  const share = study.shareImage ?? study.image;
   return {
     title: study.seo.title,
     description: study.seo.description,
@@ -44,7 +48,7 @@ export function generateMetadata({ params }: Params): Metadata {
       url,
       type: "article",
       locale: "en_CA",
-      images: [{ url: study.image, alt: study.imageAlt }],
+      images: [{ url: share, alt: study.imageAlt }],
     },
   };
 }

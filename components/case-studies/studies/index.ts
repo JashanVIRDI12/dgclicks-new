@@ -10,14 +10,15 @@ import { phantomLogistics } from "./phantom-logistics";
    index and in prev/next navigation — Active Coach leads because it
    is the only study carrying client-supplied performance figures.
 
-   Dee Gee Graphics is deliberately absent while its page is rebuilt.
-   This array is the only source the site reads from, so leaving it
-   out removes the study everywhere at once: the index listing, the
-   hero logo wall and sector rail, the ItemList schema, prev/next, and
-   `generateStaticParams` — and because the route sets
-   `dynamicParams = false`, /case-studies/dee-gee-graphics 404s rather
-   than rendering half-built. The study itself is untouched below; add
-   it back to this array to publish it.
+   Dee Gee Graphics closes the set on purpose. It is not a client
+   engagement but our own parent company, so it reads as the note the
+   drawer ends on rather than a project competing with the four in
+   front of it.
+
+   This array is the only source the site reads from: the index
+   listing, the hero sector rail, prev/next and `generateStaticParams`
+   all derive from it, so removing a study here removes it everywhere
+   at once.
    ———————————————————————————————————————————————————————————————— */
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
@@ -25,6 +26,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
   harrierTransport,
   phantomLogistics,
   bridgeForFreight,
+  deeGeeGraphics,
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

@@ -12,7 +12,7 @@
    Services, Visual Identity Design, Brochure Design Services — so
    nothing here should be reworded without re-checking the keyword plan.
 
-   The brief writes the company as "DGClicks"; the live site brand is
+   The brief writes the company as "DigiClicks"; the live site brand is
    DigiClicks, so the rendered copy uses DigiClicks throughout.
    ———————————————————————————————————————————————————————————————— */
 

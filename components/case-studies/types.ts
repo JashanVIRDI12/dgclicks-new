@@ -19,6 +19,8 @@
    supply (KPIs, team size, a booklet) rather than inventing it.
    ———————————————————————————————————————————————————————————————— */
 
+import type { EcosystemContent, ServiceEntry } from "./ecosystem/types";
+
 export const ACCENT = "#4D9FFF";
 export const LIME = "#CEDB58";
 
@@ -73,13 +75,15 @@ export type DeviceCombo = {
  *  - "phone" — device frame, for mobile-only captures
  *  - "plate" — a plain bordered plate at the file's own aspect ratio,
  *    for creative laid out at a fixed size (banners, social posts)
+ *  - "lookbook" — a scrolling strip of printed pages, all one trim
+ *    size, read left to right. Ecosystem study only.
  */
 export type Group = {
   group: string;
   items?: readonly string[];
   shots?: readonly GalleryShot[];
   combos?: readonly DeviceCombo[];
-  frame?: "carousel" | "phone" | "plate";
+  frame?: "carousel" | "phone" | "plate" | "lookbook";
 };
 
 /**
@@ -149,6 +153,15 @@ export type StackGroup = {
   items?: readonly string[];
   /** Capabilities with a concept icon, shown as a tile grid. */
   capabilities?: readonly StackCapability[];
+  /**
+   * Ecosystem study only: services each carrying their own drawn mark,
+   * read by the §04 capability board. `capabilities` above is the
+   * shared-icon equivalent for the standard Stack renderer, which
+   * ignores this field.
+   */
+  services?: readonly ServiceEntry[];
+  /** Ecosystem study only: one line on what this group is for. */
+  groupNote?: string;
 };
 
 /** §7 — a measured outcome. Only ever populated from client-supplied numbers. */
@@ -182,6 +195,20 @@ export type CaseStudy = {
   /** Lead photograph used on the hero and the index card. */
   image: string;
   imageAlt: string;
+  /**
+   * How that image is fitted in the frames that carry it. "cover"
+   * (the default) is right for a photograph. "contain" is for artwork
+   * that must not be cropped — a wordmark, say — and pads it inside
+   * the frame instead of filling it.
+   */
+  imageFit?: "cover" | "contain";
+  /**
+   * Link-preview image, where `image` is artwork rather than a
+   * photograph: a transparent wordmark makes a poor Open Graph card,
+   * so a study using `imageFit: "contain"` can point social previews
+   * at something with a full bleed. Falls back to `image`.
+   */
+  shareImage?: string;
   /**
    * Client wordmark. `logoDark` means the artwork itself is dark, so it needs
    * a white plate to stay legible; leave it off for light artwork, which gets
@@ -246,7 +273,12 @@ export type CaseStudy = {
       /** Optional checklist rendered beneath the approach copy. */
       points?: readonly string[];
     };
-    implementation: readonly string[];
+    /**
+     * Optional: a study documenting a company rather than a project has
+     * no build to describe, and would otherwise have to invent one. The
+     * approach card runs full width when this is absent.
+     */
+    implementation?: readonly string[];
   };
 
   /** §5 — key features / functional highlights. */
@@ -293,6 +325,16 @@ export type CaseStudy = {
     title: string;
     copy: readonly string[];
   };
+
+  /**
+   * Present on one study only: Dee Gee Graphics, our own parent
+   * company, whose brief documents a two-unit business structure
+   * rather than a client engagement. Its presence routes the page to
+   * `EcosystemExperience`, which re-presents the fields above around
+   * that split instead of running the standard nine sections. Every
+   * other study leaves it undefined and renders as normal.
+   */
+  ecosystem?: EcosystemContent;
 
   /** Metadata for the route. */
   seo: {

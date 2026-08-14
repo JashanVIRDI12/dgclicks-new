@@ -652,7 +652,11 @@ export function Closing({
                 alt=""
                 fill
                 sizes="224px"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                className={`transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
+                  next.imageFit === "contain"
+                    ? "object-contain p-6"
+                    : "object-cover"
+                }`}
               />
             </div>
             <div className="flex-1">

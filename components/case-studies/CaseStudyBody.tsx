@@ -203,9 +203,15 @@ export function ApproachAndImplementation({
   className?: string;
 }) {
   const { approach, implementation } = study.solution;
+  /* Implementation is optional — a study with no build to describe
+     lets the approach card take the full width rather than sitting
+     beside an empty half. */
+  const hasImplementation = Boolean(implementation?.length);
 
   return (
-    <div className={`grid gap-4 lg:grid-cols-2 ${className}`}>
+    <div
+      className={`grid gap-4 ${hasImplementation ? "lg:grid-cols-2" : ""} ${className}`}
+    >
       {/* development approach */}
       <div
         data-cs-item
@@ -237,6 +243,7 @@ export function ApproachAndImplementation({
       </div>
 
       {/* implementation */}
+      {implementation && implementation.length > 0 && (
       <div
         data-cs-item
         className="rounded-2xl border border-white/[0.1] bg-[#080b10] p-7 md:p-9"
@@ -267,6 +274,7 @@ export function ApproachAndImplementation({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

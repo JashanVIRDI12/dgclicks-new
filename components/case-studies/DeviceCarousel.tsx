@@ -11,10 +11,14 @@ import type { Capture, DeviceCombo } from "./types";
    One page of the site at a time, shown on a laptop with its phone
    leaning off the corner, advancing every four seconds.
 
-   Both screens are drawn at the capture's own aspect ratio rather than
-   at a stock device ratio: the desktop files are ~2.03:1, and forcing
+   The laptop is drawn at the capture's own aspect ratio rather than at
+   a stock device ratio: the desktop files are ~2.03:1, and forcing
    them into a 16:10 laptop would slice a fifth off each side and cut
-   into the page itself. Honest proportions beat a prettier bezel.
+   into the page itself. A browser window really is whatever shape the
+   page was shot at, so honest proportions beat a prettier bezel.
+
+   The phone is the opposite case and is pinned to one size — see the
+   note on `Phone` at the bottom of this file.
 
    Slides are stacked in one grid cell instead of absolutely positioned,
    so the frame sizes itself to the tallest slide and nothing jumps as
@@ -266,13 +270,27 @@ function Laptop({
   );
 }
 
+/* The phone is a fixed object, not a frame drawn around whatever the
+   capture happened to be.
+
+   The laptop is sized from its capture because a browser window really
+   is whatever shape the page was shot at. A phone is not: it is one
+   device, and drawing it at each file's own aspect made it a different
+   handset on every slide — the captures across the studies run from
+   0.50 to 0.57 in aspect, so the same carousel changed the phone's
+   height by about 12% as it advanced, and no two studies agreed on it
+   either. Pinning the screen to 9/16 makes it one device everywhere,
+   which is also the ratio `PhoneRow` in CaseStudyProof already uses.
+
+   The capture is fitted to the frame rather than the frame to the
+   capture: object-cover from the top, so a taller shot loses its
+   bottom (the part nobody is looking at) and a wider one loses a
+   sliver off each side. Nothing is letterboxed and nothing is
+   squashed. */
 function Phone({ capture, eager }: { capture: Capture; eager: boolean }) {
   return (
     <div className="relative rounded-[0.9rem] border border-white/18 bg-[#0d1117] p-1 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)] sm:rounded-[1.2rem] sm:p-1.5">
-      <div
-        className="relative w-full overflow-hidden rounded-[0.6rem] sm:rounded-[0.9rem]"
-        style={{ aspectRatio: `${capture.width} / ${capture.height}` }}
-      >
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[0.6rem] sm:rounded-[0.9rem]">
         <Image
           src={capture.src}
           alt={capture.alt}
