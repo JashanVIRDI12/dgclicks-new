@@ -171,26 +171,26 @@ async function main() {
     throw new Error("Homepage is missing /next/static/css/ links.");
   }
 
-  console.log("Creating public_html.zip (flat contents, POSIX paths)…");
+  console.log("Creating public_html.zip (folder-rooted, POSIX paths)…");
   await rmrf(zipPath);
 
   if (process.platform === "win32") {
-    // PowerShell Compress-Archive writes backslash entry names, which some
-    // Linux/cPanel unzip tools mishandle for nested folders. Create entries
-    // ourselves with forward-slash arc names. `-Force` is required or the
-    // dotfiles we just wrote (.htaccess) are skipped.
+    // Include the public_html/ folder itself so cPanel extract yields
+    // public_html/index.html (not scattered files). Forward-slash entry
+    // names; -Force so .htaccess is included.
     const ps = `
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = (Resolve-Path 'public_html').Path
+$parent = Split-Path $root -Parent
 $out = Join-Path (Get-Location) 'public_html.zip'
 if (Test-Path $out) { Remove-Item $out -Force }
 $zip = [System.IO.Compression.ZipFile]::Open($out, 'Create')
 try {
   $files = Get-ChildItem -Path $root -Recurse -File -Force
   foreach ($file in $files) {
-    $arc = $file.FullName.Substring($root.Length + 1).Replace('\\', '/')
+    $arc = $file.FullName.Substring($parent.Length + 1).Replace('\\', '/')
     [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
       $zip,
       $file.FullName,
@@ -198,7 +198,7 @@ try {
       [System.IO.Compression.CompressionLevel]::Optimal
     )
   }
-  Write-Host ("zipped " + $files.Count + " files")
+  Write-Host ("zipped " + $files.Count + " files under public_html/")
 }
 finally {
   $zip.Dispose()
@@ -210,20 +210,30 @@ finally {
       stdio: "inherit",
     });
   } else {
-    // macOS / Linux. `zip -r .` from inside the folder keeps entries flat and
-    // POSIX-separated, and includes dotfiles. `-x` drops the Finder cruft that
-    // otherwise ships to the host.
+    // macOS / Linux — zip the folder so entries start with public_html/.
     execFileSync(
       "zip",
-      ["-r", "-q", "-X", zipPath, ".", "-x", ".DS_Store", "-x", "__MACOSX/*"],
-      { cwd: packageDir, stdio: "inherit" },
+      [
+        "-r",
+        "-q",
+        "-X",
+        zipPath,
+        "public_html",
+        "-x",
+        "*.DS_Store",
+        "-x",
+        "__MACOSX/*",
+      ],
+      { cwd: root, stdio: "inherit" },
     );
-    console.log("zipped public_html contents");
+    console.log("zipped public_html/");
   }
 
   const { size } = await fs.stat(zipPath);
   console.log(`Done. public_html.zip = ${(size / (1024 * 1024)).toFixed(1)} MB`);
-  console.log("Upload zip → extract INTO public_html (not as a nested folder).");
+  console.log(
+    "Upload zip → extract in the account home (so it creates/replaces public_html/).",
+  );
 }
 
 main().catch((err) => {
