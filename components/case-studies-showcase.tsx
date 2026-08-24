@@ -379,8 +379,18 @@ export default function CaseStudiesShowcase() {
               </div>
             </div>
 
+            {/* Two ways out of a study, side by side: read the rest of
+                them, or start one. Both sit in the same animated row so
+                they arrive with the narrative rather than after it. */}
             <div className="overflow-hidden">
-              <div data-cs-row>
+              <div data-cs-row className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-3 rounded-pill bg-ink px-6 py-3 text-sm font-medium text-white transition-colors duration-glass hover:bg-cobalt"
+                >
+                  View all case studies
+                  <span aria-hidden>→</span>
+                </Link>
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors hover:text-cobalt"
