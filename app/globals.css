@@ -113,6 +113,19 @@ p {
     @apply py-24 md:py-32;
   }
 
+  /* Scrollable, but without the scrollbar chrome. For short in-page
+     rails (the article contents list) where the cap exists only so a
+     long list stays reachable — never for a region a reader has to
+     discover is scrollable. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Light theme scope — homepage */
   .theme-light {
     --glass-bg: rgba(255, 255, 255, 0.6);
