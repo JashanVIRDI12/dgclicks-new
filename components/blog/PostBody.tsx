@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
@@ -137,6 +138,32 @@ function BlockView({ block }: { block: Block }) {
             <RichText value={block.text} />
           </p>
         </aside>
+      );
+
+    case "figure":
+      return (
+        <figure
+          data-cs-fade
+          className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#080b10]"
+        >
+          <div
+            className="relative"
+            style={{ aspectRatio: block.aspect ?? "3 / 2" }}
+          >
+            <Image
+              src={block.src}
+              alt={block.alt}
+              fill
+              sizes="(max-width: 768px) 92vw, 46rem"
+              className="object-contain"
+            />
+          </div>
+          {block.caption && (
+            <figcaption className="border-t border-white/[0.08] px-5 py-3.5 text-[13px] leading-relaxed text-white/45">
+              {block.caption}
+            </figcaption>
+          )}
+        </figure>
       );
   }
 }

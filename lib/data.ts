@@ -15,7 +15,7 @@ export type Service = {
   outcome: string;
   headline: string;
   copy: string;
-  
+  proof: string;
   deliverables: string[];
   image: HomeImage;
   alt: string;
@@ -29,7 +29,7 @@ export const services: Service[] = [
     outcome: "Get found first.",
     headline: "Search that keeps paying rent.",
     copy: "Our team builds search visibility where your customers are already looking. We combine research, technical optimization, content, and authority-building to turn organic search into a long-term growth channel.",
-    
+    proof: "63 page-one keywords — freight search outcome",
     deliverables: [
       "Keyword & search intent strategy",
       "Technical and on-page optimization",
@@ -45,7 +45,7 @@ export const services: Service[] = [
     outcome: "BUILD YOUR DIGITAL FOUNDATION",
     headline: "Build the site around the next useful action.",
     copy: "Turn your website into a digital asset built for credibility, performance, and conversion. We combine thoughtful design, intuitive user journeys, and reliable development to create experiences that work for your business.",
-    
+    proof: "0.8s median load — Digi Clicks build standard",
     deliverables: [
       "Custom UI/UX designed around your brand",
       "Responsive, fast & SEO-ready development",
@@ -62,7 +62,7 @@ export const services: Service[] = [
     outcome: "STAY RELEVANT",
     headline: "Give useful content a commercial job.",
     copy: "Build a social presence people recognize, trust, and want to engage with. We bring strategy, content, creative execution, and community management together to keep your brand consistently relevant.",
-    
+    proof: "Measured against enquiries, not applause",
     deliverables: [
       "Platform-specific content & campaign strategy",
       "Creative production, publishing & community management",
@@ -78,7 +78,7 @@ export const services: Service[] = [
     outcome: "TURN ATTENTION INTO ACTION",
     headline: "Cut the spend that only looks busy.",
     copy: "Put your marketing budget where it can create measurable impact. We build targeted, data-led campaigns designed to reach high-intent audiences and turn clicks into meaningful business opportunities.",
-    
+    proof: "−41% cost per lead, Harrier Transport",
     deliverables: [
       "Google & Meta campaigns built around clear objectives",
       "Audience targeting, retargeting & conversion tracking",
@@ -94,7 +94,7 @@ export const services: Service[] = [
     outcome: " MAKE YOUR BRAND IMPOSSIBLE TO IGNORE.",
     headline: "Make the business easier to recognize.",
     copy: "Strong design does more than look good. We create visual communication that makes your brand recognizable, keeps every touchpoint consistent, and helps your message land with greater impact.",
-    
+    proof: "One visual system across every channel",
     deliverables: [
       "Marketing collateral & campaign creatives",
       "Social, digital & print-ready design assets",
@@ -110,7 +110,7 @@ export const services: Service[] = [
     outcome: " WORK SMARTER WITH AI.",
     headline: "Harness the power of artificial intelligence.",
     copy: "Bring AI into the parts of your business where it can make a practical difference. We build intelligent workflows and solutions around your data, processes, and business needs to reduce repetitive work and improve efficiency.",
-    
+    proof: "Practical automation built around your workflow",
     deliverables: [
       "AI assistants trained around your business knowledge",
       "Custom workflows for repetitive tasks and processes",

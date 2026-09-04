@@ -66,7 +66,17 @@ export type Definitions = {
 /** A pulled-aside remark. Used sparingly — one per section at most. */
 export type Note = { kind: "note"; label: string; text: Rich };
 
-export type Block = Paragraph | List | Steps | Definitions | Note;
+/** An in-article image — banners stay on the post; this is for infographics. */
+export type Figure = {
+  kind: "figure";
+  src: string;
+  alt: string;
+  caption?: string;
+  /** CSS aspect-ratio, e.g. "3 / 2". Defaults to 3 / 2. */
+  aspect?: string;
+};
+
+export type Block = Paragraph | List | Steps | Definitions | Note | Figure;
 
 /* ────────────────────────────── Structure ────────────────────────────── */
 
@@ -107,6 +117,10 @@ export type Post = {
   author: { name: string; role: string };
   image: string;
   imageAlt: string;
+  /** CSS aspect-ratio for the lead image. Defaults to 16 / 9. */
+  imageAspect?: string;
+  /** Set false for designed artwork that should not sit under a fade. */
+  imageOverlay?: boolean;
   /** Only when the lead image is artwork that crops badly in previews. */
   shareImage?: string;
   seo: {
@@ -162,6 +176,8 @@ function blockWords(b: Block): number {
       return b.items.reduce((n, i) => n + richWords(i.term) + richWords(i.copy), 0);
     case "note":
       return richWords(b.text);
+    case "figure":
+      return b.caption ? words(b.caption) : 0;
   }
 }
 

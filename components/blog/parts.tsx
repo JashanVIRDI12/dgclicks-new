@@ -196,6 +196,67 @@ export function ReadArrow({ label = "Read the article" }: { label?: string }) {
    "keep reading" rail at the foot of an article. */
 
 export function FeaturedCard({ post }: { post: Post }) {
+  /* Designed artwork (a banner with its own title baked in) must not be
+     cropped by the split layout — show it whole across the top instead,
+     with the copy stacked beneath. `imageOverlay: false` is that signal. */
+  const artwork = post.imageOverlay === false;
+
+  const latestBadge = (
+    <span className="absolute left-5 top-5 flex items-center gap-2.5 rounded-full border border-white/25 bg-black/45 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#CEDB58] shadow-[0_0_10px_rgba(206,219,88,0.9)]" />
+      Latest article
+    </span>
+  );
+
+  if (artwork) {
+    return (
+      <Link
+        href={`/blog/${post.slug}`}
+        className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080b10] transition-all duration-500 hover:border-[#4D9FFF]/40 hover:bg-[#0b1119]"
+      >
+        <div
+          className="relative overflow-hidden"
+          style={{ aspectRatio: post.imageAspect ?? "16 / 9" }}
+        >
+          <Image
+            src={post.image}
+            alt={post.imageAlt}
+            fill
+            sizes="(max-width: 1023px) 92vw, 74vw"
+            priority
+            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          />
+          {latestBadge}
+        </div>
+
+        <div className="flex flex-col gap-8 p-7 md:p-10 lg:p-12">
+          <div>
+            <PostMeta post={post} />
+            <h3 className="mt-5 font-display text-[clamp(1.6rem,2.9vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+              {post.title}
+            </h3>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/55">
+              <Inline text={post.excerpt} />
+            </p>
+
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {post.tags.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full border border-white/12 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ReadArrow />
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -214,10 +275,7 @@ export function FeaturedCard({ post }: { post: Post }) {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(200deg,transparent_40%,rgba(7,7,7,0.72)_100%)]"
         />
-        <span className="absolute left-5 top-5 flex items-center gap-2.5 rounded-full border border-white/25 bg-black/45 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#CEDB58] shadow-[0_0_10px_rgba(206,219,88,0.9)]" />
-          Latest article
-        </span>
+        {latestBadge}
       </div>
 
       <div className="flex flex-col justify-between gap-8 p-7 md:p-10 lg:p-12">

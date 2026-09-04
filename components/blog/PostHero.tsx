@@ -142,7 +142,10 @@ export default function PostHero({ post }: { post: Post }) {
 
       {/* lead image */}
       <div data-post-image className="wrap mt-12 md:mt-14">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080b10]">
+        <div
+          className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080b10]"
+          style={{ aspectRatio: post.imageAspect ?? "16 / 9" }}
+        >
           <Image
             src={post.image}
             alt={post.imageAlt}
@@ -151,10 +154,12 @@ export default function PostHero({ post }: { post: Post }) {
             priority
             className="object-cover"
           />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(200deg,transparent_55%,rgba(7,7,7,0.5)_100%)]"
-          />
+          {post.imageOverlay !== false && (
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(200deg,transparent_55%,rgba(7,7,7,0.5)_100%)]"
+            />
+          )}
         </div>
       </div>
     </section>
