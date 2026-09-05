@@ -18,9 +18,11 @@ export const digitalMarketingStrategy: Post = {
   tags: ["Digital strategy", "SEO", "Performance marketing", "AI"],
   date: "2026-08-18",
   author: { name: "DigiClicks", role: "Digital marketing team" },
-  image: "/blogs/blog-1.webp",
+  image: "/blogs/DG-Clicks_Blog-Digital-Marketing-Strategy-Cover.jpg",
   imageAlt:
-    "Three colleagues in a strategy session, discussing a connected channel diagram on a wall display beside a laptop dashboard and printed campaign plans",
+    "A hand projecting a glowing marketing dashboard of rising trend lines and channel labels — promotion, branding, strategy, development — against a dark city backdrop",
+  imageAspect: "1583 / 712",
+  imageOverlay: false,
 
   seo: {
     title: "How to Build a Digital Marketing Strategy for Business Growth",
@@ -112,6 +114,13 @@ export const digitalMarketingStrategy: Post = {
         {
           kind: "p",
           text: "There is no universal marketing formula. The right mix depends on the business, industry, audience, competition, and goals. However, several core components are commonly important.",
+        },
+        {
+          kind: "figure",
+          src: "/blogs/DG-Clicks_Blog-Digital-Marketing-Strategy-Infographic.png",
+          alt: "Infographic listing six components of a successful digital marketing strategy: search engine optimization, content marketing, social media marketing, paid advertising and performance marketing, website and conversion optimization, and AI-powered marketing",
+          caption: "Six components that hold a digital marketing strategy together.",
+          aspect: "3 / 2",
         },
       ],
       subsections: [

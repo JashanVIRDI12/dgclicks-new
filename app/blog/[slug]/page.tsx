@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import SiteFooter from "@/components/site-footer";
 import PostExperience from "@/components/blog/PostExperience";
 import { POSTS, getPost, getRelated } from "@/components/blog/posts";
-import { readingTime, stripInline, wordCount } from "@/components/blog/types";
+import { readingTime, richText, stripInline, wordCount } from "@/components/blog/types";
 
 type Params = { params: { slug: string } };
 
@@ -92,8 +92,8 @@ export default function BlogPostPage({ params }: Params) {
         mainEntity: post.faqs.map((f) => ({
           "@type": "Question",
           name: stripInline(f.q),
-          // Inline emphasis is presentation; structured data takes the prose.
-          acceptedAnswer: { "@type": "Answer", text: stripInline(f.a) },
+          // Inline emphasis and links are presentation; structured data takes the prose.
+          acceptedAnswer: { "@type": "Answer", text: stripInline(richText(f.a)) },
         })),
       }
     : null;

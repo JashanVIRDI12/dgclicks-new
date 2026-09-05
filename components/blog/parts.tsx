@@ -307,23 +307,37 @@ export function FeaturedCard({ post }: { post: Post }) {
 }
 
 export function PostCard({ post }: { post: Post }) {
+  /* Designed artwork (a banner with its own title baked in) must not be
+     cropped by the fixed 16:10 card slot. The card's image block takes the
+     artwork's own aspect ratio instead, so the slot is exactly the image's
+     height — no crop, no letterboxed bars — the same signal FeaturedCard
+     reads. A photo cover (no baked-in title) keeps the fixed 16:10 crop. */
+  const artwork = post.imageOverlay === false;
+
   return (
     <Link
       href={`/blog/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#080b10] transition-all duration-500 hover:border-[#4D9FFF]/40 hover:bg-[#0b1119]"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div
+        className={`relative overflow-hidden ${artwork ? "" : "aspect-[16/10]"}`}
+        style={artwork ? { aspectRatio: post.imageAspect ?? "3 / 2" } : undefined}
+      >
         <Image
           src={post.image}
           alt={post.imageAlt}
           fill
           sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 31vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          className={`transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
+            artwork ? "object-contain" : "object-cover"
+          }`}
         />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(200deg,transparent_45%,rgba(7,7,7,0.7)_100%)]"
-        />
+        {!artwork && (
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(200deg,transparent_45%,rgba(7,7,7,0.7)_100%)]"
+          />
+        )}
         <span className="absolute left-4 top-4">
           <CategoryChip>{post.category}</CategoryChip>
         </span>

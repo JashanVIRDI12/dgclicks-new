@@ -11,12 +11,12 @@ export const digitalMarketingLeadGeneration: Post = {
   slug: "digital-marketing-lead-generation",
   title: "How to Generate More Leads Through Digital Marketing",
   excerpt:
-    "Learn how digital marketing lead generation works — from SEO, Google Ads, and social media to website conversion, content, and email nurture — so you attract more qualified leads.",
+    "Discover practical ways to generate more leads through SEO, Google Ads, social media, content, email marketing, and conversion optimization.",
   category: "Lead generation",
   tags: ["Lead generation", "SEO", "Paid ads", "Conversion"],
   date: "2026-09-01",
   author: { name: "DigiClicks", role: "Digital marketing team" },
-  image: "/blogs/DG-Clicks_Blog-Post-2_01092026.jpg",
+  image: "/blogs/DG-Clicks_Blog-Digital-Marketing-Lead-Generation-Cover.jpg",
   imageAlt:
     "How to generate more leads through digital marketing — a glowing leads-to-sales funnel projected from a tablet against a night city skyline",
   imageAspect: "1583 / 712",
@@ -25,7 +25,7 @@ export const digitalMarketingLeadGeneration: Post = {
   seo: {
     title: "How to Generate More Leads Through Digital Marketing",
     description:
-      "Learn how digital marketing lead generation works — from SEO, Google Ads, and social media to website conversion, content, and email nurture — so you attract more qualified leads.",
+      "Discover practical ways to generate more leads through SEO, Google Ads, social media, content, email marketing, and conversion optimization.",
     keywords: [
       "digital marketing lead generation",
       "digital marketing for lead generation",
@@ -133,7 +133,7 @@ export const digitalMarketingLeadGeneration: Post = {
         },
         {
           kind: "figure",
-          src: "/blogs/DG-Clicks_Blog-Infographic-2_01092026.png",
+          src: "/blogs/DG-Clicks_Blog-Digital-Marketing-Lead-Generation-Infographic.png",
           alt: "Infographic listing eight essentials of a lead-generating website: clear service pages, strong calls to action, simple contact forms, quote or consultation requests, trust signals and testimonials, relevant case studies, easy-to-find contact information, and mobile-friendly layouts",
           caption: "Eight website elements that make it easier for visitors to become leads.",
           aspect: "3 / 2",

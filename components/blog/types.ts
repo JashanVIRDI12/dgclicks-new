@@ -97,8 +97,10 @@ export type Section = {
   subsections?: readonly SubSection[];
 };
 
-/** One question and answer. Also feeds the FAQPage schema. */
-export type Faq = { q: string; a: string };
+/** One question and answer. Also feeds the FAQPage schema.
+    `a` accepts the same Rich shape body copy does, so an answer can carry
+    an internal link; a plain string still works unchanged. */
+export type Faq = { q: string; a: Rich };
 
 export type Post = {
   /** URL segment under /blog. */
@@ -150,6 +152,15 @@ const STRONG_TAG = /<\/?strong>/gi;
 /** The text with its inline markers removed. */
 export function stripInline(text: string): string {
   return text.replace(STRONG_TAG, "");
+}
+
+/** A Rich value flattened to plain prose — a link's `text` field stands in
+    for the link, so structured data (which cannot carry an href) still
+    reads as a normal sentence. Run through `stripInline` afterward to also
+    drop `<strong>` markers. */
+export function richText(value: Rich): string {
+  if (typeof value === "string") return value;
+  return value.map((f) => (typeof f === "string" ? f : f.text)).join("");
 }
 
 function words(text: string): number {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Post } from "./types";
-import { Inline, MagneticCta, PostCard, RevealSection, SectionHead } from "./parts";
+import { MagneticCta, PostCard, RevealSection, RichText, SectionHead } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
    ARTICLE — everything after the body: the FAQ block, the closing CTA
@@ -51,7 +51,7 @@ export function Faqs({ post }: { post: Post }) {
                 </span>
               </summary>
               <p className="mt-4 max-w-2xl pr-12 text-[15px] leading-relaxed text-white/55">
-                <Inline text={f.a} />
+                <RichText value={f.a} />
               </p>
             </details>
           ))}

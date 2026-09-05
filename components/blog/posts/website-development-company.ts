@@ -21,7 +21,7 @@ export const websiteDevelopmentCompany: Post = {
   tags: ["Web development", "Custom builds", "SEO", "Performance"],
   date: "2026-08-25",
   author: { name: "DigiClicks", role: "Digital marketing team" },
-  image: "/blogs/blog-2.webp",
+  image: "/blogs/DG-Clicks_Blog-Website-Development-Company-Cover.webp",
   imageAlt:
     "Two people reviewing one website layout across a desktop monitor, a tablet and a phone, with printed wireframes and a colour swatch strip on the desk",
 

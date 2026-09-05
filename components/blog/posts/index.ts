@@ -1,6 +1,7 @@
 import type { Post } from "../types";
 import { digitalMarketingLeadGeneration } from "./digital-marketing-lead-generation";
 import { digitalMarketingStrategy } from "./digital-marketing-strategy";
+import { landingPageOptimization } from "./landing-page-optimization";
 import { websiteDevelopmentCompany } from "./website-development-company";
 
 /* ————————————————————————————————————————————————————————————————
@@ -26,6 +27,7 @@ import { websiteDevelopmentCompany } from "./website-development-company";
 const SOURCES: readonly Post[] = [
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
+  landingPageOptimization,
   websiteDevelopmentCompany,
 ];
 
@@ -64,5 +66,6 @@ export function getRelated(slug: string, limit = 3): readonly Post[] {
 export {
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
+  landingPageOptimization,
   websiteDevelopmentCompany,
 };
