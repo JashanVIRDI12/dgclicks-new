@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { CLOSING, FORM_BUDGETS, FORM_EXTRA_FIELDS, FORM_SERVICES } from "./data";
+import { CLOSING, FORM_EXTRA_FIELDS, FORM_SERVICES } from "./data";
 import { MagneticCta, RevealSection, Rich } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -79,8 +79,6 @@ export default function AiQuote() {
         <div className="wrap" data-ai-fade>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Indicative project budget"
             companyLabel="Company name"
             companyPlaceholder="Acme Inc."
             extraFields={FORM_EXTRA_FIELDS}

@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { CLOSING, FORM_BUDGETS, FORM_SERVICES } from "./data";
+import { CLOSING, FORM_SERVICES } from "./data";
 import { RevealSection, Rich } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -57,8 +57,6 @@ export default function SeoQuote() {
         <div className="wrap" data-seo-fade>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Monthly marketing budget"
             ctaLabel="Request My SEO Consultation"
             subjectPrefix="SEO enquiry"
             steps={[

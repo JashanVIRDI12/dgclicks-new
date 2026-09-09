@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { FORM_BUDGETS, FORM_SERVICES } from "./data";
+import { FORM_SERVICES } from "./data";
 import { RevealSection } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -59,8 +59,6 @@ export default function WebDevQuote() {
         <div className="wrap" data-wd-fade>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Project budget"
             ctaLabel="Get My Free Proposal"
             subjectPrefix="Website project enquiry"
             steps={[

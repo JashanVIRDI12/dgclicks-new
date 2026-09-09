@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { CLOSING, FORM_BUDGETS, FORM_SERVICES } from "./data";
+import { CLOSING, FORM_SERVICES } from "./data";
 import { MagneticCta, RevealSection, Rich } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -67,8 +67,6 @@ export default function CdQuote() {
         <div className="wrap" data-cd-fade>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Project budget"
             ctaLabel="Request My Design Quote"
             subjectPrefix="Creative design enquiry"
             steps={[

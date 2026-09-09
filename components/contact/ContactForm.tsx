@@ -1,19 +1,34 @@
 "use client";
 
-import { type PointerEvent, type ReactNode, useMemo, useState } from "react";
+import {
+  type FormEvent,
+  type PointerEvent,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from "framer-motion";
+import emailjs from "@emailjs/browser";
 
 /* ————————————————————————————————————————————————————————————————
    The intake sheet, shared by /contact and the service pages so the
    enquiry experience is identical wherever it appears: a glass form,
    a live carbon copy of the message, and the three steps that follow.
-   No invented backend — a valid brief hands off to a prefilled email.
+   Submits straight to the inbox via EmailJS — no email client, no
+   backend of our own. Requires NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+   (see .env) at build time — they're inlined into the client bundle,
+   which is fine: EmailJS public keys are meant to be public.
    ———————————————————————————————————————————————————————————————— */
+
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 export const CONTACT_EMAIL = "info@digiclicks.ca";
 export const CONTACT_PHONE = "(647) 549-7017";
@@ -51,18 +66,14 @@ const DEFAULT_STEPS: NextStep[] = [
 
 export default function ContactForm({
   services,
-  budgets,
-  budgetLegend = "Monthly budget",
   companyLabel = "Company / website",
   companyPlaceholder = "company.com",
   extraFields = [],
-  ctaLabel = "Send the work order",
+  ctaLabel = "Send Inquiry",
   subjectPrefix = "New enquiry",
   steps = DEFAULT_STEPS,
 }: {
   services: readonly string[];
-  budgets: readonly string[];
-  budgetLegend?: string;
   companyLabel?: string;
   companyPlaceholder?: string;
   extraFields?: readonly ExtraField[];
@@ -73,9 +84,9 @@ export default function ContactForm({
   const [form, setForm] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     service: "",
-    budget: "",
     message: "",
   });
 
@@ -100,29 +111,75 @@ export default function ContactForm({
     /\S+@\S+\.\S+/.test(form.email) &&
     Boolean(form.message.trim());
 
-  const mailto = useMemo(() => {
-    const subject = `${subjectPrefix} — ${form.name || "Digi Clicks"}`;
-    const body = [
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const extraFieldsText = useMemo(
+    () => extraFields.map((f) => `${f.label}: ${extras[f.key]?.trim() || "—"}`).join("\n"),
+    [extraFields, extras],
+  );
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!valid || status === "sending") return;
+
+    const subject = `${subjectPrefix} — ${form.name}`;
+    const details = [
       `Reference: ${orderId}`,
       `Name: ${form.name}`,
       `Email: ${form.email}`,
+      `Phone: ${form.phone || "—"}`,
       `${companyLabel}: ${form.company || "—"}`,
       ...extraFields.map((f) => `${f.label}: ${extras[f.key]?.trim() || "—"}`),
       `Service: ${form.service || "—"}`,
-      `Budget: ${form.budget || "—"}`,
       "",
       "Project details:",
       form.message,
     ].join("\n");
-    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [form, extras, extraFields, companyLabel, orderId, subjectPrefix]);
+
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      console.error(
+        "EmailJS is not configured — set NEXT_PUBLIC_EMAILJS_SERVICE_ID, " +
+          "NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY.",
+      );
+      setStatus("error");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          reference: orderId,
+          subject,
+          from_name: form.name,
+          from_email: form.email,
+          reply_to: form.email,
+          phone: form.phone || "Not provided",
+          company: form.company || "Not provided",
+          service: form.service || "Not specified",
+          message: form.message,
+          extra_fields: extraFieldsText,
+          details,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      setStatus("sent");
+      setForm({ name: "", email: "", phone: "", company: "", service: "", message: "" });
+      setExtras({});
+    } catch (err) {
+      console.error("EmailJS send failed", err);
+      setStatus("error");
+    }
+  };
 
   return (
     <div data-c-grid className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
       {/* form */}
       <form
         data-c-panel
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSubmit}
         className={`relative overflow-hidden rounded-3xl p-6 sm:p-8 ${GLASS}`}
       >
         {/* top sheen */}
@@ -138,8 +195,9 @@ export default function ContactForm({
           <Field label="Name" required value={form.name} onChange={set("name")} placeholder="Jane Doe" autoComplete="name" />
           <Field label="Email" required type="email" value={form.email} onChange={set("email")} placeholder="jane@company.com" autoComplete="email" />
         </div>
-        <div className="relative mt-5">
-          <Field label={companyLabel} value={form.company} onChange={set("company")} placeholder={companyPlaceholder} autoComplete="organization" />
+        <div className="relative mt-5 grid gap-5 sm:grid-cols-2">
+          <Field label="Phone number" optional type="tel" value={form.phone} onChange={set("phone")} placeholder="(647) 000-0000" autoComplete="tel" />
+          <Field label={companyLabel} optional value={form.company} onChange={set("company")} placeholder={companyPlaceholder} autoComplete="organization" />
         </div>
 
         {/* per-page questions — nothing renders when a page passes none */}
@@ -173,19 +231,6 @@ export default function ContactForm({
           </div>
         </fieldset>
 
-        <fieldset className="relative mt-6">
-          <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
-            {budgetLegend}
-          </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {budgets.map((b) => (
-              <Chip key={b} active={form.budget === b} onClick={() => set("budget")(form.budget === b ? "" : b)}>
-                {b}
-              </Chip>
-            ))}
-          </div>
-        </fieldset>
-
         <div className="relative mt-7">
           <label className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
             Tell us about your project <span className="text-[#4D9FFF]">*</span>
@@ -200,9 +245,28 @@ export default function ContactForm({
         </div>
 
         <div className="relative mt-8 flex flex-wrap items-center gap-5">
-          <MagneticSubmit href={valid ? mailto : undefined} disabled={!valid} label={ctaLabel} />
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            {valid ? "Opens your email, prefilled" : "Name, email & project details to send"}
+          <MagneticSubmit
+            disabled={!valid || status === "sending"}
+            label={status === "sending" ? "Sending…" : ctaLabel}
+          />
+          <p
+            className={`font-mono text-[10px] uppercase tracking-[0.18em] ${
+              status === "sent"
+                ? "text-[#CEDB58]"
+                : status === "error"
+                  ? "text-[#ff8a8a]"
+                  : "text-white/40"
+            }`}
+          >
+            {status === "sending"
+              ? "Sending…"
+              : status === "sent"
+                ? "Sent — thanks! We'll be in touch shortly."
+                : status === "error"
+                  ? `Couldn't send — email us directly at ${CONTACT_EMAIL}`
+                  : valid
+                    ? "Ready to send"
+                    : "Name, email & project details to send"}
           </p>
         </div>
       </form>
@@ -230,12 +294,12 @@ export default function ContactForm({
           <dl className="relative mt-5 space-y-3.5 font-mono text-[12px]">
             <Row k="Name" v={form.name} />
             <Row k="Contact" v={form.email} />
+            <Row k="Phone" v={form.phone} />
             <Row k="Company" v={form.company} />
             {extraFields.map((f) => (
               <Row key={f.key} k={f.label} v={extras[f.key] ?? ""} />
             ))}
             <Row k="Service" v={form.service} />
-            <Row k="Budget" v={form.budget} />
             <div className="pt-1">
               <dt className="text-white/45">Message</dt>
               <dd className="mt-1.5 min-h-[3.5rem] whitespace-pre-wrap rounded-xl border border-white/10 bg-black/25 p-3 leading-relaxed text-white/80 backdrop-blur-md">
@@ -296,6 +360,7 @@ export default function ContactForm({
 function Field({
   label,
   required,
+  optional,
   type = "text",
   value,
   onChange,
@@ -304,6 +369,7 @@ function Field({
 }: {
   label: string;
   required?: boolean;
+  optional?: boolean;
   type?: string;
   value: string;
   onChange: (v: string) => void;
@@ -314,6 +380,9 @@ function Field({
     <label className="block">
       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
         {label} {required && <span className="text-[#4D9FFF]">*</span>}
+        {optional && (
+          <span className="normal-case tracking-normal text-white/30">(optional)</span>
+        )}
       </span>
       <input
         type={type}
@@ -365,11 +434,9 @@ function Row({ k, v }: { k: string; v: string }) {
 }
 
 function MagneticSubmit({
-  href,
   disabled,
   label,
 }: {
-  href?: string;
   disabled?: boolean;
   label: string;
 }) {
@@ -379,7 +446,7 @@ function MagneticSubmit({
   const x = useSpring(mx, { stiffness: 240, damping: 18, mass: 0.5 });
   const y = useSpring(my, { stiffness: 240, damping: 18, mass: 0.5 });
 
-  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
+  const onMove = (e: PointerEvent<HTMLButtonElement>) => {
     if (reduce || disabled || e.pointerType === "touch") return;
     const b = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - (b.left + b.width / 2)) * 0.3);
@@ -400,8 +467,8 @@ function MagneticSubmit({
   }
 
   return (
-    <motion.a
-      href={href}
+    <motion.button
+      type="submit"
       onPointerMove={onMove}
       onPointerLeave={reset}
       style={{ x, y }}
@@ -411,6 +478,6 @@ function MagneticSubmit({
       <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#0b2a52] transition-transform duration-300 group-hover:translate-x-1">
         →
       </span>
-    </motion.a>
+    </motion.button>
   );
 }

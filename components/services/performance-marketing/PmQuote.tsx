@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { CLOSING, FORM_BUDGETS, FORM_SERVICES } from "./data";
+import { CLOSING, FORM_SERVICES } from "./data";
 import { RevealSection, Rich } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -58,8 +58,6 @@ export default function PmQuote() {
         <div className="wrap" data-pm-fade>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Monthly media budget"
             ctaLabel="Request My Strategy Call"
             subjectPrefix="Performance marketing enquiry"
             steps={[

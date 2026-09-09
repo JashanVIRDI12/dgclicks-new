@@ -529,13 +529,5 @@ export const FORM_SERVICES = [
   "Not sure yet",
 ] as const;
 
-export const FORM_BUDGETS = [
-  "Under $2k / month",
-  "$2k – $5k / month",
-  "$5k – $15k / month",
-  "$15k+ / month",
-  "Not sure yet",
-] as const;
-
 /* Contact details live with the shared intake form — see
    components/contact/ContactForm.tsx. */

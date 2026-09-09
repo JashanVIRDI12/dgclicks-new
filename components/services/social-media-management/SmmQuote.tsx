@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/contact/ContactForm";
-import { CLOSING, FORM_BUDGETS, FORM_SERVICES } from "./data";
+import { CLOSING, FORM_SERVICES } from "./data";
 import { RevealSection, Rich } from "./parts";
 
 /* ————————————————————————————————————————————————————————————————
@@ -64,8 +64,6 @@ export default function SmmQuote() {
           </p>
           <ContactForm
             services={FORM_SERVICES}
-            budgets={FORM_BUDGETS}
-            budgetLegend="Monthly marketing budget"
             ctaLabel="Request A Call"
             subjectPrefix="Social media enquiry"
             steps={[

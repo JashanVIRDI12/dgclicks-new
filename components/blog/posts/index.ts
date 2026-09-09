@@ -1,6 +1,8 @@
 import type { Post } from "../types";
+import { customWebsiteDevelopmentVsTemplates } from "./custom-website-development-vs-templates";
 import { digitalMarketingLeadGeneration } from "./digital-marketing-lead-generation";
 import { digitalMarketingStrategy } from "./digital-marketing-strategy";
+import { highConvertingWebsite } from "./high-converting-website";
 import { landingPageOptimization } from "./landing-page-optimization";
 import { websiteDevelopmentCompany } from "./website-development-company";
 
@@ -25,8 +27,10 @@ import { websiteDevelopmentCompany } from "./website-development-company";
    ———————————————————————————————————————————————————————————————— */
 
 const SOURCES: readonly Post[] = [
+  customWebsiteDevelopmentVsTemplates,
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
+  highConvertingWebsite,
   landingPageOptimization,
   websiteDevelopmentCompany,
 ];
@@ -64,8 +68,10 @@ export function getRelated(slug: string, limit = 3): readonly Post[] {
 }
 
 export {
+  customWebsiteDevelopmentVsTemplates,
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
+  highConvertingWebsite,
   landingPageOptimization,
   websiteDevelopmentCompany,
 };

@@ -19,16 +19,13 @@ import ContactForm, {
    ════════════════════════════════════════════════════════════════ */
 
 const SERVICES = [
-  "Website Design & Development",
-  "Brand Strategy & Identity",
-  "Social Media Management",
+  "Website & Development",
+  "Branding & Design",
+  "Social Media",
   "Performance Marketing",
-  "Creative Design Solutions",
-  "AI-Powered Solutions",
+  "AI Solutions",
   "Not sure yet",
 ] as const;
-
-const BUDGETS = ["< $2k / mo", "$2–5k / mo", "$5–10k / mo", "$10k+ / mo"] as const;
 
 const PHOTOS = [
   { src: "/images/studio-digi-clicks-brand.webp", caption: "Digi Clicks studio" },
@@ -127,7 +124,7 @@ export default function ContactExperience() {
       <div className="wrap relative z-10">
         {/* grid */}
         <div className="mt-14 md:mt-16">
-          <ContactForm services={SERVICES} budgets={BUDGETS} />
+          <ContactForm services={SERVICES} />
         </div>
 
         <p data-c-fade className="mt-10 max-w-xl text-xs leading-relaxed text-white/35">
