@@ -27,9 +27,11 @@ export const customWebsiteDevelopmentVsTemplates: Post = {
   tags: ["Web development", "Custom builds", "Templates", "Website strategy"],
   date: "2026-09-09",
   author: { name: "DigiClicks", role: "Digital marketing team" },
-  image: "/blogs/DG-Clicks_Blog-Custom-Website-Development-Vs-Templates-Cover.webp",
+  image: "/blogs/DG-Clicks_Blog-Custom-Website-Development-Vs-Templates-Cover.png",
   imageAlt:
-    "Two people reviewing one website layout across a desktop monitor, a tablet and a phone, with printed wireframes and a colour swatch strip on the desk",
+    "A designer at a dual-monitor desk setup reviewing a website builder interface, with layout previews, a colour palette, and image placeholder cards floating around the screens",
+  imageAspect: "1583 / 712",
+  imageOverlay: false,
 
   seo: {
     title: "Custom Website Development vs. Templates: Which Is Better?",
@@ -154,7 +156,14 @@ export const customWebsiteDevelopmentVsTemplates: Post = {
         {
           kind: "p",
           text:"This is why the decision should not be based entirely on what is easiest to build today."
-        }
+        },
+        {
+          kind: "figure",
+          src: "/blogs/DG-Clicks_Blog-Custom-Website-Development-Vs-Templates-Infographic.png",
+          alt: "Infographic listing five key differences between custom and template websites: cost and development time, design flexibility and customization, SEO and website performance, scalability and future business growth, and security and maintenance",
+          caption: "Five areas where custom and template websites tend to diverge.",
+          aspect: "3 / 2",
+        },
       ],
       subsections: [
         {
