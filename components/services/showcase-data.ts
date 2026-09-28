@@ -56,7 +56,7 @@ const IMG = {
   cro: "/images/generated/home-ads-4k.webp",
   analytics: "/images/generated/home-seo-4k.webp",
   performance: "/images/generated/home-ads-4k.webp",
-  strategy: "/images/generated/home-team-4k.webp",
+  strategy: "/images/generated/about-collaboration.webp",
 } as const;
 
 // Brand-adjacent accent palette — electric blue, lime, sky, violet, amber, chrome.

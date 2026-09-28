@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
 import WebDevExperience from "@/components/services/website-development/WebDevExperience";
 import { FAQS } from "@/components/services/website-development/data";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Website Design & Development Company in Canada | DigiClicks",
   description:
     "DigiClicks is a trusted Website Design Company and Website Design and Development Company in Canada, creating modern, responsive websites tailored to your business goals.",
+  path: "/services/website-development",
   keywords: [
     "website design company",
     "website design and development company",
@@ -23,16 +25,9 @@ export const metadata: Metadata = {
     "web app development company",
     "custom web app development service",
   ],
-  alternates: { canonical: "/services/website-development" },
-  openGraph: {
-    title: "Website Design & Development Company in Canada | DigiClicks",
-    description:
-      "Custom website design and development that combines exceptional design, seamless functionality, and measurable business results.",
-    url: "/services/website-development",
-    type: "website",
-    locale: "en_CA",
-  },
-};
+  ogDescription:
+    "Custom website design and development that combines exceptional design, seamless functionality, and measurable business results.",
+});
 
 /* FAQPage schema, generated from the same source the page renders —
    the answers can never drift from the markup. */
@@ -54,20 +49,8 @@ const serviceSchema = {
   description:
     "Custom website design, responsive web development, WordPress and eCommerce builds, website redesign, speed optimization, and ongoing maintenance for businesses across Canada.",
   areaServed: { "@type": "Country", name: "Canada" },
-  provider: {
-    "@type": "ProfessionalService",
-    name: "DigiClicks",
-    telephone: "+1-647-549-7017",
-    email: "info@digiclicks.ca",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "12545 Coleraine Drive, Unit 9",
-      addressLocality: "Caledon",
-      addressRegion: "ON",
-      postalCode: "L7E 3B5",
-      addressCountry: "CA",
-    },
-  },
+  url: absoluteUrl("/services/website-development"),
+  provider: ORG_REF,
 };
 
 export default function WebsiteDevelopmentPage() {
@@ -76,11 +59,11 @@ export default function WebsiteDevelopmentPage() {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <WebDevExperience />

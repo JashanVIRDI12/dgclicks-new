@@ -9,6 +9,7 @@ import { bigNumbers } from "@/lib/data";
 export const IMG = {
   aboutTeam: "/images/generated/about-studio-team.webp",
   aboutWorkshop: "/images/generated/about-workshop.webp",
+  aboutResearch: "/images/generated/approach-research-v2.webp",
   aboutCollab: "/images/generated/about-collaboration.webp",
   aboutRemote: "/images/generated/about-remote.webp",
   activeCoach: "/activecoach.webp",
@@ -108,7 +109,7 @@ export const PROCESS: ProcessChapter[] = [
     accent: ACCENT.sky,
     deliverable: "Industry & competitor analysis",
     meta: "Analysis",
-    image: IMG.dashboard,
+    image: IMG.aboutResearch,
   },
   {
     num: "03",
@@ -144,7 +145,7 @@ export const PROCESS: ProcessChapter[] = [
     accent: ACCENT.sky,
     deliverable: "Confident, ongoing scaling",
     meta: "Scale",
-    image: IMG.aboutRemote,
+    image: "/images/generated/approach-growth-v2.webp",
   },
 ];
 

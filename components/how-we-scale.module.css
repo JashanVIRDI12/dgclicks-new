@@ -1,0 +1,238 @@
+/* OUR APPROACH — the method strip (wide screens).
+
+   Six steps share one row. The open step takes 3.4 shares of the
+   width, the others one each; the whole row re-deals its columns when
+   another step opens. Each photograph sits in a window as wide as an
+   open step (sized in the strip's container units), so a step opening
+   only widens the window — the picture itself holds still, like a
+   shutter drawing back. */
+
+.acts {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: 3px;
+  margin-bottom: 26px;
+  transition: grid-template-columns 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act {
+  grid-column: span 3;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(232, 236, 242, 0.16);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: rgba(167, 188, 210, 0.62);
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+.act[data-live="true"] {
+  color: #f3f6fb;
+  border-color: rgba(232, 236, 242, 0.42);
+}
+
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 3px;
+  height: clamp(480px, 66vh, 660px);
+  container-type: inline-size;
+  transition: grid-template-columns 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0b1627;
+}
+
+/* The picture, as wide as an open step, centred in whatever width the
+   step has right now. */
+.window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc((100cqw - 15px) * 3.4 / 8.4);
+  transform: translateX(-50%);
+}
+
+.photo {
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step[data-open="true"] .photo {
+  transform: scale(1);
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 13, 27, 0.6);
+  transition: opacity 0.7s ease;
+}
+
+.step[data-open="true"] .dim {
+  opacity: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 24, 0.62) 0%,
+    rgba(6, 12, 24, 0) 30%,
+    rgba(6, 12, 24, 0.12) 52%,
+    rgba(6, 12, 24, 0.9) 100%
+  );
+}
+
+.head {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.num {
+  font-family: var(--font-azeret), ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #f3f6fb;
+}
+
+.meta {
+  font-size: 12.5px;
+  color: rgba(167, 188, 210, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.step[data-open="true"] .meta {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.3s;
+}
+
+/* Closed: the name runs up the spine of the step. */
+.spine {
+  position: absolute;
+  left: 18px;
+  bottom: 24px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #f3f6fb;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.45s ease 0.25s;
+}
+
+.step[data-open="true"] .spine {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Open: title, line and deliverable, set to the open width so the
+   text never re-wraps while the step widens. */
+.body {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  width: calc((100cqw - 15px) * 3.4 / 8.4 - 56px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.step[data-open="true"] .body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease 0.28s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f3f6fb;
+}
+
+.line {
+  margin: 14px 0 0;
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c3d2e3;
+}
+
+.deliverable {
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 236, 242, 0.18);
+  font-size: 13.5px;
+  color: rgba(243, 246, 251, 0.86);
+}
+
+/* The whole step is the control; its name is the step's title. */
+.toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.step[data-open="true"] .toggle {
+  cursor: default;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #6fb8f2;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acts,
+  .strip,
+  .photo,
+  .dim,
+  .meta,
+  .spine,
+  .body,
+  .act {
+    transition: none !important;
+  }
+}

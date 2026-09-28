@@ -165,6 +165,50 @@ function BlockView({ block }: { block: Block }) {
           )}
         </figure>
       );
+
+    case "table":
+      /* Scrolls sideways inside its own frame on narrow screens rather
+         than pushing the page wider. */
+      return (
+        <div
+          data-cs-fade
+          className="overflow-x-auto rounded-2xl border border-white/[0.1]"
+        >
+          <table className="w-full min-w-[32rem] border-collapse text-left">
+            <thead>
+              <tr className="bg-white/[0.03]">
+                {block.head.map((h, i) => (
+                  <th
+                    key={i}
+                    scope="col"
+                    className={`px-5 py-3.5 font-mono text-[10px] font-normal uppercase tracking-[0.22em] ${
+                      i === 0 ? "text-[#4D9FFF]" : "text-[#CEDB58]"
+                    }`}
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.08]">
+              {block.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, c) => (
+                    <td
+                      key={c}
+                      className={`px-5 py-4 align-top text-[15px] leading-relaxed text-white/60 ${
+                        c > 0 ? "border-l border-white/[0.08]" : ""
+                      }`}
+                    >
+                      <RichText value={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
   }
 }
 

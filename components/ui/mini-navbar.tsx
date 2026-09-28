@@ -106,6 +106,11 @@ export function Navbar() {
   /** Which mobile section is expanded, by nav index. */
   const [openSection, setOpenSection] = useState<number | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  /* The home hero is a light stage, and the dark glass bar turns a muddy
+     grey over it. While the bar sits over that hero it goes light —
+     white glass, dark ink, the logo in its own colours — and returns to
+     the dark bar once the hero has scrolled out from under it. */
+  const [overHero, setOverHero] = useState(pathname === "/");
 
   const closeAll = useCallback(() => {
     setIsOpen(false);
@@ -117,6 +122,26 @@ export function Navbar() {
   useEffect(() => {
     closeAll();
   }, [pathname, closeAll]);
+
+  useEffect(() => {
+    const hero = pathname === "/" ? document.getElementById("hero") : null;
+    if (!hero) {
+      setOverHero(false);
+      return;
+    }
+    // Compare scroll position with the hero's layout box, not its live
+    // rect: ScrollSmoother eases the content after the native scroll, so
+    // the rect is still catching up when the last scroll event fires.
+    const update = () =>
+      setOverHero(window.scrollY < hero.offsetTop + hero.offsetHeight - 88);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -159,6 +184,9 @@ export function Navbar() {
   const isBranchActive = (item: NavItem) =>
     isActive(item.href) || Boolean(item.children?.some((c) => isActive(c.href)));
 
+  /* The open drawer always uses the dark sheet — it covers page content. */
+  const light = overHero && !isOpen;
+
   return (
     /* Full-width fixed rail; flexbox does the centering, so no transform
        tricks that can be overridden and push the bar off screen. */
@@ -174,6 +202,8 @@ export function Navbar() {
             /* The open drawer is tall enough to sit over page content,
                so it trades translucency for legibility. */
             ? "border-white/15 bg-[#0b0e14]/95 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.5)]"
+            : light
+              ? "border-[rgba(15,27,45,0.08)] bg-white/70 shadow-[0_12px_32px_-18px_rgba(15,27,45,0.35)]"
             : scrolled || openMenu !== null
               ? "border-white/15 bg-[#0b0e14]/70 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.5)]"
               : "border-white/10 bg-[#0b0e14]/40"
@@ -193,7 +223,12 @@ export function Navbar() {
             onClick={closeAll}
             className="shrink-0"
           >
-            <BrandLogo priority className="h-9 sm:h-11 brightness-0 invert" />
+            <BrandLogo
+              priority
+              className={`h-9 transition-[filter] duration-300 sm:h-11 ${
+                light ? "" : "brightness-0 invert"
+              }`}
+            />
           </Link>
 
           {/* Desktop links */}
@@ -203,6 +238,7 @@ export function Navbar() {
                 <Dropdown
                   key={item.href}
                   item={item}
+                  light={light}
                   open={openMenu === i}
                   active={isBranchActive(item)}
                   isActive={isActive}
@@ -216,9 +252,13 @@ export function Navbar() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   onPointerEnter={() => setOpenMenu(null)}
                   className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ${
-                    isActive(item.href)
-                      ? "bg-white/10 text-white"
-                      : "text-white/60 hover:text-white"
+                    light
+                      ? isActive(item.href)
+                        ? "bg-[#0F1B2D]/[0.06] text-[#0B1830]"
+                        : "text-[#0F1B2D]/70 hover:text-[#0B1830]"
+                      : isActive(item.href)
+                        ? "bg-white/10 text-white"
+                        : "text-white/60 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -231,7 +271,9 @@ export function Navbar() {
           <div className="flex shrink-0 items-center gap-2 lg:ml-1">
             <Link
               href="/contact"
-              className="hidden shrink-0 items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0e14] transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
+              className={`hidden shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-[opacity,background-color,color] duration-300 hover:opacity-90 sm:inline-flex ${
+                light ? "bg-[#0B1830] text-white" : "bg-white text-[#0b0e14]"
+              }`}
             >
               Get in Touch
             </Link>
@@ -241,7 +283,11 @@ export function Navbar() {
               aria-expanded={isOpen}
               aria-controls="nav-mobile"
               aria-label={isOpen ? "Close menu" : "Open menu"}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white lg:hidden"
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden ${
+                light
+                  ? "text-[#0F1B2D]/80 hover:text-[#0B1830]"
+                  : "text-white/80 hover:text-white"
+              }`}
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -309,6 +355,7 @@ export function Navbar() {
    the panel never crosses dead space and closes it. */
 function Dropdown({
   item,
+  light,
   open,
   active,
   isActive,
@@ -316,6 +363,8 @@ function Dropdown({
   onClose,
 }: {
   item: NavItem;
+  /** The bar is in its light, over-the-hero state. */
+  light: boolean;
   open: boolean;
   active: boolean;
   isActive: (href: string) => boolean;
@@ -337,7 +386,13 @@ function Dropdown({
         aria-expanded={open}
         aria-current={isActive(item.href) ? "page" : undefined}
         className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ${
-          active ? "bg-white/10 text-white" : "text-white/60 hover:text-white"
+          light
+            ? active
+              ? "bg-[#0F1B2D]/[0.06] text-[#0B1830]"
+              : "text-[#0F1B2D]/70 hover:text-[#0B1830]"
+            : active
+              ? "bg-white/10 text-white"
+              : "text-white/60 hover:text-white"
         }`}
       >
         {item.label}
@@ -362,7 +417,13 @@ function Dropdown({
             already-filtered backdrop only within the ancestor's box —
             which left the lower half of the panel washed out. A menu
             has to be readable more than it has to be translucent. */}
-        <ul className="w-[19rem] overflow-hidden rounded-2xl border border-white/12 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+        <ul
+          className={`w-[19rem] overflow-hidden rounded-2xl border p-1.5 ${
+            light
+              ? "border-[rgba(15,27,45,0.08)] bg-white shadow-[0_24px_60px_-24px_rgba(15,27,45,0.4)]"
+              : "border-white/12 bg-[#0d1117] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
+          }`}
+        >
           {item.children?.map((child) => (
             <li key={child.href}>
               <Link
@@ -370,25 +431,45 @@ function Dropdown({
                 tabIndex={open ? undefined : -1}
                 aria-current={isActive(child.href) ? "page" : undefined}
                 className={`block rounded-xl px-3.5 py-2.5 transition-colors duration-150 ${
-                  isActive(child.href)
-                    ? "bg-white/10"
-                    : "hover:bg-white/[0.07]"
+                  light
+                    ? isActive(child.href)
+                      ? "bg-[#0F1B2D]/[0.06]"
+                      : "hover:bg-[#0F1B2D]/[0.05]"
+                    : isActive(child.href)
+                      ? "bg-white/10"
+                      : "hover:bg-white/[0.07]"
                 }`}
               >
-                <span className="block text-sm leading-tight text-white">
+                <span
+                  className={`block text-sm leading-tight ${
+                    light ? "text-[#0B1830]" : "text-white"
+                  }`}
+                >
                   {child.label}
                 </span>
-                <span className="mt-0.5 block text-xs leading-tight text-white/45">
+                <span
+                  className={`mt-0.5 block text-xs leading-tight ${
+                    light ? "text-[#51617A]" : "text-white/45"
+                  }`}
+                >
                   {child.desc}
                 </span>
               </Link>
             </li>
           ))}
-          <li className="mt-1 border-t border-white/10 pt-1">
+          <li
+            className={`mt-1 border-t pt-1 ${
+              light ? "border-[rgba(15,27,45,0.08)]" : "border-white/10"
+            }`}
+          >
             <Link
               href={item.href}
               tabIndex={open ? undefined : -1}
-              className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm text-white/60 transition-colors duration-150 hover:bg-white/[0.07] hover:text-white"
+              className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors duration-150 ${
+                light
+                  ? "text-[#0F1B2D]/70 hover:bg-[#0F1B2D]/[0.05] hover:text-[#0B1830]"
+                  : "text-white/60 hover:bg-white/[0.07] hover:text-white"
+              }`}
             >
               View all {item.label.toLowerCase()}
               <span aria-hidden>→</span>

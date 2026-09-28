@@ -393,7 +393,7 @@ export function WhyUs() {
           <div data-wd-fade className="relative">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10">
               <Image
-                src="/images/generated/home-team-4k.webp"
+                src="/images/generated/about-studio-team.webp"
                 alt="The Digi Clicks team reviewing a website build together"
                 fill
                 sizes="(max-width: 1023px) 92vw, 38vw"

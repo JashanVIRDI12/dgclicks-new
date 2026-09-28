@@ -1,8 +1,10 @@
 import type { Post } from "../types";
+import { aeoVsSeoAiSearch } from "./aeo-vs-seo-ai-search";
 import { customWebsiteDevelopmentVsTemplates } from "./custom-website-development-vs-templates";
 import { digitalMarketingLeadGeneration } from "./digital-marketing-lead-generation";
 import { digitalMarketingStrategy } from "./digital-marketing-strategy";
 import { highConvertingWebsite } from "./high-converting-website";
+import { howToChooseDigitalMarketingAgency } from "./how-to-choose-digital-marketing-agency";
 import { landingPageOptimization } from "./landing-page-optimization";
 import { websiteDevelopmentCompany } from "./website-development-company";
 
@@ -27,10 +29,12 @@ import { websiteDevelopmentCompany } from "./website-development-company";
    ———————————————————————————————————————————————————————————————— */
 
 const SOURCES: readonly Post[] = [
+  aeoVsSeoAiSearch,
   customWebsiteDevelopmentVsTemplates,
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
   highConvertingWebsite,
+  howToChooseDigitalMarketingAgency,
   landingPageOptimization,
   websiteDevelopmentCompany,
 ];
@@ -68,10 +72,12 @@ export function getRelated(slug: string, limit = 3): readonly Post[] {
 }
 
 export {
+  aeoVsSeoAiSearch,
   customWebsiteDevelopmentVsTemplates,
   digitalMarketingLeadGeneration,
   digitalMarketingStrategy,
   highConvertingWebsite,
+  howToChooseDigitalMarketingAgency,
   landingPageOptimization,
   websiteDevelopmentCompany,
 };

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
 import SeoExperience from "@/components/services/seo-services/SeoExperience";
 import { FAQS } from "@/components/services/seo-services/data";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Professional SEO Services in Canada | DigiClicks",
   description:
-    "Looking for reliable <strong>SEO Services</strong> in Canada? DigiClicks helps businesses increase organic traffic, improve Google rankings, and generate qualified leads through data-driven SEO strategies.",
+    "Looking for reliable SEO Services in Canada? DigiClicks helps businesses increase organic traffic, improve Google rankings, and generate qualified leads through data-driven SEO strategies.",
+  path: "/services/seo-services",
   keywords: [
     "seo services",
     "seo agency",
@@ -20,16 +22,9 @@ export const metadata: Metadata = {
     "seo consulting services",
     "organic seo services",
   ],
-  alternates: { canonical: "/services/seo-services" },
-  openGraph: {
-    title: "Professional SEO Services in Canada | DigiClicks",
-    description:
-      "SEO services that improve search visibility, attract qualified traffic, and generate sustainable growth through strategic optimization and data-driven execution.",
-    url: "/services/seo-services",
-    type: "website",
-    locale: "en_CA",
-  },
-};
+  ogDescription:
+    "SEO services that improve search visibility, attract qualified traffic, and generate sustainable growth through strategic optimization and data-driven execution.",
+});
 
 /* FAQPage schema, generated from the same source the page renders —
    the answers can never drift from the markup. */
@@ -51,20 +46,8 @@ const serviceSchema = {
   description:
     "Technical SEO, on-page and off-page optimization, local and eCommerce SEO, keyword research, content optimization, link building, AI search optimization, and SEO consulting for businesses across Canada.",
   areaServed: { "@type": "Country", name: "Canada" },
-  provider: {
-    "@type": "ProfessionalService",
-    name: "DigiClicks",
-    telephone: "+1-647-549-7017",
-    email: "info@digiclicks.ca",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "12545 Coleraine Drive, Unit 9",
-      addressLocality: "Caledon",
-      addressRegion: "ON",
-      postalCode: "L7E 3B5",
-      addressCountry: "CA",
-    },
-  },
+  url: absoluteUrl("/services/seo-services"),
+  provider: ORG_REF,
 };
 
 export default function SeoServicesPage() {
@@ -73,11 +56,11 @@ export default function SeoServicesPage() {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <SeoExperience />

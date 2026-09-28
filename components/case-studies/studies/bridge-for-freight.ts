@@ -222,7 +222,7 @@ export const bridgeForFreight: CaseStudy = {
     /* The drawn timeline, over a faint freight photograph. This brief
        supplied no figures, so the outcomes carry the section alone. */
     impactLayout: "timeline",
-    impactBackdrop: "/images/case-chw.webp",
+    impactBackdrop: "/images/case-bridge.webp",
     impact: [
       {
         title: "Elevated enterprise positioning",

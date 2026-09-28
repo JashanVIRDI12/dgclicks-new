@@ -3,6 +3,15 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/ui/mini-navbar";
 import SmoothWrapper from "@/components/smooth-wrapper";
+import SiteLoader from "@/components/site-loader";
+import Assistant from "@/components/assistant/Assistant";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  jsonLd,
+  siteSchema,
+} from "@/lib/seo";
 
 /* Both faces are self-hosted from app/fonts rather than pulled through
    `next/font/google`.
@@ -34,28 +43,27 @@ const azeretMono = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
+const GTM_ID = "GTM-MHBDF54Z";
+
+/* Site-wide defaults. Each page supplies its own canonical, Open Graph and
+   Twitter set through pageMetadata() in lib/seo.ts — nothing canonical is
+   set here, so no route can inherit the home page's canonical by accident. */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Digi Clicks — Building Digital Experiences That Move Businesses Forward",
   description:
     "Digi Clicks is a digital agency in Caledon, Ontario. Website design & development, brand strategy, social media management, performance marketing, creative design, and AI-powered solutions.",
-  keywords: [
-    "digital marketing agency",
-    "website design",
-    "web development",
-    "brand strategy",
-    "social media management",
-    "performance marketing",
-    "SEO",
-    "AI solutions",
-    "Caledon Ontario",
-    "Canada",
-  ],
+  robots: { index: true, follow: true },
+  verification: { google: "1_uZ9SJfKkvbdlsVYldspFV6PUuTv62hOpr60MAlcKk" },
   openGraph: {
-    title: "Digi Clicks — Design. Strategy. Growth.",
-    description:
-      "Website design & development, brand strategy, social media management, performance marketing, creative design, and AI-powered solutions — Caledon, Ontario.",
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_CA",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -73,13 +81,48 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${azeretMono.variable}`}
+      // The loader script below adds a class before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Google Tag Manager — GA4 and Microsoft Clarity are configured
+            inside the container, not in code. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }}
+        />
+        {/* Site loader: decided before first paint, so the page never
+            flashes under it. Home only, full loads only, and never for
+            reduced motion or data saver. The timeout is a failsafe in
+            case the app never boots. See components/site-loader.tsx. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement,p=location.pathname;if(p!=="/"&&p!=="/index.html")return;var c=navigator.connection;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData))return;d.classList.add("is-loading");window.__dgLoaderFailsafe=setTimeout(function(){d.classList.remove("is-loading","is-revealing")},12000)}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-sans text-body antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <SiteLoader />
         <Navbar />
         <SmoothWrapper>{children}</SmoothWrapper>
+        {/* Outside the smooth-scroll wrapper, so it stays fixed. */}
+        <Assistant />
       </body>
     </html>
   );

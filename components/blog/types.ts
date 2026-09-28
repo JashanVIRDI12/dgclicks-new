@@ -76,7 +76,16 @@ export type Figure = {
   aspect?: string;
 };
 
-export type Block = Paragraph | List | Steps | Definitions | Note | Figure;
+/** A small comparison grid — a header row, then rows of the same width.
+    For side-by-side contrasts (SEO vs AEO) that read row by row; anything
+    longer than a handful of rows probably wants to be prose instead. */
+export type Table = {
+  kind: "table";
+  head: readonly string[];
+  rows: readonly (readonly Rich[])[];
+};
+
+export type Block = Paragraph | List | Steps | Definitions | Note | Figure | Table;
 
 /* ────────────────────────────── Structure ────────────────────────────── */
 
@@ -189,6 +198,11 @@ function blockWords(b: Block): number {
       return richWords(b.text);
     case "figure":
       return b.caption ? words(b.caption) : 0;
+    case "table":
+      return b.rows.reduce(
+        (n, row) => n + row.reduce((m, cell) => m + richWords(cell), 0),
+        b.head.reduce((n, h) => n + words(h), 0),
+      );
   }
 }
 

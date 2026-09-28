@@ -25,8 +25,8 @@ const CAPABILITIES: ParallaxFeature[] = [
       "We identify practical AI opportunities tailored to your business goals — not hype, not gimmicks. Just the places automation and intelligence actually move the needle.",
     icon: LuSparkles,
     tint: "#6FB8F2",
-    imageSrc: homeImg.team.src,
-    blurDataURL: homeImg.team.blurDataURL,
+    imageSrc: "/images/generated/about-workshop.webp",
+    blurDataURL: homeImg.seo.blurDataURL,
     imageAlt: "Team mapping practical AI opportunities for a business",
   },
   {

@@ -7,6 +7,9 @@
      variables so older CSS modules inherit it without edits. */
   --font-bricolage: var(--font-inter);
   --font-manrope: var(--font-inter);
+  /* The face behind `font-display`. A route can swap it for its own
+     subtree (the home page sets Satoshi on its <main>). */
+  --font-display: var(--font-inter);
 
   --bg-void: #05070c;
   --bg-deep: #0a1224;
@@ -271,6 +274,370 @@ p {
   }
 
   .marquee-col {
+    animation: none;
+  }
+}
+
+/* ── Home hero: product stage ─────────────────────────────── */
+/* A seamless studio cyc — wall into floor with no horizon band — and a
+   soft pool of light where the robot stands. */
+.hero-backdrop {
+  background:
+    radial-gradient(50% 44% at 50% 70%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, #edf2f8 0%, #e8eef6 50%, #dbe3ed 80%, #e2e8f1 100%);
+}
+
+/* Sized and placed in the stage's container units so it stays locked
+   to the robot, which the canvas frames by the same box. */
+.hero-wordmark {
+  bottom: 34cqh;
+  font-size: min(17.4cqw, 44cqh);
+  letter-spacing: -0.04em;
+  color: rgb(11 24 48 / 0.08);
+  -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 42%, transparent 96%);
+}
+
+/* The still that stands in for the 3D robot until it is ready. Its box
+   is measured off the render: 85.83% of the stage's height, resting on
+   the stage's bottom edge (the shadow's tail reaches it). */
+.hero-poster {
+  height: 85.83cqh;
+  bottom: 0;
+}
+
+.hero-word {
+  display: inline-block;
+  animation: hero-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.1s + var(--i, 0) * 45ms);
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+    filter: blur(10px);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-rise {
+    animation: none;
+  }
+}
+
+/* ── Home: operators ─────────────────────────────────────── */
+/* Starts on the hero's floor colour and settles on the services
+   section's, so hero → operators → services has no seams. */
+.partners-wall {
+  background: linear-gradient(180deg, #e2e8f1 0%, #eef2f8 32%, #eef2f8 100%);
+}
+
+/* The same soft pool of light the hero's robot stands in, here under
+   the dealt hand, so the cards read as objects on one stage. */
+.partners-glow {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: min(1400px, 110vw);
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+
+/* ── Site loader: the robot wakes up ──────────────────────── */
+/* Hidden unless the layout's inline script marked this load (home,
+   first full load, motion allowed). The aperture is a radial mask
+   whose hole GSAP widens from the visor's centre. */
+.site-loader {
+  display: none;
+}
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+html.is-loading .site-loader {
+  /* Just below zero: at 0 the gradient's first pixel leaks through. */
+  --hole: -2px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  background: radial-gradient(70% 60% at 50% 48%, #15233d 0%, #0a1222 56%, #060b16 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+
+/* Digi waits until the loader has opened. */
+html.is-loading [data-digi-launcher] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* The hero's entrance waits for the reveal, then plays as it opens. */
+html.is-loading:not(.is-revealing) .hero-word,
+html.is-loading:not(.is-revealing) .hero-rise {
+  animation-play-state: paused;
+}
+
+.site-loader__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  display: grid;
+  place-items: center;
+}
+
+.site-loader__ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.site-loader__ring circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.site-loader__track {
+  stroke: rgb(77 159 255 / 0.16);
+}
+
+.site-loader__progress {
+  stroke: #4d9fff;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgb(77 159 255 / 0.6));
+}
+
+/* The robot's glossy visor. */
+.site-loader__visor {
+  width: 140px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 26%, #2c3649 0%, #0e131d 52%, #05070c 100%);
+  box-shadow:
+    inset 0 -14px 30px rgb(0 0 0 / 0.55),
+    0 40px 70px -30px rgb(0 0 0 / 0.8);
+}
+
+.site-loader__eyes {
+  width: 80px;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 6px rgb(170 215 255 / 0.85));
+  animation: loader-blink 3.2s ease-in-out 0.6s infinite;
+}
+
+.site-loader__eyes path {
+  fill: none;
+  stroke: #eef6ff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+@keyframes loader-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+.site-loader__meta {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 122px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-azeret), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8fa3ba;
+}
+
+.site-loader__count {
+  color: #e8ecf2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Snake, while the robot wakes (lib/loader-snake.ts). */
+.site-loader {
+  touch-action: none;
+}
+
+.site-loader__snake {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.site-loader__core {
+  z-index: 1;
+}
+
+.site-loader__look {
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-loader__hud {
+  position: absolute;
+  left: 50%;
+  top: max(24px, 5vh);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-azeret), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8fa3ba;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.site-loader[data-phase="playing"] .site-loader__hud,
+.site-loader[data-phase="over"] .site-loader__hud {
+  opacity: 1;
+}
+
+.site-loader__hud .site-loader__count {
+  font-size: 15px;
+  color: #cedb58;
+}
+
+.site-loader__best {
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid rgb(143 163 186 / 0.3);
+}
+
+.site-loader__play {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 162px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+
+.site-loader__hint {
+  margin: 0;
+  font-size: 13px;
+  color: #8fa3ba;
+  text-align: center;
+  animation: loader-hint 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+@keyframes loader-hint {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.site-loader kbd {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  margin: 0 2px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid rgb(143 163 186 / 0.35);
+  font-family: var(--font-azeret), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: #e8ecf2;
+  vertical-align: 1px;
+}
+
+.site-loader__again,
+.site-loader__enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  animation: loader-hint 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-loader__again {
+  border: 1px solid rgb(232 236 242 / 0.25);
+  color: #e8ecf2;
+  background: rgb(10 18 34 / 0.6);
+}
+
+.site-loader__enter {
+  border: 0;
+  color: #0a1528;
+  background: #cedb58;
+  box-shadow: 0 0 0 6px rgb(206 219 88 / 0.14);
+}
+
+.site-loader__enter kbd {
+  border-color: rgb(10 21 40 / 0.3);
+  color: #0a1528;
+}
+
+.site-loader__again:focus-visible,
+.site-loader__enter:focus-visible {
+  outline: 2px solid #9cd2f7;
+  outline-offset: 3px;
+}
+
+.site-loader__brand {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 6vh);
+  transform: translateX(-50%);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__eyes {
     animation: none;
   }
 }

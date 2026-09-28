@@ -1,0 +1,172 @@
+/* Digi — the robot's visor, and the few keyframes the assistant uses. */
+
+.visor {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 24%, #2c3649 0%, #0e131d 54%, #05070c 100%);
+  box-shadow:
+    inset 0 -6px 14px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.eyes {
+  width: 62%;
+  overflow: visible;
+  transform: translate(var(--ex, 0px), var(--ey, 0px));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 3px rgb(170 215 255 / 0.9));
+}
+
+.eyesInner {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: blink 4.6s ease-in-out 1.2s infinite;
+}
+
+.eyes path {
+  fill: none;
+  stroke: #eef6ff;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+/* Thinking: the eyes scan side to side. */
+.thinking .eyes {
+  transition: none;
+  animation: scan 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(14%);
+  }
+}
+
+/* The launcher's glow: a slow breath, so it reads as switched on.
+   A ring that only scales and fades, so it never repaints. */
+.breath {
+  position: relative;
+  box-shadow: 0 18px 40px -16px rgb(2 6 14 / 0.7);
+}
+
+.breath::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px rgb(206 219 88 / 0.32);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: breath 3.6s ease-in-out infinite;
+}
+
+@keyframes breath {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Words arriving: each fades up from a soft blur. */
+.word {
+  animation: word 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(3px);
+  }
+}
+
+/* Thinking dots. */
+.dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 9999px;
+  background: #a7bcd2;
+  animation: dot 1.1s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* The panel's scrollbar, themed. */
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(167 188 210 / 0.25) transparent;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(167 188 210 / 0.25);
+}
+
+/* Horizontal card rail without a bar. */
+.rail {
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyesInner,
+  .thinking .eyes,
+  .breath::after,
+  .word,
+  .dots span {
+    animation: none;
+  }
+  .eyes {
+    transition: none;
+  }
+}

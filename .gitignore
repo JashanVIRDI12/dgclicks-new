@@ -68,3 +68,6 @@ next-env.d.ts
 public/frames/
 public/hero-source.mp4
 public/hero-mobile.mp4
+
+# AI assistant: private OpenRouter config (never commit, never ship in public_html)
+dgclicks-chat-config.php

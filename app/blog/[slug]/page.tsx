@@ -4,6 +4,7 @@ import SiteFooter from "@/components/site-footer";
 import PostExperience from "@/components/blog/PostExperience";
 import { POSTS, getPost, getRelated } from "@/components/blog/posts";
 import { readingTime, richText, stripInline, wordCount } from "@/components/blog/types";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 type Params = { params: { slug: string } };
 
@@ -22,25 +23,17 @@ export function generateMetadata({ params }: Params): Metadata {
   const post = getPost(params.slug);
   if (!post) return {};
 
-  const url = `/blog/${post.slug}`;
-  const share = post.shareImage ?? post.image;
-
-  return {
+  return pageMetadata({
     title: post.seo.title,
     description: post.seo.description,
-    keywords: [...post.seo.keywords],
-    alternates: { canonical: url },
-    openGraph: {
-      title: post.seo.title,
-      description: post.seo.description,
-      url,
-      type: "article",
-      locale: "en_CA",
-      publishedTime: post.date,
-      ...(post.updated ? { modifiedTime: post.updated } : {}),
-      images: [{ url: share, alt: post.imageAlt }],
-    },
-  };
+    path: `/blog/${post.slug}`,
+    keywords: post.seo.keywords,
+    image: post.shareImage ?? post.image,
+    imageAlt: post.imageAlt,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated,
+  });
 }
 
 export default function BlogPostPage({ params }: Params) {
@@ -56,7 +49,7 @@ export default function BlogPostPage({ params }: Params) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.seo.description,
-    image: `https://digiclicks.ca${post.shareImage ?? post.image}`,
+    image: absoluteUrl(post.shareImage ?? post.image),
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     wordCount: wordCount(post),
@@ -66,23 +59,10 @@ export default function BlogPostPage({ params }: Params) {
     inLanguage: "en-CA",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://digiclicks.ca/blog/${post.slug}`,
+      "@id": absoluteUrl(`/blog/${post.slug}`),
     },
     author: { "@type": "Organization", name: post.author.name },
-    publisher: {
-      "@type": "ProfessionalService",
-      name: "DigiClicks",
-      telephone: "+1-647-549-7017",
-      email: "info@digiclicks.ca",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "12545 Coleraine Drive, Unit 9",
-        addressLocality: "Caledon",
-        addressRegion: "ON",
-        postalCode: "L7E 3B5",
-        addressCountry: "CA",
-      },
-    },
+    publisher: ORG_REF,
   };
 
   const faqSchema = post.faqs?.length
@@ -106,13 +86,13 @@ export default function BlogPostPage({ params }: Params) {
         "@type": "ListItem",
         position: 1,
         name: "Blog",
-        item: "https://digiclicks.ca/blog",
+        item: absoluteUrl("/blog"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: post.title,
-        item: `https://digiclicks.ca/blog/${post.slug}`,
+        item: absoluteUrl(`/blog/${post.slug}`),
       },
     ],
   };
@@ -122,17 +102,17 @@ export default function BlogPostPage({ params }: Params) {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
       />
       {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
         />
       )}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <PostExperience post={post} related={related} />

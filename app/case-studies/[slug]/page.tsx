@@ -7,6 +7,7 @@ import {
   getCaseStudy,
   getNeighbours,
 } from "@/components/case-studies/studies";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 type Params = { params: { slug: string } };
 
@@ -33,24 +34,17 @@ export function generateMetadata({ params }: Params): Metadata {
   const study = getCaseStudy(params.slug);
   if (!study) return {};
 
-  const url = `/case-studies/${study.slug}`;
   /* A study whose lead image is artwork can nominate something with a
      full bleed for link previews; everything else shares its lead
      photograph. */
-  const share = study.shareImage ?? study.image;
-  return {
+  return pageMetadata({
     title: study.seo.title,
     description: study.seo.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: study.seo.title,
-      description: study.seo.description,
-      url,
-      type: "article",
-      locale: "en_CA",
-      images: [{ url: share, alt: study.imageAlt }],
-    },
-  };
+    path: `/case-studies/${study.slug}`,
+    image: study.shareImage ?? study.image,
+    imageAlt: study.imageAlt,
+    type: "article",
+  });
 }
 
 export default function CaseStudyPage({ params }: Params) {
@@ -68,22 +62,9 @@ export default function CaseStudyPage({ params }: Params) {
     description: study.seo.description,
     about: study.client,
     articleSection: "Case study",
-    image: study.image,
+    image: absoluteUrl(study.image),
     author: { "@type": "Organization", name: "DigiClicks" },
-    publisher: {
-      "@type": "ProfessionalService",
-      name: "DigiClicks",
-      telephone: "+1-647-549-7017",
-      email: "info@digiclicks.ca",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "12545 Coleraine Drive, Unit 9",
-        addressLocality: "Caledon",
-        addressRegion: "ON",
-        postalCode: "L7E 3B5",
-        addressCountry: "CA",
-      },
-    },
+    publisher: ORG_REF,
   };
 
   const breadcrumbSchema = {
@@ -94,13 +75,13 @@ export default function CaseStudyPage({ params }: Params) {
         "@type": "ListItem",
         position: 1,
         name: "Case studies",
-        item: "https://digiclicks.ca/case-studies",
+        item: absoluteUrl("/case-studies"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: study.client,
-        item: `https://digiclicks.ca/case-studies/${study.slug}`,
+        item: absoluteUrl(`/case-studies/${study.slug}`),
       },
     ],
   };
@@ -110,11 +91,11 @@ export default function CaseStudyPage({ params }: Params) {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <CaseStudyExperience study={study} next={next} />

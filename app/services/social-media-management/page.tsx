@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
 import SmmExperience from "@/components/services/social-media-management/SmmExperience";
 import { FAQS } from "@/components/services/social-media-management/data";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Social Media Marketing Services in Canada | DigiClicks",
   description:
     "DigiClicks provides strategic Social Media Marketing services in Canada, helping businesses build awareness, engage audiences, generate leads, and grow across leading platforms.",
+  path: "/services/social-media-management",
   keywords: [
     "social media marketing",
     "social media management",
@@ -23,16 +25,9 @@ export const metadata: Metadata = {
     "community management",
     "content creation services",
   ],
-  alternates: { canonical: "/services/social-media-management" },
-  openGraph: {
-    title: "Social Media Marketing Services in Canada | DigiClicks",
-    description:
-      "Strategy, content, publishing, community engagement, and paid social — managed as one system and reported on every month.",
-    url: "/services/social-media-management",
-    type: "website",
-    locale: "en_CA",
-  },
-};
+  ogDescription:
+    "Strategy, content, publishing, community engagement, and paid social — managed as one system and reported on every month.",
+});
 
 /* FAQPage schema, generated from the same source the page renders —
    the answers can never drift from the markup. */
@@ -54,20 +49,8 @@ const serviceSchema = {
   description:
     "Social media strategy, content creation, publishing, community management, paid social advertising, online reputation monitoring, and monthly reporting for businesses across Canada.",
   areaServed: { "@type": "Country", name: "Canada" },
-  provider: {
-    "@type": "ProfessionalService",
-    name: "DigiClicks",
-    telephone: "+1-647-549-7017",
-    email: "info@digiclicks.ca",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "12545 Coleraine Drive, Unit 9",
-      addressLocality: "Caledon",
-      addressRegion: "ON",
-      postalCode: "L7E 3B5",
-      addressCountry: "CA",
-    },
-  },
+  url: absoluteUrl("/services/social-media-management"),
+  provider: ORG_REF,
 };
 
 export default function SocialMediaManagementPage() {
@@ -76,11 +59,11 @@ export default function SocialMediaManagementPage() {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <SmmExperience />

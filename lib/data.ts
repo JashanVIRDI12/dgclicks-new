@@ -406,6 +406,74 @@ export const clientLogos: Array<{
   { name: "Dee Gee Graphics", src: "/logos/dee-gee-graphics.webp", dark: true },
 ];
 
+/* ————————————————————————————————————————————————————————————————
+   The home page's operator deck. Sectors are lifted from each case
+   study's `sector`; Next Level Transport has no study, so it has no
+   link. Dee Gee Graphics is the parent company behind DigiClicks — its
+   own study says it is not a client engagement — so it is captioned as
+   such and never counted as a retainer.
+
+   `mark` is a trimmed copy of the logo in /logos/wall. Its size (in
+   em) is set by eye for equal visual weight: the logos differ too much
+   in shape and ink density for one height to suit them all. `dark`
+   logos have light artwork and sit on a navy card.
+   ———————————————————————————————————————————————————————————————— */
+export type Operator = {
+  name: string;
+  sector: string;
+  status: "retainer" | "parent";
+  /** Case study, where one exists. */
+  href?: string;
+  mark: { src: string; w: number; h: number };
+  dark?: boolean;
+};
+
+export const operators: readonly Operator[] = [
+  {
+    name: "Harrier Transport",
+    sector: "Transportation & logistics",
+    status: "retainer",
+    href: "/case-studies/harrier-transport",
+    mark: { src: "/logos/wall/harrier-transport.webp", w: 4.56, h: 3.12 },
+  },
+  {
+    name: "Bridge for Freight",
+    sector: "Freight & supply chain",
+    status: "retainer",
+    href: "/case-studies/bridge-for-freight",
+    mark: { src: "/logos/wall/bridge-for-freight.webp", w: 7.2, h: 1.9 },
+    dark: true,
+  },
+  {
+    name: "Phantom Logistics",
+    sector: "Trucking & freight",
+    status: "retainer",
+    href: "/case-studies/phantom-logistics",
+    mark: { src: "/logos/wall/phantom-logistics.webp", w: 4.62, h: 3.15 },
+  },
+  {
+    name: "Active Coach",
+    sector: "Charter transportation",
+    status: "retainer",
+    href: "/case-studies/active-coach",
+    mark: { src: "/logos/wall/active-coach.webp", w: 5, h: 2.12 },
+  },
+  {
+    name: "Next Level Transport",
+    sector: "Transportation",
+    status: "retainer",
+    mark: { src: "/logos/wall/next-level-transport.webp", w: 3.38, h: 3.34 },
+  },
+  {
+    name: "Dee Gee Graphics",
+    sector: "Our parent company",
+    status: "parent",
+    href: "/case-studies/dee-gee-graphics",
+    mark: { src: "/logos/wall/dee-gee-graphics.webp", w: 8.8, h: 1.12 },
+    dark: true,
+  },
+];
+
 export const aboutShots = [
   {
     image: img.officeTeam,

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
 import PmExperience from "@/components/services/performance-marketing/PmExperience";
 import { FAQS } from "@/components/services/performance-marketing/data";
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Performance Marketing Agency | PPC & Paid Media Services | DigiClicks",
   description:
     "Turn advertising spend into measurable business opportunities with DigiClicks. Build, track, optimize, and scale paid campaigns across Google, Meta, LinkedIn, and more.",
+  path: "/services/performance-marketing",
   keywords: [
     "performance marketing agency",
     "performance marketing services",
@@ -19,16 +21,9 @@ export const metadata: Metadata = {
     "paid search marketing",
     "performance marketing strategy",
   ],
-  alternates: { canonical: "/services/performance-marketing" },
-  openGraph: {
-    title: "Performance Marketing Agency | PPC & Paid Media Services | DigiClicks",
-    description:
-      "Paid campaigns planned, managed, and optimized around the outcomes that matter — qualified leads, purchases, revenue, and customer acquisition.",
-    url: "/services/performance-marketing",
-    type: "website",
-    locale: "en_CA",
-  },
-};
+  ogDescription:
+    "Paid campaigns planned, managed, and optimized around the outcomes that matter — qualified leads, purchases, revenue, and customer acquisition.",
+});
 
 /* FAQPage schema, generated from the same source the page renders —
    the answers can never drift from the markup. */
@@ -50,20 +45,8 @@ const serviceSchema = {
   description:
     "Google Ads and Meta Ads management, LinkedIn advertising, Performance Max, Google Shopping, display and video campaigns, conversion rate optimization, landing page optimization, and analytics and tracking for businesses across Canada.",
   areaServed: { "@type": "Country", name: "Canada" },
-  provider: {
-    "@type": "ProfessionalService",
-    name: "DigiClicks",
-    telephone: "+1-647-549-7017",
-    email: "info@digiclicks.ca",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "12545 Coleraine Drive, Unit 9",
-      addressLocality: "Caledon",
-      addressRegion: "ON",
-      postalCode: "L7E 3B5",
-      addressCountry: "CA",
-    },
-  },
+  url: absoluteUrl("/services/performance-marketing"),
+  provider: ORG_REF,
 };
 
 export default function PerformanceMarketingPage() {
@@ -72,11 +55,11 @@ export default function PerformanceMarketingPage() {
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
       <main id="main" className="bg-[#070707] text-white">
         <PmExperience />

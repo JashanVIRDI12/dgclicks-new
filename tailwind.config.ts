@@ -33,7 +33,7 @@ const config: Config = {
         mistpanel: "#E9EEF5",
       },
       fontFamily: {
-        display: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-azeret)", "ui-monospace", "monospace"],
       },

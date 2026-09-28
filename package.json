@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "bash scripts/dev-chat.sh",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:chat": "bash scripts/dev-chat.sh --require-chat",
+    "dev:plain": "next dev"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
