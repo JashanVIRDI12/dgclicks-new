@@ -2,18 +2,20 @@
    CASE STUDIES — the shared content contract.
 
    Every case study is one `CaseStudy` object rendered by one renderer
-   (`CaseStudyExperience`), so the client-approved format holds across
-   every project without the markup being re-implemented per page:
+   (`CaseStudyExperience`, "the case file, in four acts"), so the
+   client-approved wording holds across every project without the
+   markup being re-implemented per page. Field → where it is shown:
 
-     1  Hero              — title, overview, industry, duration, live link
-     2  About the client  — introduction, business overview, project summary
-     3  Business challenges — challenge ↔ solution, two columns
-     4  Our solution      — overview, development approach, implementation
-     5  Key features      — core features & functional highlights
-     6  Technology stack
-     7  Business results  — KPIs, business impact, performance improvements
-     8  Project gallery   — screenshots, booklet, mobile/web UI
-     9  Closing statement
+     title, overview, meta, year     — masthead and project strip
+     about, challenges.lead          — 01 The challenge
+     solution.overview / .approach   — 02 The approach
+     solution.implementation,
+       challenges.pairs, features,
+       stack                         — 03 The solution
+     results                         — 04 The results
+     gallery                         — the pinned rail
+     closing, testimonial            — the close
+     image / covers, excerpt, tags   — the index (see presentation.ts)
 
    Optional fields exist so a study can omit what the brief did not
    supply (KPIs, team size, a booklet) rather than inventing it.
@@ -87,11 +89,12 @@ export type Group = {
 };
 
 /**
- * Brand marks available to the stack section. Each key maps to one
- * monochrome icon component in `tech-icons.tsx`. A technology only earns
- * a key when the client brief actually names the product — generic
- * capabilities ("keyword tracking") stay as text so no page ever shows a
- * logo for a tool the client never said they used.
+ * Brand marks for the stack. The current renderer shows stack entries
+ * as text; the keys stay on the data so a product a brief names can
+ * carry its mark again. A technology only earns a key when the client
+ * brief actually names the product — generic capabilities ("keyword
+ * tracking") stay as text, so no page ever shows a logo for a tool the
+ * client never said they used.
  */
 export type BrandIcon =
   | "html5"
@@ -106,9 +109,9 @@ export type BrandIcon =
   | "adobe";
 
 /**
- * Concept icons drawn in `capability-icons.tsx`. These stand for
- * capabilities and outcomes, not products — a capability has no brand,
- * so it never gets a logo.
+ * Concept icons for capabilities and outcomes, not products — a
+ * capability has no brand, so it never gets a logo. Kept on the data;
+ * the current renderer sets these entries as text.
  */
 export type CapabilityIcon =
   | "responsive"
@@ -217,6 +220,26 @@ export type CaseStudy = {
    */
   logo?: string;
   logoDark?: boolean;
+
+  /**
+   * Optional: the year the work shipped. No brief has supplied one yet,
+   * so every study leaves it out and the project strip shows no year
+   * rather than a guessed one.
+   */
+  year?: string;
+
+  /**
+   * Optional: the client's own words, approved for publication. Rendered
+   * on the study only when present — no brief has supplied one yet, and
+   * a quote is never written on a client's behalf.
+   */
+  testimonial?: {
+    quote: string;
+    /** Who said it, e.g. "Operations Manager". */
+    name: string;
+    /** Defaults to the study's client. */
+    company?: string;
+  };
 
   /** Index-card copy — the one-line pitch shown on /case-studies. */
   excerpt: string;
@@ -329,10 +352,10 @@ export type CaseStudy = {
   /**
    * Present on one study only: Dee Gee Graphics, our own parent
    * company, whose brief documents a two-unit business structure
-   * rather than a client engagement. Its presence routes the page to
-   * `EcosystemExperience`, which re-presents the fields above around
-   * that split instead of running the standard nine sections. Every
-   * other study leaves it undefined and renders as normal.
+   * rather than a client engagement. The renderer reads it to fill the
+   * approach with the six-stage method (`features`), the solution with
+   * the two units, and the results with the company's own scale. Every
+   * other study leaves it undefined.
    */
   ecosystem?: EcosystemContent;
 

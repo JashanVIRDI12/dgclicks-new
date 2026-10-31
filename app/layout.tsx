@@ -105,6 +105,15 @@ export default function RootLayout({
             __html: `(function(){try{var d=document.documentElement,p=location.pathname;if(p!=="/"&&p!=="/index.html")return;var c=navigator.connection;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData))return;d.classList.add("is-loading");window.__dgLoaderFailsafe=setTimeout(function(){d.classList.remove("is-loading","is-revealing")},12000)}catch(e){}})();`,
           }}
         />
+        {/* Enquiries (lib/lead.ts). Where this visit began — first page
+            and outside referrer — kept for the tab and sent only with an
+            enquiry. And a work order that has just been sent arrives on
+            /thank-you/ under the sheet that carried it there. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=sessionStorage,d=document.documentElement;if(!s.getItem("dg-src")){var r=document.referrer;if(r&&r.indexOf("//"+location.host+"/")>-1)r="";s.setItem("dg-src",JSON.stringify({l:location.pathname+location.search,r:r}))}if(s.getItem("dg-arrival")&&/^\\/thank-you\\/?$/.test(location.pathname)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("dg-arrive")}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="font-sans text-body antialiased">
         <noscript>

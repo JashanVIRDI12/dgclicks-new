@@ -4,7 +4,9 @@ import {
   type FormEvent,
   type PointerEvent,
   type ReactNode,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -13,22 +15,16 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import emailjs from "@emailjs/browser";
+import { datedToday, goToThankYou, sendLead, type Lead } from "@/lib/lead";
 
 /* ————————————————————————————————————————————————————————————————
-   The intake sheet, shared by /contact and the service pages so the
-   enquiry experience is identical wherever it appears: a glass form,
-   a live carbon copy of the message, and the three steps that follow.
-   Submits straight to the inbox via EmailJS — no email client, no
-   backend of our own. Requires NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-   (see .env) at build time — they're inlined into the client bundle,
-   which is fine: EmailJS public keys are meant to be public.
+   The intake sheet on the service pages: a glass form, a live carbon
+   copy of the message, and the three steps that follow. It sends
+   through EmailJS (via lib/lead.ts) — the same path as the contact
+   page's work order — and
+   on success turns the page to /thank-you/, so every enquiry is
+   confirmed, and counted, in one place.
    ———————————————————————————————————————————————————————————————— */
-
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 export const CONTACT_EMAIL = "info@digiclicks.ca";
 export const CONTACT_PHONE = "(647) 549-7017";
@@ -108,69 +104,57 @@ export default function ContactForm({
 
   const valid =
     Boolean(form.name.trim()) &&
-    /\S+@\S+\.\S+/.test(form.email) &&
+    /^\S+@\S+\.\S+$/.test(form.email.trim()) &&
     Boolean(form.message.trim());
 
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-
-  const extraFieldsText = useMemo(
-    () => extraFields.map((f) => `${f.label}: ${extras[f.key]?.trim() || "—"}`).join("\n"),
-    [extraFields, extras],
-  );
+  const [error, setError] = useState("");
+  const [trap, setTrap] = useState("");
+  const openedAt = useRef(0);
+  const sendInFlight = useRef(false);
+  useEffect(() => {
+    openedAt.current = Date.now();
+    // Back from the thank-you page (restored from memory): a fresh form.
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      sendInFlight.current = false;
+      setStatus("idle");
+      setForm({ name: "", email: "", phone: "", company: "", service: "", message: "" });
+      setExtras({});
+      openedAt.current = Date.now();
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!valid || status === "sending") return;
-
-    const subject = `${subjectPrefix} — ${form.name}`;
-    const details = [
-      `Reference: ${orderId}`,
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone || "—"}`,
-      `${companyLabel}: ${form.company || "—"}`,
-      ...extraFields.map((f) => `${f.label}: ${extras[f.key]?.trim() || "—"}`),
-      `Service: ${form.service || "—"}`,
-      "",
-      "Project details:",
-      form.message,
-    ].join("\n");
-
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      console.error(
-        "EmailJS is not configured — set NEXT_PUBLIC_EMAILJS_SERVICE_ID, " +
-          "NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY.",
-      );
-      setStatus("error");
-      return;
-    }
-
+    if (!valid || sendInFlight.current) return;
+    sendInFlight.current = true;
     setStatus("sending");
+    setError("");
+    const lead: Lead = {
+      form: `service:${window.location.pathname}`,
+      topic: subjectPrefix,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      company: form.company.trim(),
+      service: form.service,
+      message: form.message.trim(),
+      extras: extraFields
+        .map((f) => ({ label: f.label, value: extras[f.key]?.trim() ?? "" }))
+        .filter((x) => x.value),
+    };
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          reference: orderId,
-          subject,
-          from_name: form.name,
-          from_email: form.email,
-          reply_to: form.email,
-          phone: form.phone || "Not provided",
-          company: form.company || "Not provided",
-          service: form.service || "Not specified",
-          message: form.message,
-          extra_fields: extraFieldsText,
-          details,
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY },
-      );
+      const receipt = await sendLead(lead, openedAt.current, trap);
       setStatus("sent");
-      setForm({ name: "", email: "", phone: "", company: "", service: "", message: "" });
-      setExtras({});
+      goToThankYou({ ...lead, ...receipt, dated: datedToday() });
     } catch (err) {
-      console.error("EmailJS send failed", err);
+      setError(err instanceof Error ? err.message : "It didn’t go through.");
       setStatus("error");
+    } finally {
+      sendInFlight.current = false;
     }
   };
 
@@ -244,12 +228,21 @@ export default function ContactForm({
           />
         </div>
 
+        {/* For bots only: people never see or reach this. */}
+        <div aria-hidden className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+          <label>
+            Leave this empty
+            <input name="company_fax" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+          </label>
+        </div>
+
         <div className="relative mt-8 flex flex-wrap items-center gap-5">
           <MagneticSubmit
             disabled={!valid || status === "sending"}
             label={status === "sending" ? "Sending…" : ctaLabel}
           />
           <p
+            role={status === "error" ? "alert" : "status"}
             className={`font-mono text-[10px] uppercase tracking-[0.18em] ${
               status === "sent"
                 ? "text-[#CEDB58]"
@@ -261,13 +254,30 @@ export default function ContactForm({
             {status === "sending"
               ? "Sending…"
               : status === "sent"
-                ? "Sent — thanks! We'll be in touch shortly."
+                ? "Sent — one moment…"
                 : status === "error"
-                  ? `Couldn't send — email us directly at ${CONTACT_EMAIL}`
+                  ? `Not sent. ${error}`
                   : valid
                     ? "Ready to send"
                     : "Name, email & project details to send"}
           </p>
+          {status === "error" && (
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectPrefix || "New Digi Clicks enquiry")}&body=${encodeURIComponent([
+                form.message.trim(),
+                "",
+                `Name: ${form.name.trim()}`,
+                `Email: ${form.email.trim()}`,
+                form.phone.trim() && `Phone: ${form.phone.trim()}`,
+                form.company.trim() && `Company: ${form.company.trim()}`,
+                form.service && `Service: ${form.service}`,
+                ...extraFields.map((f) => (extras[f.key] ?? "").trim() && `${f.label}: ${(extras[f.key] ?? "").trim()}`),
+              ].filter(Boolean).join("\n"))}`}
+              className="text-sm text-white underline decoration-[#CEDB58]/60 underline-offset-4"
+            >
+              Email the same details to {CONTACT_EMAIL}
+            </a>
+          )}
         </div>
       </form>
 

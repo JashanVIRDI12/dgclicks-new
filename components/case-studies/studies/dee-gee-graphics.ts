@@ -37,22 +37,18 @@ const SCALE: readonly ScaleEntry[] = [
    only study on the site that is not a client engagement.
 
    Its brief documents a business structure rather than a project, so
-   this is the one study carrying an `ecosystem` block: that block's
-   presence routes the page to `EcosystemExperience`, which lays the
-   fields below out around the physical / digital split instead of
-   running the standard nine sections. See
+   this is the one study carrying an `ecosystem` block. See
    `components/case-studies/ecosystem/types.ts`.
 
-   Field → section, on that renderer:
-     overview, meta            → hero
-     ecosystem.units/.combined → §01 Two units, one company
-     about                     → §02 About Dee Gee Graphics
-     challenges.pairs          → §03 Benefits of the ecosystem
-     solution.overview + stack → §04 The capability matrix
-     solution.approach + features → §05 How we work
-     ecosystem.scale (SCALE)   → §06 Business scale and impact
-     gallery                   → §07 Project gallery
-     closing                   → §08
+   Field → chapter, on the shared renderer:
+     overview, meta              → masthead and project strip
+     about, challenges.lead      → 01 The challenge
+     solution + features         → 02 The approach (the six stages)
+     ecosystem.units/.combined,
+       challenges.pairs, stack   → 03 The solution
+     ecosystem.scale (SCALE)     → 04 The results
+     gallery                     → the rail
+     closing                     → the close
 
    Every figure and every claim below is the client brief's own; no
    price, testimonial or performance number has been added to it.
@@ -213,15 +209,12 @@ export const deeGeeGraphics: CaseStudy = {
     },
   ],
 
-  /* §04 — read as a 2 × 2 capability board, taken in pairs: the first
-     group of each pair is the physical column, the second the digital
-     one. Row headings live in `ecosystem.matrixRows`. Reordering these
-     four changes which side of the board a group lands on.
+  /* The capability matrix, in pairs: the first group of each pair is
+     the physical side, the second the digital one (row headings in
+     `ecosystem.matrixRows`). Shown in this order, as text.
 
-     `services` rather than `items`: each one carries its own drawn mark
-     from `ecosystem/service-icons.tsx`, and no mark repeats across the
-     four quadrants. Icon names are checked against the `ServiceIcon`
-     union, so a typo is a build error rather than a blank tile. */
+     `services` rather than `items`: each keeps the name of its drawn
+     mark (`ServiceIcon`), and no mark repeats across the four groups. */
   stack: [
     {
       group: "Print, signage & physical branding",

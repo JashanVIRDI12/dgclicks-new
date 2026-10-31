@@ -1,28 +1,25 @@
 import type { Post } from "./types";
-import PostHero from "./PostHero";
-import PostBody from "./PostBody";
-import { Closing, Faqs, KeepReading } from "./PostProof";
+import PostMasthead from "./PostMasthead";
+import ReadingSheet from "./ReadingSheet";
+import { PostClose, PostLayers } from "./PostClose";
+import r from "./reader.module.css";
 
 /* ————————————————————————————————————————————————————————————————
-   One renderer for every article — masthead, body with its contents
-   rail, FAQs, the keep-reading rail, and the closing CTA. Publishing
-   means writing a data file, never a page.
+   One renderer for every article — "the reading sheet": the navy
+   masthead, the paper sheet (cover across the seam, contents spine,
+   short answer, prose with margin notes, the halfway offer, FAQs,
+   author and share, read next), the article's own close on azure, and
+   the fixed layers (progress, slide-in). Publishing still means writing
+   a data file, never a page; nothing here alters an article's copy.
    ———————————————————————————————————————————————————————————————— */
 
-export default function PostExperience({
-  post,
-  related,
-}: {
-  post: Post;
-  related: readonly Post[];
-}) {
+export default function PostExperience({ post, related }: { post: Post; related: readonly Post[] }) {
   return (
-    <>
-      <PostHero post={post} />
-      <PostBody post={post} />
-      <Faqs post={post} />
-      <KeepReading posts={related} />
-      <Closing post={post} />
-    </>
+    <div className={r.root}>
+      <PostMasthead post={post} />
+      <ReadingSheet post={post} related={related} />
+      <PostClose post={post} />
+      <PostLayers post={post} />
+    </div>
   );
 }

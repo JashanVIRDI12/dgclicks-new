@@ -21,7 +21,9 @@ elif ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
   echo "Digi: Docker isn't running — quick answers only." >&2
 else
   container="dgclicks-chat-dev-$$"
+  # This container serves Digi's chat endpoint during development.
   docker run --rm -d --name "$container" -p "127.0.0.1:${PORT}:8000" \
+    -e DGCLICKS_MAIL_TRANSPORT=log \
     -v "$PWD/public/api:/site/public_html:ro" \
     -v "$PWD/dgclicks-chat-config.php:/site/dgclicks-chat-config.php:ro" \
     php:8.3-cli php -S 0.0.0.0:8000 -t /site/public_html >/dev/null || container=""

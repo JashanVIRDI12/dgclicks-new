@@ -9,7 +9,7 @@ import GlyphPortal, {
   type GlyphPortalHandle,
   type GlyphPortalStyle,
 } from "@/components/ui/glyph-portal";
-import { PROCESS } from "@/components/about/about-data";
+import { PROCESS } from "@/lib/process";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import styles from "./how-we-scale.module.css";
@@ -49,7 +49,7 @@ const INTRO =
 
 const ACTS = ["Strategy first.", "Execution second."] as const;
 
-/** The About page's six steps, each with a photograph from the studio. */
+/** The six steps of the method (lib/process.ts), each with a photograph. */
 const SHOTS = [
   { src: "/images/generated/about-workshop.webp", focus: "50% 50%" },
   { src: "/images/generated/approach-research-v2.webp", focus: "50% 50%" },

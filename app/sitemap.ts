@@ -24,8 +24,13 @@ function staticRoutes(dir = path.join(process.cwd(), "app"), base = ""): string[
   return routes;
 }
 
+/* Real pages that must stay out of search: the enquiry confirmation
+   (noindex — see app/thank-you/page.tsx). */
+const UNLISTED = new Set(["/thank-you"]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = staticRoutes()
+    .filter((route) => !UNLISTED.has(route))
     .sort()
     .map((route) => ({ url: absoluteUrl(route) }));
 

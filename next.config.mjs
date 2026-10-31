@@ -18,7 +18,7 @@ const nextConfig = {
 
 // Digi, the AI assistant, talks to public/api/chat.php. On the live site
 // Apache runs it directly; in development `npm run dev` starts it in a PHP
-// container on port 8767 (scripts/dev-chat.sh) and this route reaches it.
+// container on port 8767 (scripts/dev-chat.sh).
 if (dev) {
   nextConfig.rewrites = async () => [
     { source: "/api/chat-dev/", destination: "http://127.0.0.1:8767/chat.php" },

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "dev:chat": "bash scripts/dev-chat.sh --require-chat",
-    "dev:plain": "next dev"
+    "dev:plain": "next dev",
+    "dev:mail": "bash scripts/dev-mail.sh"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

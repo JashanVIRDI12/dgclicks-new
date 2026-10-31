@@ -121,6 +121,16 @@ export const siteSchema = {
         addressCountry: "CA",
       },
       areaServed: { "@type": "Country", name: "Canada" },
+      hasMap: "https://www.google.com/maps/search/?api=1&query=12545%20Coleraine%20Drive%2C%20Unit%209%2C%20Caledon%20ON%20L7E%203B5",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: "+1-647-549-7017",
+        email: "info@digiclicks.ca",
+        url: absoluteUrl("/contact"),
+        areaServed: "CA",
+        availableLanguage: "en",
+      },
     },
     {
       "@type": "WebSite",

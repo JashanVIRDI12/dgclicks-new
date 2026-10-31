@@ -37,6 +37,9 @@ export default function Assistant() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [nudge, setNudge] = useState<string | null>(null);
+  // A question another part of the site started for the visitor (the blog's
+  // "Ask Digi about this article"); the panel puts it in the composer, unsent.
+  const [seed, setSeed] = useState<{ text: string; n: number } | null>(null);
   const faceRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -59,6 +62,19 @@ export default function Assistant() {
     setOpen(false);
     window.setTimeout(() => buttonRef.current?.focus({ preventScroll: true }), 50);
   }, []);
+
+  // Other parts of the site can open Digi (the AI page's "Or ask Digi").
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const draft = (e as CustomEvent<{ draft?: unknown } | undefined>).detail?.draft;
+      if (typeof draft === "string" && draft.trim()) {
+        setSeed((s) => ({ text: draft.slice(0, 400), n: (s?.n ?? 0) + 1 }));
+      }
+      show();
+    };
+    window.addEventListener("dg:ask-digi", onAsk);
+    return () => window.removeEventListener("dg:ask-digi", onAsk);
+  }, [show]);
 
   // The eyes follow the pointer.
   useEffect(() => {
@@ -159,7 +175,7 @@ export default function Assistant() {
           </span>
         </button>
       </div>
-      {mounted && <Panel open={open} onClose={hide} path={path} />}
+      {mounted && <Panel open={open} onClose={hide} path={path} seed={seed} />}
     </>
   );
 }

@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/site-footer";
 import PostExperience from "@/components/blog/PostExperience";
 import { POSTS, getPost, getRelated } from "@/components/blog/posts";
 import { readingTime, richText, stripInline, wordCount } from "@/components/blog/types";
 import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
+
+/* Satoshi carries the display type, as on the home, services and AI routes. */
+const satoshi = localFont({
+  src: "../../fonts/satoshi-variable.woff2",
+  variable: "--font-satoshi",
+  display: "swap",
+  weight: "300 900",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
+
+/* First-paint guard for the intro (components/blog/reveal.ts): set before
+   the content paints, so server-rendered copy is not seen before it
+   animates in. Lifted by the intro, or after 6s as a failsafe. */
+const INTRO_GUARD = `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;d.classList.add("dg-intro");setTimeout(function(){d.classList.remove("dg-intro")},6000)}catch(e){}})();`;
+
 
 type Params = { params: { slug: string } };
 
@@ -98,7 +114,8 @@ export default function BlogPostPage({ params }: Params) {
   };
 
   return (
-    <div>
+    <div className={`${satoshi.variable} [--font-display:var(--font-satoshi)]`}>
+      <script dangerouslySetInnerHTML={{ __html: INTRO_GUARD }} />
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
@@ -114,8 +131,8 @@ export default function BlogPostPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
-      <main id="main" className="bg-[#070707] text-white">
-        <PostExperience post={post} related={related} />
+      <main id="main">
+        <PostExperience key={post.slug} post={post} related={related} />
       </main>
       <SiteFooter />
     </div>

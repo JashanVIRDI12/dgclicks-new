@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import SiteFooter from "@/components/site-footer";
-import AISolutions from "@/components/ai-solutions";
+import AIExperience from "@/components/ai/AIExperience";
 import { pageMetadata } from "@/lib/seo";
+
+/* Satoshi carries the display type, as on the home and About pages.
+   Declared per route so only the pages that use it preload it. */
+const satoshi = localFont({
+  src: "../fonts/satoshi-variable.woff2",
+  variable: "--font-satoshi",
+  display: "swap",
+  weight: "300 900",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
 
 export const metadata: Metadata = pageMetadata({
   title: "AI-Powered Solutions | Digi Clicks",
@@ -14,9 +25,14 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AIPage() {
   return (
-    <main id="main" className="bg-[#070707] text-white">
-      <AISolutions />
+    <div>
+      <main
+        id="main"
+        className={`${satoshi.variable} bg-[#03060c] text-white [--font-display:var(--font-satoshi)]`}
+      >
+        <AIExperience />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

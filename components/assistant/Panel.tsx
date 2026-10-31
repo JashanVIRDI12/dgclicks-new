@@ -254,7 +254,17 @@ function PlanCard({ plan, onNavigate, onRefine }: { plan: Plan; onNavigate: () =
 
 /* ————————————————————————————————————————————————————————— panel ———— */
 
-export default function Panel({ open, onClose, path }: { open: boolean; onClose: () => void; path: string }) {
+export default function Panel({
+  open,
+  onClose,
+  path,
+  seed,
+}: {
+  open: boolean;
+  onClose: () => void;
+  path: string;
+  seed?: { text: string; n: number } | null;
+}) {
   const router = useRouter();
   const [thread, setThread] = useState<Msg[]>([]);
   const [plan, setPlan] = useState<PlanState>(null);
@@ -285,6 +295,21 @@ export default function Panel({ open, onClose, path }: { open: boolean; onClose:
       /* storage unavailable */
     }
   }, [thread]);
+
+  // A started question lands in the composer, caret at its end, unsent.
+  useEffect(() => {
+    if (!seed) return;
+    setDraft(seed.text);
+    const t = window.setTimeout(() => {
+      const el = inputRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = `${Math.min(el.scrollHeight, 110)}px`;
+      el.focus({ preventScroll: true });
+      el.setSelectionRange(el.value.length, el.value.length);
+    }, 240);
+    return () => window.clearTimeout(t);
+  }, [seed]);
 
   // Focus the composer on open; Escape closes.
   useEffect(() => {

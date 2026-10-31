@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:Digi Clicks
+ORG:Digi Clicks
+X-ABShowAs:COMPANY
+EMAIL;TYPE=INTERNET,WORK,PREF:info@digiclicks.ca
+TEL;TYPE=WORK,VOICE:+1-647-549-7017
+ADR;TYPE=WORK:;;12545 Coleraine Drive\, Unit 9;Caledon;ON;L7E 3B5;Canada
+URL:https://digiclicks.ca/
+NOTE:Digital agency in Caledon\, Ontario.
+END:VCARD

@@ -1,6 +1,6 @@
 # Digi — the website AI assistant
 
-Digi is the AI growth co-pilot in the bottom-right corner of every page. The site is a static export on Apache/cPanel, so the only server code is `public/api/chat.php`. It is copied into the export as `/api/chat.php` and makes the OpenRouter call on the server. **The browser never receives the OpenRouter key.**
+Digi is the AI growth co-pilot in the bottom-right corner of every page. The site is a static export on Apache/cPanel. `public/api/chat.php` is copied into the export as `/api/chat.php` and makes the OpenRouter call on the server. **The browser never receives the OpenRouter key.**
 
 ## Files
 
@@ -10,7 +10,7 @@ Digi is the AI growth co-pilot in the bottom-right corner of every page. The sit
 | `components/assistant/Assistant.tsx` | The launcher, mounted in `app/layout.tsx`. It loads the panel on first intent. |
 | `components/assistant/Panel.tsx` | The chat: answers, chips, cards, "Show me", the growth plan. |
 | `components/assistant/catalog.ts` | Every service, case study, section and plan question Digi can show, plus offline answers. |
-| `dgclicks-chat-config.php` | **Private.** The key. Gitignored. Never inside `public/` or `public_html`. |
+| `dgclicks-chat-config.php` | **Private.** Digi's OpenRouter key and optional chat settings. Gitignored. Never inside `public/` or `public_html`. Contact forms use [EmailJS](contact-setup.md). |
 
 ## Configure the key on the server
 

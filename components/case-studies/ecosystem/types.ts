@@ -10,11 +10,10 @@ import type { GalleryShot } from "../types";
    brief is about a *structure*: one business, two specialized units,
    one identity carried across print and digital.
 
-   That structure is the page. `CaseStudy` already holds most of the
-   copy (about, challenges, stack, features, results, gallery); this
-   block adds only the parts that describe the split itself, and its
-   presence on a study is what routes the page to
-   `EcosystemExperience` instead of the standard nine-section renderer.
+   `CaseStudy` already holds most of the copy (about, challenges,
+   stack, features, results, gallery); this block adds only the parts
+   that describe the split itself, which the shared renderer reads into
+   the solution (the units) and the results (the scale).
    ———————————————————————————————————————————————————————————————— */
 
 /**
@@ -33,9 +32,8 @@ export type UnitSide = "physical" | "digital";
  * letter, a vinyl roll or a heat press. A print shop's catalogue is
  * made of specific objects, so the marks are specific objects.
  *
- * Every name here is drawn in `service-icons.tsx`, which types its map
- * as `Record<ServiceIcon, …>` — so adding a name to this union without
- * drawing it is a compile error rather than a blank tile.
+ * The current renderer sets these as text; the names stay on the data
+ * so the drawn marks can return without re-auditing the list.
  */
 export type ServiceIcon =
   /* print, signage & physical branding */

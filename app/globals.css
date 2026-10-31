@@ -641,3 +641,63 @@ html.is-loading:not(.is-revealing) .hero-rise {
     animation: none;
   }
 }
+
+/* ——— The page turn (lib/lead.ts) ———
+   A sent enquiry fades out to the navy ground, and /thank-you/ fades in
+   from it. Opacity only; reduced motion goes straight across. */
+html.dg-leave {
+  background: #070d16;
+}
+
+html.dg-leave body {
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+
+/* The thank-you page holds, unseen, until it has read the enquiry (so
+   its plain version never flashes first), then fades in once. If the
+   script never runs, it fades in by itself after a moment. */
+html.dg-arrive,
+html.dg-arrived {
+  background: #070d16;
+}
+
+html.dg-arrive body {
+  opacity: 0;
+  animation: dg-fade-in 0.5s ease 2.5s both;
+}
+
+html.dg-arrived body {
+  animation: dg-fade-in 0.55s ease both;
+}
+
+@keyframes dg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dg-leave body {
+    opacity: 1;
+    transition: none;
+  }
+
+  html.dg-arrive body,
+  html.dg-arrived body {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* /blog first-paint guard. An inline script on the blog routes adds
+   `dg-intro` to <html> before the content paints (never under reduced
+   motion; lifted after 6s if the app never boots). The intros set their
+   own start state and lift it, so the copy is not shown, hidden and
+   shown again. See components/blog/reveal.ts. */
+html.dg-intro [data-intro] {
+  visibility: hidden;
+}

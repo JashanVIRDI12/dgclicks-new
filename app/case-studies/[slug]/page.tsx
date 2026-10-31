@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/site-footer";
 import CaseStudyExperience from "@/components/case-studies/CaseStudyExperience";
@@ -7,7 +8,19 @@ import {
   getCaseStudy,
   getNeighbours,
 } from "@/components/case-studies/studies";
+import { INTRO_GUARD } from "@/components/case-studies/guard";
+import { coverOf } from "@/components/case-studies/presentation";
 import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
+
+/* Satoshi carries the display type, as on the index; declared per route
+   so only the pages that use it preload it. */
+const satoshi = localFont({
+  src: "../../fonts/satoshi-variable.woff2",
+  variable: "--font-satoshi",
+  display: "swap",
+  weight: "300 900",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
 
 type Params = { params: { slug: string } };
 
@@ -62,7 +75,7 @@ export default function CaseStudyPage({ params }: Params) {
     description: study.seo.description,
     about: study.client,
     articleSection: "Case study",
-    image: absoluteUrl(study.image),
+    image: absoluteUrl(study.shareImage ?? coverOf(study).lg),
     author: { "@type": "Organization", name: "DigiClicks" },
     publisher: ORG_REF,
   };
@@ -87,7 +100,9 @@ export default function CaseStudyPage({ params }: Params) {
   };
 
   return (
-    <div>
+    <div className={`${satoshi.variable} [--font-display:var(--font-satoshi)]`}>
+      {/* First-paint guard for the intro (components/case-studies/guard.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_GUARD }} />
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
@@ -97,7 +112,7 @@ export default function CaseStudyPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
-      <main id="main" className="bg-[#070707] text-white">
+      <main id="main" className="bg-[#091521]">
         <CaseStudyExperience study={study} next={next} />
       </main>
       <SiteFooter />

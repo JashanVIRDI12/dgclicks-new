@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import SiteFooter from "@/components/site-footer";
 import CaseStudiesExperience from "@/components/case-studies/CaseStudiesExperience";
 import { CASE_STUDIES } from "@/components/case-studies/studies";
+import { INTRO_GUARD } from "@/components/case-studies/guard";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
+
+/* Satoshi carries the display type, as on the home, services, AI and
+   blog routes; declared per route so only the pages that use it
+   preload it. */
+const satoshi = localFont({
+  src: "../fonts/satoshi-variable.woff2",
+  variable: "--font-satoshi",
+  display: "swap",
+  weight: "300 900",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
 
 export const metadata: Metadata = pageMetadata({
   title: "Case Studies | DigiClicks",
@@ -16,6 +29,7 @@ export const metadata: Metadata = pageMetadata({
     "seo case study canada",
     "transportation marketing case study",
   ],
+  ogTitle: "DigiClicks case studies — results, on the record",
   ogDescription:
     "See what happens when strategy gets put to work — the thinking, execution, and outcomes behind selected DigiClicks projects.",
 });
@@ -36,13 +50,15 @@ const listSchema = {
 
 export default function CaseStudiesPage() {
   return (
-    <div>
+    <div className={`${satoshi.variable} [--font-display:var(--font-satoshi)]`}>
+      {/* First-paint guard for the intro (components/case-studies/guard.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_GUARD }} />
       <script
         type="application/ld+json"
         // Schema is built from local constants only — no user input reaches it.
         dangerouslySetInnerHTML={{ __html: jsonLd(listSchema) }}
       />
-      <main id="main" className="bg-[#070707] text-white">
+      <main id="main" className="bg-[#091521]">
         <CaseStudiesExperience />
       </main>
       <SiteFooter />
