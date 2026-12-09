@@ -65,6 +65,7 @@ export default function CaseStudyPage({ params }: Params) {
   if (!study) notFound();
 
   const { next } = getNeighbours(study.slug);
+  const image = study.shareImage ?? coverOf(study)?.lg;
 
   /* Article + breadcrumb schema, generated from the same source the
      page renders — the markup and the structured data cannot drift. */
@@ -75,7 +76,7 @@ export default function CaseStudyPage({ params }: Params) {
     description: study.seo.description,
     about: study.client,
     articleSection: "Case study",
-    image: absoluteUrl(study.shareImage ?? coverOf(study).lg),
+    ...(image ? { image: absoluteUrl(image) } : {}),
     author: { "@type": "Organization", name: "DigiClicks" },
     publisher: ORG_REF,
   };

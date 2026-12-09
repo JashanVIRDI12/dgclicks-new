@@ -2,7 +2,7 @@
  * Package the Next.js static export for cPanel:
  * 1. Rename `_next` → `next` (many hosts block underscore folders)
  * 2. Rewrite asset paths in HTML/JS/CSS/TXT
- * 3. Emit a flat ZIP whose contents go straight into public_html
+ * 3. Emit a ZIP containing public_html/ for extraction in the account home
  *
  * Usage: node scripts/package-public-html.mjs
  */

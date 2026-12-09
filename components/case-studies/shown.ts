@@ -1,4 +1,4 @@
-import type { CaseStudy, Kpi, MetaField } from "./types";
+import type { CaseStudy, ChallengePair, Feature, Kpi, MetaField, SpecList, Study } from "./types";
 import { CASE_STUDIES } from "./studies";
 import {
   INDUSTRIES,
@@ -7,14 +7,18 @@ import {
   coverOf,
   featuredOf,
   figuresNoteOf,
+  fullOf,
   industryOf,
   liveLink,
   needsOf,
   parseFigure,
+  siteOf,
   type Cover,
   type Figure,
   type Industry,
   type Need,
+  type Shot,
+  type SitePair,
 } from "./presentation";
 
 /* ————————————————————————————————————————————————————————————————
@@ -36,7 +40,8 @@ export type Card = {
   /** The study's own closing title. */
   headline: string;
   excerpt: string;
-  cover: Cover;
+  cover?: Cover;
+  landing?: { services?: string };
   needs: readonly Need[];
   industry: Industry;
   figures: Kpi[];
@@ -46,11 +51,12 @@ export type Card = {
 export function cards(): Card[] {
   return CASE_STUDIES.map((s) => ({
     slug: s.slug,
-    client: s.client,
-    sector: s.sector,
-    headline: s.closing.title,
+    client: "brief" in s ? s.landing.name : s.client,
+    sector: "brief" in s ? s.landing.sector ?? "" : s.sector,
+    headline: "brief" in s ? s.headline : s.headline ?? s.closing.title,
     excerpt: s.excerpt,
     cover: coverOf(s),
+    ...("brief" in s ? { landing: { services: s.landing.services } } : {}),
     needs: needsOf(s),
     industry: industryOf(s),
     figures: featuredOf(s),
@@ -93,33 +99,116 @@ export type HeroData = {
   client: string;
   sector: string;
   title: string;
+  /** The phrase of the title set in the client's colour. */
+  accent: string;
   lede: string;
-  cover: Cover;
-  facts: Fact[];
+  cover?: Cover;
+  documentCopy?: boolean;
+  site?: SitePair;
+  live?: MetaField;
 };
 
-/** The project strip: the client, the study's own spec rail, the year once supplied. */
-function factsOf(study: CaseStudy): Fact[] {
-  const facts: Fact[] = [{ label: "Client", value: study.client }];
-  for (const m of study.meta) {
-    if (m.href) continue;
-    facts.push({ label: m.label, value: m.value });
-    if (m.label === "Industry" && study.year) facts.push({ label: "Year", value: study.year });
-  }
-  if (study.year && !study.meta.some((m) => m.label === "Industry")) facts.push({ label: "Year", value: study.year });
+export function heroOf(study: Study): HeroData {
+  const site = siteOf(study);
   const live = liveLink(study);
-  if (live) facts.push({ label: "Live site", value: live.value, href: live.href });
-  return facts;
-}
-
-export function heroOf(study: CaseStudy): HeroData {
   return {
     client: study.client,
     sector: study.sector,
     title: study.title,
-    lede: study.overview[0],
+    accent: study.titleAccent ?? study.client,
+    lede: "brief" in study ? study.subtitle ?? "" : study.overview[0],
+    documentCopy: "brief" in study,
     cover: coverOf(study),
-    facts: factsOf(study),
+    ...(site ? { site } : {}),
+    ...(live ? { live } : {}),
+  };
+}
+
+/* ——— The spec sheet ——— */
+
+export type SpecsData = {
+  client: string;
+  sector: string;
+  /** Where the study sits in the registry, e.g. "03". */
+  file: string;
+  of: string;
+  /** The study's own spec rail, less the services (shown as `tags`) and the live link. */
+  facts: Fact[];
+  live?: Fact;
+  tags: readonly string[];
+  lists: readonly SpecList[];
+};
+
+export function specsOf(study: CaseStudy): SpecsData {
+  const facts: Fact[] = [];
+  for (const m of study.meta) {
+    if (m.href || /services/i.test(m.label)) continue;
+    facts.push({ label: m.label, value: m.value });
+  }
+  if (study.year) facts.push({ label: "Year", value: study.year });
+  const link = liveLink(study);
+  const live = link ? { label: link.preview ? "Preview" : "Live site", value: link.value, href: link.href } : undefined;
+
+  const lists: readonly SpecList[] =
+    study.specLists ??
+    (study.clientServices
+      ? [{ title: "Their services", kind: "sell", items: study.clientServices.map((name) => ({ name })) }]
+      : []);
+
+  const i = CASE_STUDIES.findIndex((s) => s.slug === study.slug);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return {
+    client: study.client,
+    sector: study.sector,
+    file: pad(i + 1),
+    of: pad(CASE_STUDIES.length),
+    facts,
+    ...(live ? { live } : {}),
+    tags: study.tags,
+    lists,
+  };
+}
+
+/* ——— Digi's debrief ——— */
+
+export type DebriefData = {
+  client: string;
+  pairs: readonly ChallengePair[];
+  challengeLabel: string;
+  solutionLabel: string;
+};
+
+export function debriefOf(study: CaseStudy): DebriefData {
+  return {
+    client: study.client,
+    pairs: study.challenges.pairs ?? [],
+    challengeLabel: study.challenges.challengeLabel ?? "The challenge",
+    solutionLabel: study.challenges.solutionLabel ?? "What we did",
+  };
+}
+
+/* ——— The build ——— */
+
+export type BuildData = {
+  client: string;
+  domain?: string;
+  href?: string;
+  preview?: boolean;
+  full?: Shot & { alt: string };
+  lead?: string;
+  /** Empty for the ecosystem study, whose features are its method. */
+  features: readonly Feature[];
+};
+
+export function buildOf(study: CaseStudy): BuildData {
+  const live = liveLink(study);
+  const full = fullOf(study);
+  return {
+    client: study.client,
+    ...(live ? { domain: live.value, href: live.href, preview: live.preview } : {}),
+    ...(full ? { full } : {}),
+    ...(study.featuresLead ? { lead: study.featuresLead } : {}),
+    features: study.ecosystem ? [] : study.features,
   };
 }
 
@@ -143,7 +232,7 @@ export function storyOf(study: CaseStudy): StoryData {
 
 export type GalleryData = Pick<CaseStudy, "client" | "gallery"> & { domain?: string };
 
-export function galleryOf(study: CaseStudy): GalleryData {
+export function galleryOf(study: Study): GalleryData {
   const domain = liveLink(study)?.value;
   return { client: study.client, gallery: study.gallery, ...(domain ? { domain } : {}) };
 }
@@ -165,8 +254,9 @@ export function closeOf(study: CaseStudy): CloseData {
   };
 }
 
-export type NextData = { slug: string; client: string; headline: string; cover: Cover };
+export type NextData = { slug: string; client: string; headline: string; cover?: Cover };
 
-export function nextOf(study: CaseStudy): NextData {
-  return { slug: study.slug, client: study.client, headline: study.closing.title, cover: coverOf(study) };
+export function nextOf(study: Study): NextData {
+  const headline = "brief" in study ? study.headline : study.headline ?? study.closing.title;
+  return { slug: study.slug, client: study.client, headline, cover: coverOf(study) };
 }

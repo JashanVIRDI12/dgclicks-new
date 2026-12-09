@@ -60,11 +60,13 @@ function printsOf(cards: Card[]): Print[] {
   return TABLE.flatMap(([key, place]) => {
     if (key === "smartx") return [{ key, cover: SMARTX, name: "SmartX Logistics", ...place }];
     const c = cards.find((x) => x.slug === key);
-    return c ? [{ key, cover: c.cover, href: `/case-studies/${key}/`, name: c.client, ...place }] : [];
+    return c?.cover ? [{ key, cover: c.cover, href: `/case-studies/${key}/`, name: c.client, ...place }] : [];
   });
 }
 
 const LIFT: Record<Depth, number> = { near: 1, mid: 0.62, far: 0.34 };
+
+const COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 
 export default function WorkHero({ cards }: { cards: Card[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -86,7 +88,11 @@ export default function WorkHero({ cards }: { cards: Card[] }) {
          the route's guard; set the start state, lift it, and play once the
          headline's font is in, so the lines split are the lines it keeps.
          Phones skip it and paint at rest. */
-      mm.add(INTRO_QUERY, () => {
+      // The intro's own contextSafe, not the outer one: when the fonts are
+      // already in, whenFonts calls back synchronously — inside this
+      // matchMedia context — and the outer wrapper would nest each context
+      // in the other (GSAP then recurses forever on revert).
+      mm.add(INTRO_QUERY, (_ctx, safe) => {
         const rise = q("[data-rise]");
         const title = titleRef.current;
         gsap.set(rise, { autoAlpha: 0, y: 22 });
@@ -97,7 +103,7 @@ export default function WorkHero({ cards }: { cards: Card[] }) {
 
         let dead = false;
         whenFonts(
-          contextSafe(() => {
+          safe!(() => {
             if (dead) return;
             const tl = gsap.timeline({ delay: 0.08 });
             // Near prints land first; the table fills in behind them.
@@ -111,7 +117,7 @@ export default function WorkHero({ cards }: { cards: Card[] }) {
               0.6,
             );
             tl.set(prints, { clearProps: "clipPath" });
-          }),
+          }) as () => void,
         );
         return () => {
           dead = true;
@@ -183,8 +189,7 @@ export default function WorkHero({ cards }: { cards: Card[] }) {
               <span className={s.tail}>on the record.</span>
             </h1>
             <p className={s.heroLede} data-rise data-intro>
-              Five businesses came to us with a goal. Here is what we built for each one, and what it moved —
-              in their own approved words and figures.
+              {COUNT[cards.length] ?? cards.length} businesses came to us with a goal. See what we built and the results clients shared.
             </p>
             <div className={s.heroActions} data-rise data-intro>
               <a href="#reel" className={s.primary} onClick={(e) => jump(e, cards[0].slug)}>

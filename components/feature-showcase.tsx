@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollSmoother, ScrollTrigger } from "@/lib/gsap";
+import { paylessTowingLanding } from "./case-studies/studies/payless-towing";
 
 /* ————————————————————————————————————————————————————————————————
    WORK — "the stack of worlds".
@@ -26,8 +27,7 @@ import { gsap, ScrollSmoother, ScrollTrigger } from "@/lib/gsap";
    Copy is the approved case-study wording, lightly trimmed. Figures
    appear only where a study supplies them: Active Coach's results, and
    Dee Gee Graphics' own scale — captioned as our parent company, never
-   as a client result. Payless Towing has no study yet, so its sheet
-   links to the live site. Narrow screens, short screens and reduced
+   as a client result. Narrow screens, short screens and reduced
    motion get the same sheets as a vertical run.
    ———————————————————————————————————————————————————————————————— */
 
@@ -35,7 +35,7 @@ type Shot = { src: string; w: number; h: number; alt: string };
 type Work = {
   slug: string;
   client: string;
-  sector: string;
+  sector?: string;
   line: string;
   detail: string;
   url: string;
@@ -96,14 +96,12 @@ const WORKS: Work[] = [
   },
   {
     slug: "payless-towing",
-    client: "Payless Towing",
-    sector: "Towing & roadside assistance",
-    line: "Built for the call.",
-    detail:
-      "24/7 towing, recovery and roadside support across Edmonton — with the dispatch line one tap away.",
+    client: paylessTowingLanding.name,
+    line: paylessTowingLanding.headline,
+    detail: paylessTowingLanding.excerpt,
     url: "paylestowing.ca",
-    built: ["Website"],
-    link: { href: "https://paylestowing.ca/", label: "Visit the live site", external: true },
+    built: [paylessTowingLanding.services],
+    link: { href: "/case-studies/payless-towing", label: "Read the case study" },
     ...shot(
       "payless-towing",
       "Payless Towing home page — Built for the heavy jobs. Ready for every road. — with a call-for-assistance button and the 24/7 dispatch number",
@@ -232,6 +230,8 @@ function SheetContent({
   index: number;
   onFocusSheet?: () => void;
 }) {
+  const usesBriefCopy = work.slug === "payless-towing";
+
   return (
     <div
       className="relative z-10 grid h-full gap-8 p-[clamp(22px,3.2vw,52px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.38fr)] lg:gap-[3vw]"
@@ -239,9 +239,9 @@ function SheetContent({
     >
       <div className="flex min-w-0 flex-col">
         <div data-rise className="flex items-baseline justify-between gap-4">
-          <p className="text-[14px] font-medium tracking-[0.01em]" style={{ color: work.accent }}>
+          {work.sector && <p className="text-[14px] font-medium tracking-[0.01em]" style={{ color: work.accent }}>
             {work.sector}
-          </p>
+          </p>}
           <p aria-hidden className="font-mono text-[12px] tracking-[0.12em] text-white/50 lg:hidden">
             {pad(index + 1)} / {pad(WORKS.length)}
           </p>
@@ -249,20 +249,20 @@ function SheetContent({
         <h3
           data-rise
           id={`work-${work.slug}`}
-          className="mt-2 font-display text-[clamp(2.3rem,4.1vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.035em]"
+          className={`mt-2 font-display font-medium leading-[0.98] tracking-[-0.035em] ${usesBriefCopy ? "text-[clamp(1.9rem,3.15vw,3.5rem)]" : "text-[clamp(2.3rem,4.1vw,4.4rem)]"}`}
           style={{ color: "#FFFFFF" }}
         >
           {work.client}
         </h3>
 
-        <div className="mt-8 lg:mt-auto lg:pt-10">
+        <div className={`mt-8 lg:mt-auto ${usesBriefCopy ? "lg:pt-5" : "lg:pt-10"}`}>
           <p
             data-rise
             className="max-w-[18ch] font-display text-[clamp(1.35rem,1.9vw,1.95rem)] font-medium leading-[1.12] tracking-[-0.02em] text-white"
           >
             {work.line}
           </p>
-          <p data-rise className="mt-4 max-w-[36ch] text-[15px] leading-[1.6]" style={{ color: work.muted }}>
+          <p data-rise className={`mt-4 text-[15px] leading-[1.6] ${usesBriefCopy ? "max-w-[42ch]" : "max-w-[36ch]"}`} style={{ color: work.muted }}>
             {work.detail}
           </p>
 
@@ -282,10 +282,12 @@ function SheetContent({
             </dl>
           ) : (
             <div data-rise className="mt-7 max-w-[30rem] border-t border-white/15 pt-5">
-              <p className="text-[13px]" style={{ color: work.muted }}>
-                What we built
-              </p>
-              <p className="mt-1.5 text-[16px] font-medium text-white">{work.built?.join(" · ")}</p>
+              {!usesBriefCopy && (
+                <p className="text-[13px]" style={{ color: work.muted }}>
+                  What we built
+                </p>
+              )}
+              <p className={`text-[16px] font-medium text-white ${usesBriefCopy ? "" : "mt-1.5"}`}>{work.built?.join(" · ")}</p>
             </div>
           )}
 

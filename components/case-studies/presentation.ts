@@ -1,4 +1,4 @@
-import type { CaseStudy, Kpi } from "./types";
+import type { Kpi, Study } from "./types";
 
 /* ————————————————————————————————————————————————————————————————
    How the case study routes present the studies — never what they say.
@@ -34,7 +34,7 @@ export type Cover = {
 /** What a business came to us for — the archive's first filter. */
 export type Need = "web" | "seo" | "ads" | "social" | "print" | "brand";
 /** The archive's second filter. */
-export type Industry = "freight" | "passenger" | "print";
+export type Industry = "freight" | "towing" | "passenger" | "print";
 
 export const NEEDS: readonly { id: Need; label: string }[] = [
   { id: "web", label: "Websites" },
@@ -47,15 +47,44 @@ export const NEEDS: readonly { id: Need; label: string }[] = [
 
 export const INDUSTRIES: readonly { id: Industry; label: string }[] = [
   { id: "freight", label: "Freight & logistics" },
+  { id: "towing", label: "Towing & recovery" },
   { id: "passenger", label: "Passenger transport" },
-  { id: "print", label: "Print & signage" },
+  { id: "print", label: "Printing" },
 ];
 
 /** The contact form's service chips (components/contact/ContactExperience). */
 type ContactService = "Website Development" | "SEO" | "Performance Marketing" | "Social Media" | "Creative Design";
 
+/**
+ * The client's own brand world, worn by a study's navy sections (the
+ * masthead, the spec sheet, Digi's debrief, the rail) so each study
+ * reads as that business rather than as a template. Sampled from the
+ * live site; the same worlds the home page's "stack of worlds" uses.
+ */
+export type World = {
+  /** The sheet, as a CSS background. */
+  bg: string;
+  /** Its deepest colour: edges, device chrome, the section seams. */
+  base: string;
+  /** The client's signature colour: rules, dots, fills. Never body text. */
+  accent: string;
+  /** A tint of it that reads as text on `bg` (≥ 4.5:1). */
+  ink: string;
+};
+
+/** A capture at its true pixel size. */
+export type Shot = { src: string; width: number; height: number };
+
+/** The live home page on both devices, for the masthead. */
+export type SitePair = { desktop: Shot; phone: Shot; alt: string };
+
 type Filing = {
-  cover: Cover;
+  cover?: Cover;
+  world: World;
+  /** The live home page, desktop and phone, laid over the masthead photograph. */
+  site?: SitePair;
+  /** The whole home page in one long capture, scrolled by "the build". */
+  full?: Shot & { alt: string };
   /** Filed only under what the study's "Services delivered" names. */
   needs: readonly Need[];
   industry: Industry;
@@ -67,8 +96,25 @@ type Filing = {
   service: ContactService;
 };
 
+/** The home page pair captured for the home page's work section (public/gallery/home). */
+function homePair(slug: string, alt: string, desktopH = 937, phoneH = 969): SitePair {
+  return {
+    desktop: { src: `/gallery/home/${slug}-desktop.webp`, width: 1800, height: desktopH },
+    phone: { src: `/gallery/home/${slug}-phone.webp`, width: 540, height: phoneH },
+    alt,
+  };
+}
+
 const FILING: Record<string, Filing> = {
   "active-coach": {
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 38%, #2A2D33 0%, #141518 50%, #0A0B0D 100%)",
+      base: "#0A0B0D",
+      accent: "#CDD2DA",
+      ink: "#CDD2DA",
+    },
+    site: homePair("active-coach", "Active Coach home page — Toronto's trusted luxury coach service for premium travel — over a Prevost coach, with call and online quote buttons"),
+    full: { src: "/gallery/active-coach/site-full.webp", width: 1000, height: 7587, alt: "The whole Active Coach home page, from the coach hero and reviews through charter services, routes and summer trips to the footer" },
     cover: {
       lg: "/images/case-studies/active-coach-lg.webp",
       sm: "/images/case-studies/active-coach-sm.webp",
@@ -87,6 +133,14 @@ const FILING: Record<string, Filing> = {
     service: "Website Development",
   },
   "harrier-transport": {
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 34%, #62429A 0%, #3A2560 48%, #211434 100%)",
+      base: "#1A0F2B",
+      accent: "#B18CF0",
+      ink: "#D6C4F5",
+    },
+    site: homePair("harrier-transport", "Harrier Transport home page — Crafting the future of Canadian transport — under a giant HARRIER wordmark and a line of trucks at dusk"),
+    full: { src: "/gallery/harrier/site-full.webp", width: 1000, height: 6255, alt: "The whole Harrier Transport home page, from the HARRIER wordmark through services, proof figures, equipment, the five-step process and testimonials to the quote form" },
     cover: {
       lg: "/images/case-studies/harrier-transport-lg.webp",
       sm: "/images/case-studies/harrier-transport-sm.webp",
@@ -100,6 +154,18 @@ const FILING: Record<string, Filing> = {
     service: "Website Development",
   },
   "phantom-logistics": {
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 38%, #4A1418 0%, #1C0A0C 52%, #0B0607 100%)",
+      base: "#0B0607",
+      accent: "#E0181F",
+      ink: "#FF7A7E",
+    },
+    site: {
+      desktop: { src: "/gallery/phantom/mockup-services-desktop.webp", width: 1920, height: 823 },
+      phone: { src: "/gallery/phantom/mockup-services.webp", width: 592, height: 1030 },
+      alt: "Phantom Logistics services page on desktop and mobile",
+    },
+    full: { src: "/gallery/phantom/site-full.webp", width: 1000, height: 3117, alt: "The Phantom Logistics home page, from the truck lineup through trucking services, department contacts, testimonials and the footer" },
     cover: {
       lg: "/images/case-studies/phantom-logistics-lg.webp",
       sm: "/images/case-studies/phantom-logistics-sm.webp",
@@ -112,7 +178,82 @@ const FILING: Record<string, Filing> = {
     industry: "freight",
     service: "Website Development",
   },
+  "hk-united": {
+    cover: {
+      lg: "/images/case-studies/hk-united-lg.webp",
+      sm: "/images/case-studies/hk-united-sm.webp",
+      width: 1920,
+      height: 1080,
+      alt: "HK United's fleet of blue dump trucks lined up outside the Mississauga yard",
+      position: "50% 62%",
+    },
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 34%, #2334AE 0%, #141E6E 50%, #090E36 100%)",
+      base: "#090E36",
+      accent: "#E5333A",
+      ink: "#AEB8FF",
+    },
+    site: {
+      desktop: { src: "/gallery/hk-united/home-desktop.webp", width: 1440, height: 900 },
+      phone: { src: "/gallery/hk-united/home-phone.webp", width: 540, height: 1343 },
+      alt: "HK United homepage with the bulk haulage headline over a convoy of blue trucks on an Ontario highway",
+    },
+    full: { src: "/gallery/hk-united/site-full.webp", width: 1000, height: 7183, alt: "The HK United homepage from the highway convoy through its haulage services, fleet, safety practices, testimonials, quote form and FAQs to the footer" },
+    needs: ["web"],
+    industry: "freight",
+    service: "Website Development",
+  },
+  "payless-towing": {
+    cover: {
+      lg: "/images/case-studies/payless-towing-lg.webp",
+      sm: "/images/case-studies/payless-towing-sm.webp",
+      width: 1600,
+      height: 900,
+      alt: "A Payless Towing heavy wrecker in navy, red and white towing a tractor unit",
+      position: "58% 60%",
+    },
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 34%, #22407F 0%, #142656 50%, #0A1433 100%)",
+      base: "#0A1433",
+      accent: "#FC5000",
+      ink: "#FF8A4C",
+    },
+    site: homePair("payless-towing", "Payless Towing home page — Built for the heavy jobs. Ready for every road. — with a call-for-assistance button and the 24/7 dispatch number"),
+    full: { src: "/gallery/payless-towing/site-full.webp", width: 1000, height: 7776, alt: "The whole Payless Towing home page, from the highway hero through services, the dispatch steps, service area and FAQs to the footer" },
+    needs: ["web", "print"],
+    industry: "towing",
+    service: "Website Development",
+  },
+  "prince-george-towing": {
+    cover: {
+      lg: "/images/case-studies/prince-george-towing-lg.webp",
+      sm: "/images/case-studies/prince-george-towing-sm.webp",
+      width: 1600,
+      height: 900,
+      alt: "A Prince George Towing heavy wrecker in white and maroon livery against a stand of pines",
+      position: "50% 58%",
+    },
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 34%, #22406E 0%, #10244A 50%, #07142E 100%)",
+      base: "#07142E",
+      accent: "#F85A12",
+      ink: "#FF9A62",
+    },
+    site: homePair("prince-george-towing", "Prince George Towing home page — Towing and heavy recovery in Prince George, BC — with the dispatch number 778-281-0200", 950, 997),
+    full: { src: "/gallery/prince-george-towing/site-full.webp", width: 1000, height: 4131, alt: "The whole Prince George Towing home page, from the headline through the heavy-towing checklist, the dispatch steps, the highway map and FAQs to the call-dispatch close" },
+    needs: ["web", "ads"],
+    industry: "towing",
+    service: "Performance Marketing",
+  },
   "bridge-for-freight": {
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 38%, #3B3637 0%, #1F1E20 52%, #111112 100%)",
+      base: "#111112",
+      accent: "#E0323F",
+      ink: "#FF7C85",
+    },
+    site: homePair("bridge-for-freight", "Bridge for Freight home page — Freight coordinated. Delivered with precision. — over a branded trailer"),
+    full: { src: "/gallery/bridge-for-freight/site-full.webp", width: 1000, height: 5006, alt: "The whole Bridge for Freight home page, from the hero through the supply-chain services, sectors, process and testimonials to the footer" },
     cover: {
       lg: "/images/case-studies/bridge-for-freight-lg.webp",
       sm: "/images/case-studies/bridge-for-freight-sm.webp",
@@ -125,7 +266,36 @@ const FILING: Record<string, Filing> = {
     industry: "freight",
     service: "Website Development",
   },
+  "label-bros": {
+    /* Product lineup from https://labelbros.ca/opengraph-image.jpg. */
+    cover: {
+      lg: "/images/case-studies/label-bros-lg.webp",
+      sm: "/images/case-studies/label-bros-sm.webp",
+      width: 1200,
+      height: 630,
+      alt: "LabelBros product labels on olive oil, kombucha, jam, coffee, a candle and a dropper bottle",
+    },
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 34%, #2D4FEA 0%, #1A36C4 48%, #0D1C78 100%)",
+      base: "#0D1C78",
+      accent: "#FFD21F",
+      ink: "#FFE07A",
+    },
+    site: homePair("label-bros", "LabelBros home page — Print your brand. Make it stick. — under a scatter of sample labels and stickers", 950, 997),
+    full: { src: "/gallery/label-bros/site-full.webp", width: 1000, height: 8765, alt: "The whole LabelBros home page, from the sticker hero and label calculator through labels by product and format, materials, bulk pricing, the four ordering steps, stickers by material, reviews and FAQs to the footer" },
+    needs: ["web", "seo", "ads", "social", "brand"],
+    industry: "print",
+    service: "Website Development",
+  },
   "dee-gee-graphics": {
+    world: {
+      bg: "radial-gradient(120% 95% at 76% 38%, #2E2720 0%, #17130F 52%, #0B0A08 100%)",
+      base: "#0B0A08",
+      accent: "#C9A257",
+      ink: "#DDBB84",
+    },
+    site: homePair("dee-gee-graphics", "Dee Gee Graphics home page on desktop and mobile"),
+    full: { src: "/gallery/deegeegraphics/site-full.webp", width: 1000, height: 8069, alt: "The whole Dee Gee Graphics home page, from the wrapped van hero through services, projects, the three-step process and service areas to the footer" },
     /* The lit shopfront, cut landscape out of the company's own
        lookbook (gallery/deegeegraphics/lookbook-02-storefront). */
     cover: {
@@ -154,26 +324,39 @@ export const SMARTX: Cover = {
   position: "40% 60%",
 };
 
-function filing(study: CaseStudy): Filing {
+/** The house navy, for a study filed without a world of its own. */
+const NAVY: World = {
+  bg: "radial-gradient(80% 60% at 50% 0%, #10264A 0%, #091521 70%)",
+  base: "#091521",
+  accent: "#CEDB58",
+  ink: "#8EC3F2",
+};
+
+function filing(study: Study): Filing {
   const f = FILING[study.slug];
   if (f) return f;
   /* A study added without a filing still renders: its own lead image,
      filed under websites, with no figures put forward. */
   return {
-    cover: { lg: study.image, sm: study.image, width: 1600, height: 1000, alt: study.imageAlt },
+    cover: study.image ? { lg: study.image, sm: study.image, width: 1600, height: 1000, alt: study.imageAlt ?? "" } : undefined,
+    world: NAVY,
     needs: ["web"],
     industry: "freight",
     service: "Website Development",
   };
 }
 
-export const coverOf = (study: CaseStudy) => filing(study).cover;
-export const needsOf = (study: CaseStudy) => filing(study).needs;
-export const industryOf = (study: CaseStudy) => filing(study).industry;
-export const figuresNoteOf = (study: CaseStudy) => filing(study).figuresNote;
+export const coverOf = (study: Study) => filing(study).cover;
+export const needsOf = (study: Study) => filing(study).needs;
+export const industryOf = (study: Study) => filing(study).industry;
+export const figuresNoteOf = (study: Study) => filing(study).figuresNote;
+export const worldOf = (study: Study) => filing(study).world;
+export const siteOf = (study: Study) => filing(study).site;
+export const fullOf = (study: Study) => filing(study).full;
 
 /** The study's own figures, in the order the index puts them forward. */
-export function featuredOf(study: CaseStudy): Kpi[] {
+export function featuredOf(study: Study): Kpi[] {
+  if ("brief" in study) return [];
   const kpis = study.results.kpis ?? [];
   return (filing(study).featured ?? [])
     .map((label) => kpis.find((k) => k.label === label))
@@ -208,12 +391,12 @@ export function parseFigure(raw: string): Figure {
 /* ——— Small lookups the detail page shares ——— */
 
 /** The live site, from whichever meta field carries the link. */
-export function liveLink(study: CaseStudy) {
+export function liveLink(study: Study) {
   return study.meta.find((m) => m.href);
 }
 
 /** "Start a project like this": the work order pre-filled for the visitor. */
-export function contactHref(study: CaseStudy) {
+export function contactHref(study: Study) {
   const q = new URLSearchParams({
     service: filing(study).service,
     brief: `I've read the ${study.client} case study and I'd like to talk about something similar for my business.`,

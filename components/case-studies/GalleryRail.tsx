@@ -44,7 +44,7 @@ function panelsOf(gallery: GalleryData["gallery"]): Panel[] {
 /** Wide creative (a 4:1 banner) is set lower, so it doesn't run for a screen. */
 const plateHeight = (s: GalleryShot) => (s.width / s.height > 2.2 ? "calc(var(--panel) * 0.42)" : "var(--panel)");
 
-export default function GalleryRail({ data }: { data: GalleryData }) {
+export default function GalleryRail({ data, labelledBy }: { data: GalleryData; labelledBy?: string }) {
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const readRef = useRef<HTMLSpanElement>(null);
@@ -77,7 +77,7 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
       later(
         3,
         contextSafe(() => {
-          revealTitle(q<HTMLElement>("[data-gallery-title]")[0], contextSafe);
+          if (!labelledBy) revealTitle(q<HTMLElement>("[data-gallery-title]")[0], contextSafe);
           mm.add(`not all and ${STAGE_QUERY.replace(" and (prefers-reduced-motion: no-preference)", "")}`, () => {
             revealOnScroll(q("[data-panel]"), { x: 40 }, contextSafe, { duration: 0.8 });
           });
@@ -140,9 +140,9 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
   if (!panels.length) return null;
 
   return (
-    <section ref={ref} className={f.gallery} aria-labelledby="gallery-title">
+    <section ref={ref} className={f.gallery} aria-labelledby={labelledBy ?? "gallery-title"}>
       <div className={f.galleryStage} data-gallery-stage>
-        <div className="wrap">
+        {!labelledBy && <div className="wrap">
           <div className={f.galleryHead}>
             <h2 id="gallery-title" className={f.galleryTitle} data-gallery-title>
               What we <span className={f.tail}>made.</span>
@@ -151,7 +151,7 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
               {pieces} pieces from the {data.client} work
             </p>
           </div>
-        </div>
+        </div>}
 
         <div ref={trackRef} className={f.track}>
           {panels.map((p) => {
@@ -178,7 +178,7 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
                             <i />
                             <i />
                             <i />
-                            {domain && <span>{domain}</span>}
+                            {!labelledBy && domain && <span>{domain}</span>}
                           </div>
                           <div className={f.browserShot}>
                             <Image
@@ -202,10 +202,10 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
                       </div>
                     </div>
                   </div>
-                  <figcaption className={f.caption}>
+                  {!labelledBy && <figcaption className={f.caption}>
                     <b>{p.group}</b>
                     {p.caption}
-                  </figcaption>
+                  </figcaption>}
                 </figure>
               );
             }
@@ -226,19 +226,19 @@ export default function GalleryRail({ data }: { data: GalleryData }) {
                     </div>
                   </div>
                 </div>
-                <figcaption className={f.caption}>
+                {!labelledBy && <figcaption className={f.caption}>
                   <b>{p.group}</b>
                   {p.shot.caption}
-                </figcaption>
+                </figcaption>}
               </figure>
             );
           })}
         </div>
 
         <div className={f.galleryBar} aria-hidden>
-          <span ref={readRef}>
+          {!labelledBy && <span ref={readRef}>
             01 / {String(panels.length).padStart(2, "0")}
-          </span>
+          </span>}
           <span className={f.galleryTrack}>
             <span className={f.galleryFill} data-gallery-fill />
           </span>

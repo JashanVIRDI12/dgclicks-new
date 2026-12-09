@@ -24,7 +24,9 @@ DirectoryIndex index.html
   # Keep the short SEO brief URL pointing at the canonical service page.
   RewriteRule ^seo-services/?$ /services/seo-services/ [R=301,L]
 
-  # Fallback if anything still requests the original Next.js asset path.
+  # Preserve assets in a raw export; only redirect missing legacy paths.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^_next/(.*)$ /next/$1 [L]
 
   # Old PNG/JPG URLs → WebP (covers cached HTML or missed references).

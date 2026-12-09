@@ -80,7 +80,7 @@ export default function FileClose({ data }: { data: CloseData }) {
                 className={f.ghostInk}
                 onClick={() => track("case_live_site", { case_slug: data.slug })}
               >
-                Visit {live.value}
+                {live.preview ? "Visit project preview" : `Visit ${live.value}`}
                 <ArrowUpRight size={18} aria-hidden />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

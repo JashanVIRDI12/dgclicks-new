@@ -109,14 +109,16 @@ export default function Archive({ cards, counts: C }: { cards: Card[]; counts: C
 
       /* Listened for on the whole card: its stretched link lies over the
          photograph. The lean is measured against the photograph alone. */
-      const offs = q<HTMLElement>("[data-card]").map((card) =>
-        lean(card, card.querySelector<HTMLElement>("[data-card-img]")!, {
+      const offs = q<HTMLElement>("[data-card]").flatMap((card) => {
+        const image = card.querySelector<HTMLElement>("[data-card-img]");
+        if (!image) return [];
+        return [lean(card, image, {
           shift: 18,
           tilt: 3.5,
           tiltEl: card.querySelector<HTMLElement>("[data-card-tilt]")!,
           box: card.querySelector<HTMLElement>("[data-card-media]")!,
-        }),
-      );
+        })];
+      });
       offs.push(followLabel(root, q<HTMLElement>("[data-pill]")[0], "[data-card]"));
       return () => offs.forEach((off) => off());
     },
@@ -214,7 +216,7 @@ export default function Archive({ cards, counts: C }: { cards: Card[]; counts: C
                 data-col={myCol}
                 aria-hidden={out || undefined}
               >
-                <div className={s.cardMedia} data-card-media>
+                {c.cover && <div className={s.cardMedia} data-card-media>
                   <div className={s.cardTilt} data-card-tilt>
                     <div className={s.cardImg} data-card-img>
                       <CoverImage cover={c.cover} alt="" sizes="(min-width: 900px) 45vw, 92vw" />
@@ -227,7 +229,7 @@ export default function Archive({ cards, counts: C }: { cards: Card[]; counts: C
                       </p>
                     )}
                   </div>
-                </div>
+                </div>}
                 <div className={s.cardBody}>
                   <h3 className={s.cardName}>
                     <Link
@@ -238,18 +240,21 @@ export default function Archive({ cards, counts: C }: { cards: Card[]; counts: C
                       {c.client}
                     </Link>
                   </h3>
-                  <p className={s.cardSector}>{c.sector}</p>
+                  {c.sector && <p className={s.cardSector}>{c.sector}</p>}
                   <span className={s.cardGo} aria-hidden>
                     <ArrowUpRight size={18} />
                   </span>
+                  {c.landing && <p className={s.cardHeadline}>{c.headline}</p>}
                   <p className={s.cardLine}>{c.excerpt}</p>
-                  <ul className={s.cardTags} aria-label="What we built">
+                  {c.landing ? (
+                    c.landing.services && <p className={s.cardServices}>{c.landing.services}</p>
+                  ) : <ul className={s.cardTags} aria-label="What we built">
                     {c.needs.map((n) => (
                       <li key={n} data-match={need === n}>
                         {NEEDS.find((x) => x.id === n)!.label}
                       </li>
                     ))}
-                  </ul>
+                  </ul>}
                 </div>
               </li>
             );

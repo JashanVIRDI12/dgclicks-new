@@ -10,8 +10,13 @@
 export type ServiceId = "web" | "seo" | "social" | "ads" | "design" | "ai";
 export type CaseId =
   | "active-coach"
+  | "active-truck-center"
   | "harrier-transport"
+  | "hk-united"
+  | "label-bros"
+  | "payless-towing"
   | "phantom-logistics"
+  | "prince-george-towing"
   | "bridge-for-freight"
   | "dee-gee-graphics";
 export type ShowId = "services" | "approach" | "work" | "industries" | "case-studies" | "stack" | "contact";
@@ -56,13 +61,19 @@ export const SERVICES: Record<ServiceId, { name: string; line: string; href: str
   },
 };
 
-export const CASES: Record<CaseId, { client: string; sector: string; proof: string; href: string; img: string }> = {
+export const CASES: Record<CaseId, { client: string; sector: string; proof: string; href: string; img?: string }> = {
   "active-coach": {
     client: "Active Coach",
     sector: "Charter transportation",
     proof: "386+ qualified leads · 82% more organic traffic",
     href: "/case-studies/active-coach",
     img: "/activecoach.webp",
+  },
+  "active-truck-center": {
+    client: "Active Truck Center",
+    sector: "Freight & Transportation",
+    proof: "Website Content, Website Design & Development",
+    href: "/case-studies/active-truck-center",
   },
   "harrier-transport": {
     client: "Harrier Transport",
@@ -71,12 +82,40 @@ export const CASES: Record<CaseId, { client: string; sector: string; proof: stri
     href: "/case-studies/harrier-transport",
     img: "/images/case-harrier-1920.webp",
   },
+  "hk-united": {
+    client: "HK United",
+    sector: "Fleet & logistics",
+    proof: "Website · content structuring",
+    href: "/case-studies/hk-united",
+    img: "/images/case-studies/hk-united-sm.webp",
+  },
+  "label-bros": {
+    client: "LabelBros",
+    sector: "Our in-house label & sticker business",
+    proof: "Brand · website · SEO · social · paid ads",
+    href: "/case-studies/label-bros",
+    img: "/images/case-studies/label-bros-sm.webp",
+  },
+  "payless-towing": {
+    client: "Payless Towing",
+    sector: "Towing & recovery",
+    proof: "Website · 16-page company booklet",
+    href: "/case-studies/payless-towing",
+    img: "/images/case-studies/payless-towing-sm.webp",
+  },
   "phantom-logistics": {
     client: "Phantom Logistics",
     sector: "Trucking & freight",
     proof: "Website · content structuring · booklet",
     href: "/case-studies/phantom-logistics",
     img: "/phantom.webp",
+  },
+  "prince-george-towing": {
+    client: "Prince George Towing",
+    sector: "Towing & roadside services",
+    proof: "Website · Google Ads",
+    href: "/case-studies/prince-george-towing",
+    img: "/images/case-studies/prince-george-towing-sm.webp",
   },
   "bridge-for-freight": {
     client: "Bridge for Freight",

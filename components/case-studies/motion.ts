@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, ScrollSmoother, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollSmoother, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import type { Figure } from "./presentation";
 
 /* ————————————————————————————————————————————————————————————————
@@ -32,6 +32,20 @@ export const DIAGONAL = (0.5 * 180) / Math.PI;
  */
 export function later(order: number, fn: () => void) {
   return gsap.delayedCall(0.034 * order, fn);
+}
+
+/** Keep the fixed navigation and Digi controls clear of the reading area. */
+export function holdReadingChrome(section: HTMLElement, className: string) {
+  const trigger = ScrollTrigger.create({
+    trigger: section,
+    start: "top 88px",
+    end: "bottom 88px",
+    toggleClass: { targets: document.body, className },
+  });
+  return () => {
+    trigger.kill();
+    document.body.classList.remove(className);
+  };
 }
 
 export function formatFigure(f: Figure, v: number) {

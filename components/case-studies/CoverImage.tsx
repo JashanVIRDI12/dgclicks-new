@@ -18,13 +18,14 @@ export default function CoverImage({
   alt,
   className,
 }: {
-  cover: Cover;
+  cover?: Cover;
   sizes: string;
   eager?: boolean;
   /** Empty for a decorative copy whose link carries the name. */
   alt?: string;
   className?: string;
 }) {
+  if (!cover) return null;
   return (
     <picture>
       <source media="(max-width: 900px)" srcSet={cover.sm} />

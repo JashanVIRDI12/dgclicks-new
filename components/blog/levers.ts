@@ -135,6 +135,9 @@ export function leverForHref(href: string): Lever | undefined {
 /* What each article is chiefly about. Strategy pieces span every lever
    and carry the general growth audit instead (null). */
 const PRIMARY: Record<string, LeverId | null> = {
+  "b2b-lead-generation-strategies": "convert",
+  "choose-best-seo-company": "find",
+  "google-ads-vs-meta-ads-b2b-roi": "convert",
   "web-design-tips": "build",
   "creative-design-agency": "create",
   "performance-marketing": "convert",

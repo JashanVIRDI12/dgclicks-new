@@ -142,7 +142,7 @@ export default function Assistant() {
         }`}
       >
         {nudge && !open && (
-          <div className={`${styles.word} relative max-w-[250px] rounded-[16px_16px_5px_16px] bg-white py-3 pl-4 pr-9 text-[13.5px] leading-snug text-[#0F1B2D] shadow-[0_20px_44px_-18px_rgba(2,6,14,0.55)]`}>
+          <div data-digi-nudge className={`${styles.word} relative max-w-[250px] rounded-[16px_16px_5px_16px] bg-white py-3 pl-4 pr-9 text-[13.5px] leading-snug text-[#0F1B2D] shadow-[0_20px_44px_-18px_rgba(2,6,14,0.55)]`}>
             <button type="button" onClick={show} className="text-left">
               {nudge}
             </button>
@@ -169,7 +169,7 @@ export default function Assistant() {
           <span ref={faceRef} className="block shrink-0">
             <RobotFace size={46} />
           </span>
-          <span className="hidden sm:block">
+          <span data-digi-label className="hidden sm:block">
             <span className="block font-display text-[15px] font-medium leading-tight text-white">Ask Digi</span>
             <span className="block text-[12px] leading-tight text-[#A7BCD2]">AI growth co-pilot</span>
           </span>

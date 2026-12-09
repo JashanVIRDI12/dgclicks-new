@@ -8,7 +8,7 @@ import { revealOnScroll, revealTitle } from "@/components/blog/reveal";
 import type { Kpi } from "./types";
 import { parseFigure } from "./presentation";
 import type { StoryData } from "./shown";
-import { countUp, later, scrollToY } from "./motion";
+import { countUp, holdReadingChrome, later, scrollToY } from "./motion";
 import f from "./file.module.css";
 
 /* ————————————————————————————————————————————————————————————————
@@ -16,14 +16,14 @@ import f from "./file.module.css";
 
      01 The challenge — who the client is, and what stood in the way
      02 The approach  — how we went at it
-     03 The solution  — what we built, the turnaround (each challenge
-                        with the answer wiped in over it), and the stack
+     03 The solution  — what we built and what it runs on
      04 The results   — the figures the brief supplied, counting up,
                         or its outcomes where it supplied none
 
-   Every sentence is the study's own; each chapter's opening statement
-   is the first sentence of the paragraph it leads, set large, with the
-   rest of that paragraph beneath it. Nothing is reworded.
+   The client's offer is on the spec sheet above; each challenge and
+   its answer is Digi's debrief below; the features run beside the
+   site in the build. Chapter introductions take their first sentence
+   from the study's own copy, with the rest of the paragraph beneath it.
 
    From 1180px a chapter rail is held beside the story, lighting the
    chapter in view. The Dee Gee Graphics study documents a company, not
@@ -75,6 +75,20 @@ function Statement({ text }: { text: string }) {
   );
 }
 
+function Detail({ title, items }: { title: string; items?: readonly string[] }) {
+  if (!items?.length) return null;
+  return (
+    <div className={f.detail} data-rise>
+      <h3 className={f.colHead}>{title}</h3>
+      <div className={f.body}>
+        {items.map((p) => (
+          <p key={p.slice(0, 40)}>{p}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Figure({ kpi }: { kpi: Kpi }) {
   const figure = parseFigure(kpi.value);
   return (
@@ -105,6 +119,8 @@ export default function Story({ study }: { study: StoryData }) {
       const grid = q<HTMLElement>("[data-story-grid]")[0];
       const rail = railRef.current;
       const mm = gsap.matchMedia();
+
+      const releaseChrome = holdReadingChrome(root, f.storyReading);
 
       // Below the fold: set up in a frame of its own, after hydration.
       later(
@@ -166,20 +182,6 @@ export default function Story({ study }: { study: StoryData }) {
             });
           });
 
-          /* The turnaround: as a row crosses the screen, the challenge steps
-             back and the answer is wiped in over it, left to right. */
-          mm.add("(min-width: 720px)", () => {
-            q<HTMLElement>("[data-pair]").forEach((row) => {
-              const st = { trigger: row, start: "top 82%", end: "top 42%", scrub: true };
-              gsap.fromTo(row.querySelector("[data-shade]"), { scaleX: 1 }, { scaleX: 0, ease: "power2.inOut", scrollTrigger: st });
-              // Steps back, but stays above 4.5:1 on the paper.
-              gsap.fromTo(row.querySelector("[data-before]"), { opacity: 1 }, { opacity: 0.86, ease: "none", scrollTrigger: st });
-            });
-          });
-          mm.add("(max-width: 719px)", () => {
-            revealOnScroll(q("[data-pair]"), { y: 20 }, contextSafe, { duration: 0.65 });
-          });
-
           // The rail is held beside the story, its track filling as it is read.
           mm.add("(min-width: 1180px)", () => {
             if (!rail || !grid) return;
@@ -205,7 +207,10 @@ export default function Story({ study }: { study: StoryData }) {
         }),
       );
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        releaseChrome();
+      };
     },
     { scope: ref },
   );
@@ -217,12 +222,14 @@ export default function Story({ study }: { study: StoryData }) {
 
   /* ——— 01 ——— */
   const challengeLead = study.challenges.lead ?? [];
-  const [c1, c1rest] = lead(challengeLead[0] ?? study.about.intro[0]);
-  const about = [
-    { head: "Who they are", paras: study.about.intro },
-    { head: "The business", paras: study.about.businessOverview },
-    ...(study.about.projectSummary ? [{ head: "The brief", paras: study.about.projectSummary }] : []),
-  ];
+  const [c1, c1rest] = lead(challengeLead[0]);
+  const { intro, businessOverview, projectSummary } = study.about;
+  const clientDetails = (
+    <>
+      <Detail title="Who they are" items={intro} />
+      <Detail title="The business" items={businessOverview} />
+    </>
+  );
 
   /* ——— 02 ——— */
   const [c2, c2rest] = lead(study.solution.overview[0]);
@@ -230,9 +237,6 @@ export default function Story({ study }: { study: StoryData }) {
   /* ——— 03 ——— */
   const impl = study.solution.implementation ?? [];
   const [c3, c3rest] = eco ? lead(eco.combined.copy[0]) : lead(impl[0]);
-  const pairs = study.challenges.pairs ?? [];
-  const beforeLabel = study.challenges.challengeLabel ?? "The challenge";
-  const afterLabel = study.challenges.solutionLabel ?? "What we did";
 
   /* ——— 04 ——— */
   const { kpis, kpiNote, impact, performance } = study.results;
@@ -281,27 +285,9 @@ export default function Story({ study }: { study: StoryData }) {
               <Statement text={c1} />
               <Paras items={[c1rest, ...challengeLead.slice(1)]} />
               <div className={f.cols}>
-                {about.map((a) => (
-                  <div key={a.head} data-rise>
-                    <h3 className={f.colHead}>{a.head}</h3>
-                    <div className={f.body}>
-                      {a.paras.map((p) => (
-                        <p key={p.slice(0, 40)}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                {projectSummary?.length ? <div className={f.context}>{clientDetails}</div> : clientDetails}
+                <Detail title="The brief" items={projectSummary} />
               </div>
-              {study.clientServices && (
-                <div className={f.sells} data-rise>
-                  <h3 className={f.colHead}>What they sell</h3>
-                  <ul>
-                    {study.clientServices.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </section>
 
             {/* 02 — The approach */}
@@ -320,6 +306,7 @@ export default function Story({ study }: { study: StoryData }) {
                   ))}
                 </ul>
               )}
+              {study.solution.approach.after && <Paras items={study.solution.approach.after} />}
               {eco && (
                 <ol className={f.stages}>
                   {study.features.map((x) => (
@@ -362,47 +349,6 @@ export default function Story({ study }: { study: StoryData }) {
                     ))}
                   </ol>
                 </>
-              )}
-
-              {pairs.length > 0 && (
-                <>
-                  <h3 className={f.ledgerTitle}>Point by point</h3>
-                  <div className={f.ledger}>
-                    <div className={f.ledgerHead} aria-hidden>
-                      <span />
-                      <span>{beforeLabel}</span>
-                      <span>{afterLabel}</span>
-                    </div>
-                    {pairs.map((p) => (
-                      <div key={p.title} className={f.pair} data-pair>
-                        <h4 className={f.pairTitle}>{p.title}</h4>
-                        <p className={f.before} data-before>
-                          <span className={f.cellLabel}>{beforeLabel}</span>
-                          {p.challenge}
-                        </p>
-                        <p className={f.after}>
-                          <span className={f.cellLabel}>{afterLabel}</span>
-                          {p.solution}
-                          <span className={f.shade} data-shade aria-hidden />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {!eco && study.features.length > 0 && (
-                <div className={f.features}>
-                  <h3 className={f.colHead}>What we built</h3>
-                  <ul className={f.featureList}>
-                    {study.features.map((x) => (
-                      <li key={x.title} className={f.feature} data-item>
-                        <h4>{x.title}</h4>
-                        <p>{x.copy}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               )}
 
               {study.stack.length > 0 && (

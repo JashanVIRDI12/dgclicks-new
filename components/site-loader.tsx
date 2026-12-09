@@ -381,7 +381,7 @@ export default function SiteLoader() {
       )}
 
       <div className="site-loader__brand" data-fade aria-hidden>
-        <BrandLogo className="h-7 brightness-0 invert" />
+        <BrandLogo onDark className="h-7" />
       </div>
     </div>
   );

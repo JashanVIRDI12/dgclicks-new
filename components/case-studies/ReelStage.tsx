@@ -61,7 +61,8 @@ export default function ReelStage({ cards }: { cards: Card[] }) {
         later(1, contextSafe(() => revealOnScroll(frames, { x: 36 }, contextSafe, { duration: 0.8 })));
       });
 
-      mm.add(STAGE_QUERY, () => {
+      // Its own contextSafe below, not the outer one (see FileHero's intro).
+      mm.add(STAGE_QUERY, (_ctx, safe) => {
         const win = frames.map((f) => f.querySelector<HTMLElement>("[data-window]")!);
         const ctr = frames.map((f) => f.querySelector<HTMLElement>("[data-counter]")!);
         const photo = frames.map((f) => f.querySelector<HTMLElement>("[data-photo]")!);
@@ -187,7 +188,7 @@ export default function ReelStage({ cards }: { cards: Card[] }) {
         const splits: SplitText[] = [];
         let dead = false;
         whenFonts(
-          contextSafe(() => {
+          safe!(() => {
             if (dead) return;
             frames.forEach((f, i) => {
               const name = f.querySelector<HTMLElement>("[data-name]");
@@ -222,7 +223,7 @@ export default function ReelStage({ cards }: { cards: Card[] }) {
             // Re-render where the scroll already is.
             const now = tl.time();
             tl.time(Math.min(now + 0.001, total)).time(now);
-          }),
+          }) as () => void,
         );
 
         // The photograph in frame leans toward the pointer.
@@ -310,7 +311,7 @@ export default function ReelStage({ cards }: { cards: Card[] }) {
             return (
               <li key={c.slug} id={`reel-${c.slug}`} className={s.frame} data-frame>
                 <article aria-labelledby={`reel-name-${c.slug}`}>
-                  <div className={s.window} data-window>
+                  <div className={s.window} data-window data-has-cover={Boolean(c.cover)}>
                     <div className={s.counter} data-counter>
                       <div className={s.photo} data-photo>
                         <div className={s.lean} data-lean>
@@ -335,18 +336,20 @@ export default function ReelStage({ cards }: { cards: Card[] }) {
                     <span className={s.edge} />
                   </div>
                   <div className={s.copy} data-copy data-figures={figures.length > 0}>
-                    <p className={s.sector} data-copy-rise>
+                    {!c.landing && c.sector && <p className={s.sector} data-copy-rise>
                       {c.sector}
-                    </p>
+                    </p>}
                     <h3 id={`reel-name-${c.slug}`} className={s.name} data-name>
                       {c.client}
                     </h3>
+                    {c.landing && c.sector && <p className={s.sector} data-copy-rise>{c.sector}</p>}
                     <p className={s.headline} data-copy-rise>
                       {c.headline}
                     </p>
                     <p className={s.excerpt} data-copy-rise>
                       {c.excerpt}
                     </p>
+                    {c.landing?.services && <p className={s.reelServices} data-copy-rise>{c.landing.services}</p>}
                     {figures.length > 0 && (
                       <div data-copy-rise>
                         <dl className={s.figures}>

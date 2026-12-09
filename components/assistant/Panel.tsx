@@ -137,11 +137,11 @@ function Card({ id, onNavigate }: { id: string; onNavigate: () => void }) {
         onClick={onNavigate}
         className="group/card relative block w-[196px] shrink-0 overflow-hidden rounded-[14px] bg-[#0F1D33] ring-1 ring-white/[0.08] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:ring-white/25"
       >
-        <div className="relative h-[92px] overflow-hidden">
+        {c.img && <div className="relative h-[92px] overflow-hidden">
           <Image src={c.img} alt="" fill sizes="196px" className="object-cover transition-transform duration-700 group-hover/card:scale-[1.06]" />
           <span className="absolute inset-0 bg-gradient-to-t from-[#0F1D33] via-[#0F1D33]/10 to-transparent" />
-        </div>
-        <div className="px-3.5 pb-3.5 pt-1">
+        </div>}
+        <div className={`px-3.5 pb-3.5 ${c.img ? "pt-1" : "pt-3.5"}`}>
           <p className="text-[11.5px]" style={{ color: FOG }}>
             Case study · {c.sector}
           </p>

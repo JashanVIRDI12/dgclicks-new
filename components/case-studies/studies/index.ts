@@ -1,9 +1,14 @@
-import type { CaseStudy } from "../types";
+import type { CaseStudy, Study } from "../types";
 import { activeCoach } from "./active-coach";
+import { activeTruckCenter } from "./active-truck-center";
 import { bridgeForFreight } from "./bridge-for-freight";
 import { deeGeeGraphics } from "./dee-gee-graphics";
 import { harrierTransport } from "./harrier-transport";
+import { hkUnited } from "./hk-united";
+import { labelBros } from "./label-bros";
+import { paylessTowing } from "./payless-towing";
 import { phantomLogistics } from "./phantom-logistics";
+import { princeGeorgeTowing } from "./prince-george-towing";
 
 /* ————————————————————————————————————————————————————————————————
    The case study registry. Array order is the order shown on the
@@ -12,8 +17,13 @@ import { phantomLogistics } from "./phantom-logistics";
 
    Dee Gee Graphics closes the set on purpose. It is not a client
    engagement but our own parent company, so it reads as the note the
-   drawer ends on rather than a project competing with the four in
-   front of it.
+   drawer ends on rather than a project competing with the studies in
+   front of it. LabelBros, our own in-house label business, stands just
+   before it, so the two studies of our own close the set together.
+
+   The towing and fleet studies (HK United, Payless Towing, Prince
+   George Towing) sit between the freight ones, so the reel alternates
+   rather than running three trucking sites in a row.
 
    This array is the only source the site reads from: the index
    listing, the hero sector rail, prev/next and `generateStaticParams`
@@ -21,15 +31,20 @@ import { phantomLogistics } from "./phantom-logistics";
    at once.
    ———————————————————————————————————————————————————————————————— */
 
-export const CASE_STUDIES: readonly CaseStudy[] = [
+export const CASE_STUDIES: readonly [CaseStudy, ...Study[]] = [
   activeCoach,
   harrierTransport,
+  hkUnited,
+  paylessTowing,
   phantomLogistics,
+  princeGeorgeTowing,
   bridgeForFreight,
+  activeTruckCenter,
+  labelBros,
   deeGeeGraphics,
 ];
 
-export function getCaseStudy(slug: string): CaseStudy | undefined {
+export function getCaseStudy(slug: string): Study | undefined {
   return CASE_STUDIES.find((s) => s.slug === slug);
 }
 
@@ -44,4 +59,15 @@ export function getNeighbours(slug: string) {
   };
 }
 
-export { activeCoach, bridgeForFreight, deeGeeGraphics, harrierTransport, phantomLogistics };
+export {
+  activeCoach,
+  activeTruckCenter,
+  bridgeForFreight,
+  deeGeeGraphics,
+  harrierTransport,
+  hkUnited,
+  labelBros,
+  paylessTowing,
+  phantomLogistics,
+  princeGeorgeTowing,
+};

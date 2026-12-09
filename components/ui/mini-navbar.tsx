@@ -76,14 +76,19 @@ const SERVICES: readonly NavChild[] = [
 
 /* Mirrors CASE_STUDIES in components/case-studies/studies/index.ts, in
    registry order. Kept as a short local list for the same reason as
-   SERVICES — the registry pulls in all five study data files. The panel
+   SERVICES — the registry pulls in every study's data file. The panel
    ends on "View all case studies", so a study missing from here is
    still one click away. */
 const CASE_STUDIES: readonly NavChild[] = [
   { label: "Active Coach", href: "/case-studies/active-coach", desc: "Charter transport" },
   { label: "Harrier Transport", href: "/case-studies/harrier-transport", desc: "Freight & logistics" },
+  { label: "HK United", href: "/case-studies/hk-united", desc: "Fleet & logistics" },
+  { label: "Payless Towing", href: "/case-studies/payless-towing", desc: "Towing & recovery" },
   { label: "Phantom Logistics", href: "/case-studies/phantom-logistics", desc: "Trucking & warehousing" },
+  { label: "Prince George Towing", href: "/case-studies/prince-george-towing", desc: "Towing & roadside" },
   { label: "Bridge for Freight", href: "/case-studies/bridge-for-freight", desc: "Supply chain" },
+  { label: "Active Truck Center", href: "/case-studies/active-truck-center", desc: "Freight & Transportation" },
+  { label: "LabelBros", href: "/case-studies/label-bros", desc: "Labels & stickers" },
   { label: "Dee Gee Graphics", href: "/case-studies/dee-gee-graphics", desc: "Print, signage & digital" },
 ];
 
@@ -190,7 +195,7 @@ export function Navbar() {
   return (
     /* Full-width fixed rail; flexbox does the centering, so no transform
        tricks that can be overridden and push the bar off screen. */
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-5">
+    <header data-site-nav className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-5">
       <div
         ref={barRef}
         /* overflow stays visible on desktop so the panels can hang
@@ -223,12 +228,7 @@ export function Navbar() {
             onClick={closeAll}
             className="shrink-0"
           >
-            <BrandLogo
-              priority
-              className={`h-9 transition-[filter] duration-300 sm:h-11 ${
-                light ? "" : "brightness-0 invert"
-              }`}
-            />
+            <BrandLogo priority onDark={!light} className="h-9 sm:h-11" />
           </Link>
 
           {/* Desktop links */}
@@ -418,7 +418,9 @@ function Dropdown({
             which left the lower half of the panel washed out. A menu
             has to be readable more than it has to be translucent. */}
         <ul
-          className={`w-[19rem] overflow-hidden rounded-2xl border p-1.5 ${
+          className={`overflow-hidden rounded-2xl border p-1.5 ${
+            (item.children?.length ?? 0) > 6 ? "grid w-[34rem] grid-cols-2 gap-x-1" : "w-[19rem]"
+          } ${
             light
               ? "border-[rgba(15,27,45,0.08)] bg-white shadow-[0_24px_60px_-24px_rgba(15,27,45,0.4)]"
               : "border-white/12 bg-[#0d1117] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
@@ -458,7 +460,7 @@ function Dropdown({
             </li>
           ))}
           <li
-            className={`mt-1 border-t pt-1 ${
+            className={`col-span-full mt-1 border-t pt-1 ${
               light ? "border-[rgba(15,27,45,0.08)]" : "border-white/10"
             }`}
           >

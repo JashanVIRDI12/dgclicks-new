@@ -1,4 +1,7 @@
 import type { Post } from "../types";
+import { b2bLeadGenerationStrategies } from "./b2b-lead-generation-strategies";
+import { chooseBestSeoCompany } from "./choose-best-seo-company";
+import { googleAdsVsMetaAdsB2bRoi } from "./google-ads-vs-meta-ads-b2b-roi";
 import { aeoVsSeoAiSearch } from "./aeo-vs-seo-ai-search";
 import { creativeDesignAgency } from "./creative-design-agency";
 import { customWebsiteDevelopmentVsTemplates } from "./custom-website-development-vs-templates";
@@ -32,6 +35,9 @@ import { websiteDevelopmentCompany } from "./website-development-company";
    ———————————————————————————————————————————————————————————————— */
 
 const SOURCES: readonly Post[] = [
+  b2bLeadGenerationStrategies,
+  chooseBestSeoCompany,
+  googleAdsVsMetaAdsB2bRoi,
   aeoVsSeoAiSearch,
   creativeDesignAgency,
   customWebsiteDevelopmentVsTemplates,
@@ -78,6 +84,9 @@ export function getRelated(slug: string, limit = 3): readonly Post[] {
 }
 
 export {
+  b2bLeadGenerationStrategies,
+  chooseBestSeoCompany,
+  googleAdsVsMetaAdsB2bRoi,
   aeoVsSeoAiSearch,
   creativeDesignAgency,
   customWebsiteDevelopmentVsTemplates,

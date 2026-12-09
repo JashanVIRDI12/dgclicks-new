@@ -327,9 +327,18 @@
     margin-top: 0;
   }
   .creditsInner {
-    justify-content: space-between;
-    /* Clear of the assistant's launcher, bottom right on every route. */
+    /* Rows of four, clear of the assistant's launcher (bottom right on every route). */
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    column-gap: clamp(28px, 4vw, 56px);
     padding-right: 200px;
+    overflow: visible;
+  }
+}
+@media (min-width: 1280px) {
+  /* Five across keeps the credits to two rows, clear of the lowest print. */
+  .creditsInner {
+    grid-template-columns: repeat(5, max-content);
   }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
@@ -398,6 +407,9 @@
   border-radius: 16px;
   background: var(--night-2);
 }
+.window[data-has-cover="false"] {
+  display: none;
+}
 .counter,
 .photo,
 .dim {
@@ -429,6 +441,9 @@
   font-size: 13.5px;
   color: var(--mist);
 }
+.name + .sector {
+  margin-top: 8px;
+}
 .name :global(.reel-line-mask) {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
@@ -454,6 +469,12 @@
   margin-top: 10px;
   font-size: 15px;
   line-height: 1.6;
+}
+.reelServices {
+  margin-top: 12px;
+  color: var(--fog);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .figures {
   display: flex;
@@ -538,6 +559,10 @@
     border-radius: 0;
     background: transparent;
     will-change: transform;
+  }
+  .window[data-has-cover="false"] {
+    display: block;
+    background: var(--night);
   }
   .frame:not(:first-child) .window {
     transform: translateX(300vmax);
@@ -927,6 +952,21 @@
   max-width: 34rem;
   font-size: 15px;
   line-height: 1.6;
+}
+.cardHeadline,
+.cardServices {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+.cardHeadline {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.cardServices {
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .cardTags {
   grid-column: 1 / -1;

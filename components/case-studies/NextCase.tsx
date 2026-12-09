@@ -32,7 +32,7 @@ export default function NextCase({ next }: { next: NextData }) {
       const q = gsap.utils.selector(root);
       const frame = q<HTMLElement>("[data-next-frame]")[0];
 
-      later(
+      if (frame) later(
         5,
         contextSafe(() => {
           const st = { trigger: frame, start: "top bottom", end: "bottom bottom", scrub: true };
@@ -42,14 +42,18 @@ export default function NextCase({ next }: { next: NextData }) {
       );
 
       const mm = gsap.matchMedia();
-      mm.add(INTRO_QUERY, () => {
+      // The intro's own contextSafe, not the outer one: when the fonts are
+      // already in, whenFonts calls back synchronously — inside this
+      // matchMedia context — and the outer wrapper would nest each context
+      // in the other (GSAP then recurses forever on revert).
+      mm.add(INTRO_QUERY, (_ctx, safe) => {
         const name = q<HTMLElement>("[data-next-name]")[0];
         if (!name || name.getBoundingClientRect().top < window.innerHeight) return;
         let split: SplitText | undefined;
         let dead = false;
         gsap.set(name, { autoAlpha: 0 });
         whenFonts(
-          contextSafe(() => {
+          safe!(() => {
             if (dead) return;
             split = new SplitText(name, { type: "chars,lines", mask: "lines", linesClass: "next-line" });
             gsap.set(name, { autoAlpha: 1 });
@@ -63,7 +67,7 @@ export default function NextCase({ next }: { next: NextData }) {
                 scrollTrigger: { trigger: name, start: "top 96%", end: "top 55%", scrub: true },
               },
             );
-          }),
+          }) as () => void,
         );
         const off = followLabel(root, q<HTMLElement>("[data-pill]")[0], "[data-next-link]");
         return () => {
@@ -102,11 +106,11 @@ export default function NextCase({ next }: { next: NextData }) {
           </h2>
           <p className={f.nextHeadline}>{next.headline}</p>
         </div>
-        <div className={f.nextFrame} data-next-frame>
+        {next.cover && <div className={f.nextFrame} data-next-frame>
           <div className={f.nextPhoto} data-next-photo>
             <CoverImage cover={next.cover} alt="" sizes="100vw" />
           </div>
-        </div>
+        </div>}
       </Link>
       <div className={f.pill} data-pill aria-hidden>
         <span data-pill-text>Open the case study</span>

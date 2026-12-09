@@ -31,6 +31,8 @@ export type MetaField = {
   label: string;
   value: string;
   href?: string;
+  /** The link opens a project preview. */
+  preview?: boolean;
 };
 
 /** §3 — one row of the challenge ↔ solution table. */
@@ -167,6 +169,18 @@ export type StackGroup = {
   groupNote?: string;
 };
 
+/**
+ * One list on the spec sheet: what the client sells, or the scope of
+ * what we delivered, exactly as the brief enumerates it. An item may
+ * carry the brief's own one-line description of it.
+ */
+export type SpecList = {
+  title: string;
+  /** "sell": the client's own offer. "scope": what we built or covered. */
+  kind: "sell" | "scope";
+  items: readonly { name: string; copy?: string }[];
+};
+
 /** §7 — a measured outcome. Only ever populated from client-supplied numbers. */
 export type Kpi = {
   value: string;
@@ -190,6 +204,13 @@ export type CaseStudy = {
   client: string;
   /** §1 — the editorial headline for the project. */
   title: string;
+  /**
+   * Optional: the phrase of `title` the masthead sets in the client's
+   * colour. Defaults to the client's name, for a title that names them;
+   * a title that doesn't ("Taking a printing business from concept to
+   * digital market") names its own phrase here instead.
+   */
+  titleAccent?: string;
   /** §1 — one or two paragraphs of project overview. */
   overview: readonly string[];
   /** §1 — industry, duration, services delivered, live link. */
@@ -241,6 +262,12 @@ export type CaseStudy = {
     company?: string;
   };
 
+  /**
+   * Optional: the landing-page headline the brief supplies for the index
+   * ("Multiple freight services. One clear digital experience."). Cards
+   * fall back to the closing title where a brief gave none.
+   */
+  headline?: string;
   /** Index-card copy — the one-line pitch shown on /case-studies. */
   excerpt: string;
   /** Index-card tags: the services delivered, kept short. */
@@ -254,6 +281,14 @@ export type CaseStudy = {
    * delivered (that is `tags`). Drives the reel on the client plate.
    */
   clientServices?: readonly string[];
+
+  /**
+   * Optional: the spec sheet's lists, where the brief enumerates more
+   * than a flat service list — divisions, fleet, sectors, the pages of a
+   * booklet — or describes each service in a line. Supersedes
+   * `clientServices` on the spec sheet when present.
+   */
+  specLists?: readonly SpecList[];
 
   /** §2 — about the client and product overview, merged per the format. */
   about: {
@@ -295,6 +330,8 @@ export type CaseStudy = {
       copy: readonly string[];
       /** Optional checklist rendered beneath the approach copy. */
       points?: readonly string[];
+      /** Optional copy the brief sets after its checklist. */
+      after?: readonly string[];
     };
     /**
      * Optional: a study documenting a company rather than a project has
@@ -306,6 +343,8 @@ export type CaseStudy = {
 
   /** §5 — key features / functional highlights. */
   features: readonly Feature[];
+  /** Optional: the brief's own line introducing the features. */
+  featuresLead?: string;
 
   /**
    * How §6 is laid out.
@@ -365,3 +404,24 @@ export type CaseStudy = {
     description: string;
   };
 };
+
+export type BriefBlock =
+  | { kind: "heading"; level: 2 | 3 | 4; text: string }
+  | { kind: "paragraph"; text: string }
+  | { kind: "field"; label: string; value: string }
+  | { kind: "list"; items: readonly string[] }
+  | { kind: "gallery"; text: string };
+
+/** Approved briefs keep their own headings, paragraphs and lists in source order. */
+export type DocumentCaseStudy = Pick<
+  CaseStudy,
+  "slug" | "client" | "title" | "excerpt" | "headline" | "sector" | "meta" | "gallery" | "seo" | "titleAccent" | "shareImage"
+> &
+  Partial<Pick<CaseStudy, "image" | "imageAlt">> & {
+    headline: string;
+    subtitle?: string;
+    landing: { name: string; sector?: string; services?: string };
+    brief: readonly BriefBlock[];
+  };
+
+export type Study = CaseStudy | DocumentCaseStudy;

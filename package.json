@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "bash scripts/dev-chat.sh",
     "build": "next build",
+    "out": "npm run build && node scripts/package-public-html.mjs",
     "start": "next start",
     "lint": "next lint",
     "dev:chat": "bash scripts/dev-chat.sh --require-chat",

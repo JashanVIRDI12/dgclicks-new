@@ -313,7 +313,7 @@ export default function SiteFooter() {
           {/* The small print */}
           <div className="mt-[clamp(64px,10vh,110px)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/[0.1] pt-7 text-[13.5px]" style={{ color: FOG }}>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <BrandLogo className="h-9 w-auto brightness-0 invert" />
+              <BrandLogo onDark className="h-9" />
               <p>© {new Date().getFullYear()} Digi Clicks. All rights reserved.</p>
               <p>Privacy · Terms</p>
             </div>
