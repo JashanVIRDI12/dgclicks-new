@@ -22,7 +22,7 @@ const CHRISTMAS: LogoSet = {
   dark: "/logos/digi-clicks-christmas-dark.webp",
 };
 
-const SEASON: LogoSet = CHRISTMAS;
+const SEASON: LogoSet = STANDARD;
 
 type BrandLogoProps = {
   /** dark = white capsule so black wordmark stays legible on glass nav */
